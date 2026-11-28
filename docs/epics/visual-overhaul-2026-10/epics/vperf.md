@@ -166,7 +166,7 @@ CPU, frame interval и GPU не смешиваются; mismatched host window �
 
 ## VPERF-005 — Ограничить текстурную память
 
-Статус: `in_progress` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 Размеры и форматы новых мастеров сопоставлены с текущими ~719 MiB текстур; память не равна размеру PNG на диске
 
@@ -200,7 +200,7 @@ CPU, frame interval и GPU не смешиваются; mismatched host window �
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101.
+Доказательства: docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101, docs/reports/visual-overhaul/vperf-005/closeout/README.md, docs/reports/visual-overhaul/vperf-005/native-ci-02/summary.json, docs/reports/visual-overhaul/vperf-005/native-ci-02/archive.json.
 
 <a id="vperf-006"></a>
 

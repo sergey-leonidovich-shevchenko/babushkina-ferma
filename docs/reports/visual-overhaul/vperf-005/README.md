@@ -45,4 +45,4 @@ python tools/run.py qa.performance.texture_budget.pair verify --output /path/to/
   --expected-base <accepted-main-sha> --expected-head <candidate-sha>
 ```
 
-Статические размеры и состав графа перепроверены. Нативные результаты будут записаны после прогона опубликованной ревизии.
+На принятом Linux/X11 серия 3×30 с и 600 с подтвердила снижение медианы счётчика текстур Godot на 63,97 МиБ в каждой паре. Кадры при одинаковой камере совпали. [Результаты и воспроизведение](closeout/README.md) · [Сырые данные](native-ci-02/archive.json).

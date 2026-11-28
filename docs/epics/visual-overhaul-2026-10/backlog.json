@@ -7389,7 +7389,7 @@
       "id": "VPERF-005",
       "epic": "VPERF",
       "title": "Ограничить текстурную память",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7427,9 +7427,12 @@
       "branch": "codex/vperf-005-visual-task",
       "evidence": [
         "docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера",
-        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101"
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101",
+        "docs/reports/visual-overhaul/vperf-005/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-005/native-ci-02/summary.json",
+        "docs/reports/visual-overhaul/vperf-005/native-ci-02/archive.json"
       ],
-      "result": "Атласы подвала загружаются при первом показе мастерской. Подготовлено парное сравнение Linux/X11 на общей принятой базе с VPERF-004 и VPERF-006. Нативные замеры и независимое ревью ожидаются в PR №101."
+      "result": "На Linux/X11 с Mesa llvmpipe отложили загрузку восьми атласов подвала. Во всех четырёх парах медиана счётчика текстур Godot снизилась с 663,40 до 599,43 МиБ (−9,64%). В длинной паре RSS снизился на 49,15 МиБ, p95 отрисовки составил 20,30055 → 20,26700 мс. Кадры деревни и мастерской совпали. Реализация принята 28 ноября 2026 после независимого ревью 0cac6ca8 и 10 проверок CI. [PR №101](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101)."
     },
     {
       "id": "VPERF-006",
