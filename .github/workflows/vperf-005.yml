@@ -43,6 +43,7 @@ jobs:
       - name: Verify exact accepted baseline and candidate
         run: |
           python -m pip install Pillow==11.3.0
+          python tools/run.py qa.performance.texture_budget.test_evidence
           python tools/run.py qa.performance.texture_budget.pair preflight \
             --expected-base "$VPERF_TEXTURE_BASE" --expected-head "$VPERF_TEXTURE_HEAD"
       - name: Install X11 dependencies

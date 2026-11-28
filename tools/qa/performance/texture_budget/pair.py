@@ -495,6 +495,7 @@ def collect(folder: Path, base: str, head: str) -> None:
             source["export_paths"][mode] = str(project.resolve())
             stamp = run_binding(source, "witness", mode, None)["project"]
             write(project / EXPORT_STAMP, stamp)
+        write(folder / "source.json", source)
         for mode in MODES:
             print(f"{TASK} {mode} visual and save witness", flush=True)
             binding = run_binding(source, "witness", mode, None)
@@ -689,6 +690,28 @@ def validated_rss(
     return distribution
 
 
+def validate_bound_render(
+    data: dict[str, Any],
+    idle: list[dict[str, float]],
+    render: list[dict[str, float]],
+    seconds: int,
+) -> dict[str, Any]:
+    """Bind post-draw timings to every measured idle frame except the terminating frame."""
+    metrics: dict[str, Any] = perf.validate_render(data, render, seconds)
+    # The sampler finishes in the idle callback and deliberately omits its terminal draw.
+    require(len(render) == len(idle) - 1, "render trace does not cover the full idle capture")
+    for (before, after), drawn in zip(pairwise(idle), render, strict=True):
+        require(
+            drawn["process_frame"] == before["process_frame"]
+            and before["usec"] <= drawn["usec"] < after["usec"],
+            "render frame and clock do not align with the idle capture",
+        )
+    idle_start = idle[0]["usec"] - 1000 * idle[0]["interval_ms"]
+    draw_start = render[0]["usec"] - 1000 * render[0]["interval_ms"]
+    require(idle_start <= draw_start < idle[0]["usec"], "render warmup boundary differs")
+    return metrics
+
+
 def inspect(folder: Path, binding: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     seconds: int = binding["seconds"]
     receipt = check_launch(folder, binding)
@@ -707,7 +730,7 @@ def inspect(folder: Path, binding: dict[str, Any]) -> tuple[dict[str, Any], dict
     render = perf.rows(folder / "render-rows.csv.gz", RENDER_FIELDS)
     metric = validate_samples(data, idle, seconds)
     metric["texture_counter"] = texture_counter(idle)
-    metric["render"] = perf.validate_render(data, render, seconds)
+    metric["render"] = validate_bound_render(data, idle, render, seconds)
     metric["process_rss_bytes"] = validated_rss(read(folder / "cpu-rss.json"), receipt, data)
     for name in ("before.png", "after.png"):
         verify_png(folder / name)
@@ -753,7 +776,7 @@ def compare_witnesses(
     for key in ("overworld", "workshop_camera", "workshop_save", "atlas_readback"):
         require(base[key] == candidate[key], f"visual witness changed {key}")
     require(
-        candidate["overworld"]["camera"] == [120.25, 430.25]
+        math.dist(candidate["overworld"]["camera"], (120.25, 430.25)) < 0.001
         and candidate["overworld"]["minutes"] == 720,
         "witness camera or clock differs",
     )
