@@ -763,6 +763,10 @@ tools/qa/performance/pass_cost/*
 !tools/qa/performance/pass_cost/*.py
 !tools/qa/performance/pass_cost/*.gd
 !tools/qa/performance/pass_cost/*.gd.uid
+!tools/qa/performance/texture_budget/
+tools/qa/performance/texture_budget/*
+!tools/qa/performance/texture_budget/*.py
+!tools/qa/performance/texture_budget/*.gd
 !tools/qa/performance/overdraw/
 tools/qa/performance/overdraw/*
 !tools/qa/performance/overdraw/*.py

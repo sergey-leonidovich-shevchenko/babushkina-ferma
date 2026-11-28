@@ -7389,7 +7389,7 @@
       "id": "VPERF-005",
       "epic": "VPERF",
       "title": "Ограничить текстурную память",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7425,7 +7425,11 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-005-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101"
+      ],
+      "result": "Атласы подвала загружаются при первом показе мастерской. Подготовлено парное сравнение Linux/X11 на общей принятой базе с VPERF-004 и VPERF-006. Нативные замеры и независимое ревью ожидаются в PR №101."
     },
     {
       "id": "VPERF-006",
