@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "task": "VPERF-005",
+  "head": "0cac6ca889109f1ed59169705ded3bb3b7106890",
+  "tree": "f2db2197e3a04725620b31ed2318af820ec78270",
+  "baseline": "b65a63a07c364a36284b1632f787270300e05abd",
+  "run_id": 46157303212,
+  "job_id": 141016683494,
+  "attempt": 1,
+  "artifact_id": 15269287046,
+  "run_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46157303212",
+  "size_bytes": 22698979,
+  "sha256": "4762751914b1d6c22bae5088e5c99fcb7f1c00425d60c77bf6e354502478c3eb",
+  "format": "byte-exact contiguous original ZIP parts; concatenate without repack",
+  "parts": [
+    {
+      "name": "artifact.zip.part-000",
+      "bytes": 16777216,
+      "sha256": "b336ca2a0f0526ae928ab22c00ae27d1f64d2f2465a4a406ec7816de3c5ffd92"
+    },
+    {
+      "name": "artifact.zip.part-001",
+      "bytes": 5921763,
+      "sha256": "58368c2453aa4c2629b0bf754225fb79f1fcbab7062981a032991e92cc517538"
+    }
+  ]
+}
