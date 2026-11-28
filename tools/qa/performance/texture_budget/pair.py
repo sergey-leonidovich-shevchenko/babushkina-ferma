@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import statistics
 import subprocess
@@ -42,7 +43,9 @@ from tools.qa.performance.texture_budget.inventory import (
 )
 
 TASK = "VPERF-005"
-BASE = "c88db730ffb604fd64f818fa9ef9e6e287dd4cd4"
+OVERDRAW_MERGE = "b97bbb122657c2301b961b8efb12e0508e893491"
+MAIN = "refs/remotes/origin/main"
+BACKLOG = "docs/epics/visual-overhaul-2026-10/backlog.json"
 PREFIX = "tools/qa/performance/"
 CAPTURE = PREFIX + "perf_contract_capture.gd"
 WITNESS = PREFIX + "texture_budget/witness.gd"
@@ -50,6 +53,13 @@ POINTS = "docs/reports/visual-overhaul/vbase-003/camera-points.json"
 WORKFLOW = ".github/workflows/vperf-005.yml"
 PROJECT = "project.godot"
 EXPORT_STAMP = ".vperf-005-export.json"
+STATION_CODE = {
+    "scripts/presentation/artisan_visual_system.gd",
+    "scripts/presentation/basement_station_sprites.gd",
+    "scripts/presentation/basement_station_sprites.gd.uid",
+    "scripts/presentation/basement_visual_system.gd",
+    "scripts/presentation/workshop_visual_system.gd",
+}
 SHARED = (CAPTURE, POINTS, BUDGET, "tools/qa/camera/visual_camera_points.gd")
 EXPORT = (
     PROJECT,
@@ -80,6 +90,19 @@ RUNS = (("repeat-1", 30), ("repeat-2", 30), ("repeat-3", 30), ("long-cycle", 600
 RENDER_FIELDS = ["usec", "interval_ms", "render_frame", "process_frame"]
 BENCH_FILES = ("run.json", "rows.csv.gz", "render-rows.csv.gz", "before.png", "after.png")
 WITNESS_FILES = ("witness.json", "overworld.png", "workshop.png")
+FRAME_RMS_LIMIT = 2.0
+WORKSHOP_CAMERA = (180, 426)
+WORKSHOP_STATION = {
+    "kind": "fruit_press",
+    "x": 25,
+    "y": 16,
+    "direction": 0,
+    "level": 1,
+    "phase": "building",
+}
+# South-facing construction sprite at zoom 1.0. The crop rounds its projected
+# destination outward and includes a two-pixel margin for edge filtering.
+WORKSHOP_PILE_CROP = (502, 188, 626, 296)
 
 
 def schedule() -> list[tuple[str, str, int]]:
@@ -115,15 +138,67 @@ def export_listing(revision: str) -> bytes:
     return git("ls-tree", "-rz", revision, "--", *EXPORT)
 
 
-def identities(head: str) -> dict[str, Any]:
-    require(head != BASE, "candidate and baseline coincide")
-    subprocess.run(
-        ["git", "--no-replace-objects", "-C", str(ROOT), "merge-base", "--is-ancestor", BASE, head],
-        env=git_environment(),
-        check=True,
+def validate_baseline(base: str, head: str) -> None:
+    """Use the latest accepted main commit already included in this candidate."""
+    require(base != head, "candidate and baseline coincide")
+    for revision in (base, head):
+        require(re.fullmatch(r"[0-9a-f]{40}", revision), "expected full Git commit SHA")
+        require(
+            git("rev-parse", f"{revision}^{{commit}}").decode().strip() == revision,
+            "expected an exact Git commit",
+        )
+    mainline = git("rev-list", "--first-parent", MAIN).decode().splitlines()
+    require(
+        base in mainline,
+        "baseline is absent from the first-parent history of origin/main",
     )
+    position = mainline.index(base)
+    require(
+        OVERDRAW_MERGE in mainline[position:],
+        "baseline predates the accepted VPERF-004 merge",
+    )
+    ledger = json.loads(git("show", f"{base}:{BACKLOG}"))
+    status = {row["id"]: row["status"] for row in ledger["tasks"]}
+    require(
+        status.get("VPERF-004") == "done",
+        "baseline lacks accepted VPERF-004 accounting",
+    )
+    require(status.get(TASK) in {"backlog", "ready"}, "baseline already includes VPERF-005")
+    require(
+        git("merge-base", "--all", base, head).decode().splitlines() == [base],
+        "candidate does not contain the expected baseline",
+    )
+    newer_common = set(git("rev-list", "--ancestry-path", f"{base}..{head}").decode().splitlines())
+    require(
+        not newer_common.intersection(mainline[:position]),
+        "candidate already contains a newer accepted main baseline",
+    )
+    changed = {
+        name.decode()
+        for name in git(
+            "diff", "--name-only", "-z", "--no-renames", base, head, "--", *EXPORT
+        ).split(b"\0")
+        if name
+    }
+    unrelated = {
+        name
+        for name in changed - STATION_CODE - {PROJECT, "VERSION"}
+        if not name.startswith(PREFIX + "texture_budget/")
+    }
+    require(
+        not unrelated,
+        f"unrelated exported changes between baseline and candidate: {sorted(unrelated)}",
+    )
+    require(
+        changed.intersection(STATION_CODE),
+        "candidate has no VPERF-005 station runtime change",
+    )
+
+
+def identities(base: str, head: str) -> dict[str, Any]:
+    validate_baseline(base, head)
     identifiers = {}
-    for mode, revision in zip(MODES, (BASE, head), strict=True):
+    for mode, revision in zip(MODES, (base, head), strict=True):
         project = git("show", f"{revision}:{PROJECT}")
         settings = b"\n".join(
             line for line in project.splitlines() if not line.startswith(b"config/version=")
@@ -200,10 +275,33 @@ def run_binding(
     }
 
 
+RSS_PAGE_BYTES = 4096  # The workflow uses the x86_64 Ubuntu Godot binary.
+RSS_POLL_SECONDS = 5
+RSS_MAX_GAP_SECONDS = 3 * RSS_POLL_SECONDS
+
+
+def rss_process_sample(pid: int, proc: Path = Path("/proc")) -> dict[str, int]:
+    """Read process identity and memory from the same Linux stat record."""
+    observed = time.time_ns()
+    prefix, suffix = (proc / str(pid) / "stat").read_text().rsplit(") ", 1)
+    counters = suffix.split()
+    return {
+        "utc_ns": observed,
+        "pid": int(prefix.split(" ", 1)[0]),
+        "start_ticks": int(counters[19]),
+        "user_ticks": int(counters[11]),
+        "system_ticks": int(counters[12]),
+        "resident_pages": int(counters[21]),
+    }
+
+
 def capture(
     engine: Path, project: Path, target: Path, runtime: Path, binding: dict[str, Any]
 ) -> None:
     seconds: int | None = binding["seconds"]
+    page_size = os.sysconf("SC_PAGE_SIZE") if seconds is not None else None
+    if seconds is not None:
+        require(page_size == RSS_PAGE_BYTES, "expected 4 KiB pages on the x86_64 runner")
     require(
         str(project.resolve()) == binding["project"]["path"]
         and read(project / EXPORT_STAMP) == binding["project"],
@@ -247,7 +345,7 @@ def capture(
             while process.poll() is None:
                 if seconds is not None:
                     try:
-                        samples.append(remote.process_sample(process.pid))
+                        samples.append(rss_process_sample(process.pid))
                     except ProcessLookupError:
                         break
                     except FileNotFoundError:
@@ -257,7 +355,7 @@ def capture(
                     process.kill()
                     break
                 try:
-                    process.wait(timeout=5)
+                    process.wait(timeout=RSS_POLL_SECONDS)
                 except subprocess.TimeoutExpired:
                     continue
             receipt = {
@@ -269,10 +367,18 @@ def capture(
                 "source": binding,
             }
     if seconds is not None:
+        receipt["rss_process"] = (
+            {"pid": receipt["pid"], "profile": profile, "start_ticks": samples[0]["start_ticks"]}
+            if samples
+            else None
+        )
         write(
             target / "cpu-rss.json",
             {
-                "page_size": os.sysconf("SC_PAGE_SIZE"),
+                "schema": 2,
+                "source": binding,
+                "process": receipt["rss_process"],
+                "page_size": page_size,
                 "tick_hz": os.sysconf("SC_CLK_TCK"),
                 "samples": samples,
             },
@@ -315,7 +421,7 @@ def check_launch(folder: Path, binding: dict[str, Any]) -> dict[str, Any]:
     return receipt
 
 
-def collect(folder: Path, head: str) -> None:
+def collect(folder: Path, base: str, head: str) -> None:
     require(
         sys.platform == "linux"
         and os.environ.get("GITHUB_ACTIONS") == "true"
@@ -326,17 +432,19 @@ def collect(folder: Path, head: str) -> None:
         git("rev-parse", "HEAD").decode().strip() == head and not git("status", "--porcelain"),
         "exact clean Git checkout required",
     )
+    variants = identities(base, head)
     engine = Path(os.environ["FARM_GODOT_BIN"]).resolve(strict=True)
     version = subprocess.check_output([str(engine), "--version"], text=True).strip()
     require(version.startswith(remote.PINNED_ENGINE), "expected Godot 4.7.1")
     folder = remote.fresh_output(folder)
     source = {
-        "schema": 2,
+        "schema": 3,
         "task": TASK,
+        "baseline": base,
         "head": head,
-        "variants": identities(head),
+        "variants": variants,
         "tooling": tooling(head),
-        "configuration": read(ROOT / BUDGET)["scene"],
+        "configuration": json.loads(git("show", f"{head}:{BUDGET}"))["scene"],
         "export_inputs": list(EXPORT),
         "export_paths": {},
         "schedule": [list(run) for run in schedule()],
@@ -522,6 +630,65 @@ def validate_samples(
     }
 
 
+def validated_rss(
+    rss: dict[str, Any], receipt: dict[str, Any], data: dict[str, Any]
+) -> dict[str, float]:
+    process = receipt.get("rss_process")
+    if not isinstance(process, dict):
+        raise ValueError("launch does not identify the RSS process")
+    start_ticks = process.get("start_ticks")
+    require(
+        rss.get("schema") == 2
+        and rss.get("source") == receipt["source"]
+        and rss.get("process") == process
+        and process == {"pid": data["pid"], "profile": data["profile"], "start_ticks": start_ticks}
+        and type(start_ticks) is int
+        and start_ticks > 0,
+        "RSS source, PID, profile or process start differs from launch",
+    )
+    page_size, tick_hz = rss["page_size"], rss["tick_hz"]
+    require(
+        type(page_size) is int
+        and page_size == RSS_PAGE_BYTES
+        and type(tick_hz) is int
+        and tick_hz > 0,
+        "RSS units differ from the x86_64 capture",
+    )
+    samples = rss["samples"]
+    sample_fields = ("utc_ns", "pid", "start_ticks", "resident_pages", "user_ticks", "system_ticks")
+    require(isinstance(samples, list), "invalid RSS sample list")
+    for sample in samples:
+        require(
+            isinstance(sample, dict)
+            and all(type(sample.get(key)) is int and sample[key] >= 0 for key in sample_fields)
+            and sample["pid"] == process["pid"]
+            and sample["start_ticks"] == start_ticks,
+            "invalid or foreign RSS sample",
+        )
+    for before, after in pairwise(samples):
+        require(
+            after["utc_ns"] > before["utc_ns"]
+            and after["user_ticks"] >= before["user_ticks"]
+            and after["system_ticks"] >= before["system_ticks"],
+            "RSS clock or CPU counters are not ordered",
+        )
+    start, end = data["started_utc"], data["ended_utc"]
+    admitted = [row for row in samples if start <= row["utc_ns"] / 1e9 <= end]
+    require(
+        len(admitted) >= 4 and all(sample["resident_pages"] > 0 for sample in admitted),
+        "insufficient process RSS samples",
+    )
+    cadence = [start, *(sample["utc_ns"] / 1e9 for sample in admitted), end]
+    require(
+        all(after - before <= RSS_MAX_GAP_SECONDS for before, after in pairwise(cadence)),
+        "RSS samples do not cover the measured interval",
+    )
+    distribution: dict[str, float] = perf.distribution(
+        [sample["resident_pages"] * page_size for sample in admitted]
+    )
+    return distribution
+
+
 def inspect(folder: Path, binding: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     seconds: int = binding["seconds"]
     receipt = check_launch(folder, binding)
@@ -541,19 +708,7 @@ def inspect(folder: Path, binding: dict[str, Any]) -> tuple[dict[str, Any], dict
     metric = validate_samples(data, idle, seconds)
     metric["texture_counter"] = texture_counter(idle)
     metric["render"] = perf.validate_render(data, render, seconds)
-    rss = read(folder / "cpu-rss.json")
-    admitted = [
-        sample
-        for sample in rss["samples"]
-        if data["started_utc"] <= sample["utc_ns"] / 1e9 <= data["ended_utc"]
-    ]
-    require(
-        len(admitted) >= 4 and all(sample["resident_pages"] > 0 for sample in admitted),
-        "insufficient process RSS samples",
-    )
-    metric["process_rss_bytes"] = perf.distribution(
-        [sample["resident_pages"] * rss["page_size"] for sample in admitted]
-    )
+    metric["process_rss_bytes"] = validated_rss(read(folder / "cpu-rss.json"), receipt, data)
     for name in ("before.png", "after.png"):
         verify_png(folder / name)
     if seconds == 600:
@@ -570,7 +725,7 @@ def inspect(folder: Path, binding: dict[str, Any]) -> tuple[dict[str, Any], dict
 def compare_witnesses(
     folder: Path, atlas_paths: set[str], source: dict[str, Any]
 ) -> dict[str, Any]:
-    images = {}
+    images: dict[str, dict[str, Any]] = {}
     evidence = {}
     for mode in MODES:
         directory = folder / "witness" / mode
@@ -603,8 +758,13 @@ def compare_witnesses(
         "witness camera or clock differs",
     )
     require(
-        candidate["workshop_save"]["objects"][0]["phase"] == "building",
-        "witness did not reload an in-progress construction",
+        tuple(candidate["workshop_camera"]) == WORKSHOP_CAMERA, "workshop witness camera differs"
+    )
+    objects = candidate["workshop_save"]["objects"]
+    require(
+        len(objects) == 1
+        and all(objects[0].get(key) == value for key, value in WORKSHOP_STATION.items()),
+        "witness did not reload the expected fruit press construction",
     )
     for label in ("overworld", "workshop"):
         with (
@@ -615,7 +775,19 @@ def compare_witnesses(
             rms = ImageStat.Stat(delta).rms
             images[label] = {"max_channel_rms_0_255": max(rms), "changed_bounds": delta.getbbox()}
             # The room and overworld are frozen; allow subpixel/light and shader warmup variance.
-            require(max(rms) <= 2.0, f"native frame visibly changed: {label}, RMS {rms}")
+            require(
+                max(rms) <= FRAME_RMS_LIMIT, f"native frame visibly changed: {label}, RMS {rms}"
+            )
+            if label == "workshop":
+                station_rms = max(ImageStat.Stat(delta.crop(WORKSHOP_PILE_CROP)).rms)
+                images[label]["station_region"] = {
+                    "bounds": list(WORKSHOP_PILE_CROP),
+                    "max_channel_rms_0_255": station_rms,
+                }
+                require(
+                    station_rms <= FRAME_RMS_LIMIT,
+                    f"native workshop station changed: RMS {station_rms:.4f} in {WORKSHOP_PILE_CROP}",
+                )
     return {"states": evidence, "images": images}
 
 
@@ -623,23 +795,24 @@ def selected_atlas_paths(report: dict[str, Any]) -> set[str]:
     return {"res://" + row["path"] for row in report["artisan_station_atlases"]}
 
 
-def verify(folder: Path, head: str) -> dict[str, Any]:
+def verify(folder: Path, base: str, head: str) -> dict[str, Any]:
     folder = folder.resolve()
     source = read(ordinary_file(folder, "source.json"))
     require(
         source["task"] == TASK
-        and source["schema"] == 2
+        and source["schema"] == 3
         and source["head"] == head
         and source["complete"] is True,
         "incomplete or wrong exact head",
     )
-    variants = identities(head)
+    require(source.get("baseline") == base, "packet does not identify the expected baseline")
+    variants = identities(base, head)
     require(
         source["variants"] == variants and source["tooling"] == tooling(head),
         "Git source, tree or tooling digest differs",
     )
     require(
-        source["configuration"] == read(ROOT / BUDGET)["scene"]
+        source["configuration"] == json.loads(git("show", f"{head}:{BUDGET}"))["scene"]
         and source["export_inputs"] == list(EXPORT)
         and source["schedule"] == [list(run) for run in schedule()],
         "unapproved configuration or schedule",
@@ -659,14 +832,16 @@ def verify(folder: Path, head: str) -> dict[str, Any]:
     for name, sha in source["artifacts"].items():
         require(digest(ordinary_file(folder, name)) == sha, f"capture authentication error: {name}")
     startup = {mode: read(folder / f"{mode}-inventory.json") for mode in MODES}
-    base, candidate = (startup[mode] for mode in MODES)
-    atlas = candidate["artisan_station_atlases"]
+    baseline_inventory, candidate_inventory = (startup[mode] for mode in MODES)
+    atlas = candidate_inventory["artisan_station_atlases"]
     removed = {row["path"] for row in atlas}
     base_pngs, candidate_pngs = (
-        {row["path"]: row for row in report["startup_pngs"]} for report in (base, candidate)
+        {row["path"]: row for row in report["startup_pngs"]}
+        for report in (baseline_inventory, candidate_inventory)
     )
     require(
-        base["history"] == candidate["history"] and base["artisan_station_atlases"] == atlas,
+        baseline_inventory["history"] == candidate_inventory["history"]
+        and baseline_inventory["artisan_station_atlases"] == atlas,
         "history or deferred atlas sizes/import settings changed",
     )
     require(
@@ -674,12 +849,15 @@ def verify(folder: Path, head: str) -> dict[str, Any]:
         and candidate_pngs == {name: row for name, row in base_pngs.items() if name not in removed},
         "other startup assets or imports changed",
     )
-    estimated = base["startup"]["rgba8_estimate"] - candidate["startup"]["rgba8_estimate"]
+    estimated = (
+        baseline_inventory["startup"]["rgba8_estimate"]
+        - candidate_inventory["startup"]["rgba8_estimate"]
+    )
     require(
         estimated == sum(row["rgba8_estimate"] for row in atlas),
         "nominal atlas bytes do not match the graph difference",
     )
-    witnesses = compare_witnesses(folder, selected_atlas_paths(candidate), source)
+    witnesses = compare_witnesses(folder, selected_atlas_paths(candidate_inventory), source)
     runs: dict[str, Any] = {}
     configurations = set()
     profiles = set()
@@ -736,23 +914,34 @@ def counter_delta(base: dict[str, Any], candidate: dict[str, Any]) -> float | No
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("collect", "verify"))
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("action", choices=("preflight", "collect", "verify"))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--expected-base", required=True)
     parser.add_argument("--expected-head", required=True)
     options = parser.parse_args()
+    if options.action != "preflight" and options.output is None:
+        parser.error("--output is required for collect and verify")
     try:
-        if options.action == "collect":
-            collect(options.output, options.expected_head)
+        if options.action == "preflight":
+            print(json.dumps(identities(options.expected_base, options.expected_head), indent=2))
+        elif options.action == "collect":
+            collect(options.output, options.expected_base, options.expected_head)
         else:
             print(
                 json.dumps(
-                    verify(options.output, options.expected_head),
+                    verify(options.output, options.expected_base, options.expected_head),
                     ensure_ascii=False,
                     allow_nan=False,
                     indent=2,
                 )
             )
-    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as error:
+    except (
+        KeyError,
+        OSError,
+        TypeError,
+        ValueError,
+        subprocess.SubprocessError,
+    ) as error:
         parser.exit(2, f"{TASK}: {error}\n")
 
 

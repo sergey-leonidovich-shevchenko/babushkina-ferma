@@ -126,7 +126,7 @@ CPU, frame interval и GPU не смешиваются; mismatched host window �
 
 ## VPERF-004 — Ограничить overdraw
 
-Статус: `backlog` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 Плотная трава и вода проверены по площади прозрачных слоёв, а не только числу draw calls
 
@@ -142,7 +142,7 @@ CPU, frame interval и GPU не смешиваются; mismatched host window �
 - [scripts/systems/render_pacing_system.gd](../../../../scripts/systems/render_pacing_system.gd)
 - [tools/water_audit.gd](../../../../tools/water_audit.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vperf-004/`.
+Результаты: `docs/reports/visual-overhaul/vperf-004/`.
 
 Критерии:
 
@@ -160,7 +160,7 @@ CPU, frame interval и GPU не смешиваются; mismatched host window �
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: docs/reports/visual-overhaul/vperf-004/README.md, docs/reports/visual-overhaul/vperf-004/closeout/README.md, docs/reports/visual-overhaul/vperf-004/native-ci-01/archive.json, docs/reports/visual-overhaul/vperf-004/native-ci-01/summary.json.
 
 <a id="vperf-005"></a>
 
@@ -200,17 +200,17 @@ CPU, frame interval и GPU не смешиваются; mismatched host window �
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера.
+Доказательства: docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101.
 
 <a id="vperf-006"></a>
 
 ## VPERF-006 — Сравнить пакетирование декора
 
-Статус: `backlog` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 MultiMesh применяется только после сравнения; группировка учитывает culling и невозможность свободного Y-sort отдельных экземпляров
 
-Ветка: `codex/vperf-006-visual-task`.
+Ветка: `codex/vperf-006-decor-batching`.
 
 Зависимости: VPERF-001.
 
@@ -222,7 +222,7 @@ MultiMesh применяется только после сравнения; г�
 - [scripts/systems/render_pacing_system.gd](../../../../scripts/systems/render_pacing_system.gd)
 - [tools/water_audit.gd](../../../../tools/water_audit.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vperf-006/`.
+Результаты: `docs/reports/visual-overhaul/vperf-006/`.
 
 Критерии:
 
@@ -240,7 +240,7 @@ MultiMesh применяется только после сравнения; г�
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: docs/reports/visual-overhaul/vperf-006/PLAN.md, docs/reports/visual-overhaul/vperf-006/geometry-control.json, docs/reports/visual-overhaul/vperf-006/closeout/README.md, docs/reports/visual-overhaul/vperf-006/native-ci-01/summary.json, docs/reports/visual-overhaul/vperf-006/native-ci-01/archive.json.
 
 <a id="vperf-007"></a>
 

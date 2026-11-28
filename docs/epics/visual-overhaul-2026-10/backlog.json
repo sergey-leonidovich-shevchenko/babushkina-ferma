@@ -7341,7 +7341,7 @@
       "id": "VPERF-004",
       "epic": "VPERF",
       "title": "Ограничить overdraw",
-      "status": "backlog",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7377,7 +7377,13 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-004-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-004/README.md",
+        "docs/reports/visual-overhaul/vperf-004/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-004/native-ci-01/archive.json",
+        "docs/reports/visual-overhaul/vperf-004/native-ci-01/summary.json"
+      ],
+      "result": "На Linux X11 с Mesa llvmpipe принято сокращение прозрачного покрытия травы и воды. В плотной траве покрытие композита снизилось с 60 031 до 32 770 фрагментов. Под западным и восточным настилами каждый водный проход исключил 11 600 и 11 500 фрагментов соответственно. В восьми прогонах парные траектории, камеры и снимки слота совпали. Медиана выигрыша p95 трёх коротких пар — 0,8024 мс, за 600 с p95 изменился с 35,572 до 34,72865 мс. GPU-время и аппаратный FPS остаются неизмеренными. Реализация принята 27 ноября 2026 после независимого ревью и 11 успешных проверок CI. [PR №99](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/99)"
     },
     {
       "id": "VPERF-005",
@@ -7420,14 +7426,16 @@
       },
       "branch": "codex/vperf-005-visual-task",
       "evidence": [
-        "docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера"
-      ]
+        "docs/reports/visual-overhaul/vperf-005/README.md — инвентарь старта и протокол парного X11-замера",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/101"
+      ],
+      "result": "Атласы подвала загружаются при первом показе мастерской. Подготовлено парное сравнение Linux/X11 на общей принятой базе с VPERF-004 и VPERF-006. Нативные замеры и независимое ревью ожидаются в PR №101."
     },
     {
       "id": "VPERF-006",
       "epic": "VPERF",
       "title": "Сравнить пакетирование декора",
-      "status": "backlog",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7462,8 +7470,15 @@
         "confidence": "low",
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
-      "branch": "codex/vperf-006-visual-task",
-      "evidence": []
+      "branch": "codex/vperf-006-decor-batching",
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-006/PLAN.md",
+        "docs/reports/visual-overhaul/vperf-006/geometry-control.json",
+        "docs/reports/visual-overhaul/vperf-006/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-006/native-ci-01/summary.json",
+        "docs/reports/visual-overhaul/vperf-006/native-ci-01/archive.json"
+      ],
+      "result": "Сравнили три варианта отрисовки 14 цветов на одном Git-коммите 4b577cb6. Для штатного режима, общего MultiMesh и пространственных партий p95 600-секундного прогона составил 21,68085, 22,36800 и 22,39800 мс. Штатный режим выбран для игры. Все 46 сравнений PNG дали одинаковые пиксели. Сохранены сырые трассы, счётчики и результаты Mesa llvmpipe. Принято после независимого ревью и 10 проверок CI. [Принятый PR №103](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/103)."
     },
     {
       "id": "VPERF-007",

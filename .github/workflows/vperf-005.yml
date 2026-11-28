@@ -2,6 +2,7 @@ name: VPERF-005 texture memory
 
 on:
   pull_request:
+    branches: [main]
     paths:
       - '.github/workflows/vperf-005.yml'
       - 'tools/qa/performance/texture_budget/**'
@@ -12,6 +13,11 @@ on:
       - 'scripts/presentation/basement_visual_system.gd'
       - 'scripts/presentation/workshop_visual_system.gd'
   workflow_dispatch:
+    inputs:
+      baseline:
+        description: Exact accepted main commit, including VPERF-004 accounting
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -23,21 +29,26 @@ jobs:
     timeout-minutes: 60
     env:
       VPERF_TEXTURE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      VPERF_TEXTURE_BASE: ${{ github.event.pull_request.base.sha || inputs.baseline }}
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ env.VPERF_TEXTURE_HEAD }}
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Install X11 and verifier dependencies
+      - name: Verify exact accepted baseline and candidate
+        run: |
+          python -m pip install Pillow==11.3.0
+          python tools/run.py qa.performance.texture_budget.pair preflight \
+            --expected-base "$VPERF_TEXTURE_BASE" --expected-head "$VPERF_TEXTURE_HEAD"
+      - name: Install X11 dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation xvfb xauth openbox libgl1-mesa-dri libglx-mesa0
-          python -m pip install Pillow==11.3.0
       - name: Download and verify Godot 4.7.1
         run: |
           capture_dir="$RUNNER_TEMP/vperf-005"
@@ -55,13 +66,13 @@ jobs:
             openbox --sm-disable > "$RUNNER_TEMP/vperf-005/window-manager.txt" 2>&1 &
             wm=$!
             trap '\''kill "$wm" 2>/dev/null || true'\'' EXIT
-            python tools/run.py qa.performance.texture_budget.pair collect --output "$VPERF_TEXTURE_OUTPUT" --expected-head "$VPERF_TEXTURE_HEAD" |
+            python tools/run.py qa.performance.texture_budget.pair collect --output "$VPERF_TEXTURE_OUTPUT" --expected-base "$VPERF_TEXTURE_BASE" --expected-head "$VPERF_TEXTURE_HEAD" |
               tee "$RUNNER_TEMP/vperf-005/collection.txt"
           '
       - name: Recompute paired metrics and verify native witnesses
         run: |
           set -o pipefail
-          python tools/run.py qa.performance.texture_budget.pair verify --output "$VPERF_TEXTURE_OUTPUT" --expected-head "$VPERF_TEXTURE_HEAD" |
+          python tools/run.py qa.performance.texture_budget.pair verify --output "$VPERF_TEXTURE_OUTPUT" --expected-base "$VPERF_TEXTURE_BASE" --expected-head "$VPERF_TEXTURE_HEAD" |
             tee "$RUNNER_TEMP/vperf-005/summary.json"
       - name: Retain raw observations and partial failure receipts
         if: always()
