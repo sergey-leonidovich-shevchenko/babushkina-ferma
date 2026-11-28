@@ -1,0 +1,1298 @@
+{
+  "source": {
+    "schema": 3,
+    "task": "VPERF-005",
+    "baseline": "b65a63a07c364a36284b1632f787270300e05abd",
+    "head": "0cac6ca889109f1ed59169705ded3bb3b7106890",
+    "variants": {
+      "baseline": {
+        "commit": "b65a63a07c364a36284b1632f787270300e05abd",
+        "tree": "f1f91d6209ed9aa4afe6202cfd3a36d8e7fdc272",
+        "export_git_blobs_sha256": "6f963d21af2f0246328338b2a7397efb6a23c0861cd2876e82261637436e016c",
+        "project_godot_sha256": "e0cbd130ff3e6d2f7f1fab8f73f9a1533dc19339733cb2659fd130fcd819bcd4",
+        "configuration": {
+          "tools/qa/performance/perf_contract_capture.gd": "014561944158ae231842c7719ca2c4df924925dbe5711a5145f338fc7c68baa8",
+          "docs/reports/visual-overhaul/vbase-003/camera-points.json": "3848320b5130ce3b29baf65a0a6ca1705e0675f2186d28934cc9d8ff9f2df7b8",
+          "docs/reports/visual-overhaul/vperf-002/budget.json": "0af16272471c16c40c695aed45f3e51759e1ec115a8c51d05097dc573540e081",
+          "tools/qa/camera/visual_camera_points.gd": "2c3e44fd91c7a3ed1ce93f448d0447127955db5380b9f86c5325b8e2894220b7",
+          "project_settings_excluding_build_version": "035de3a49f03ad1f7ba78ccd728646141914a0e105b313bc91d529b3ffa255e7"
+        }
+      },
+      "candidate": {
+        "commit": "0cac6ca889109f1ed59169705ded3bb3b7106890",
+        "tree": "f2db2197e3a04725620b31ed2318af820ec78270",
+        "export_git_blobs_sha256": "c9d97dfd96ef50ce0cdf8c153f5bcfe0b97583fa008c99f676b94f9a32f408b3",
+        "project_godot_sha256": "e892860be103a7b15de857f39d521f20a6a709041b6f777e747088625f27535a",
+        "configuration": {
+          "tools/qa/performance/perf_contract_capture.gd": "014561944158ae231842c7719ca2c4df924925dbe5711a5145f338fc7c68baa8",
+          "docs/reports/visual-overhaul/vbase-003/camera-points.json": "3848320b5130ce3b29baf65a0a6ca1705e0675f2186d28934cc9d8ff9f2df7b8",
+          "docs/reports/visual-overhaul/vperf-002/budget.json": "0af16272471c16c40c695aed45f3e51759e1ec115a8c51d05097dc573540e081",
+          "tools/qa/camera/visual_camera_points.gd": "2c3e44fd91c7a3ed1ce93f448d0447127955db5380b9f86c5325b8e2894220b7",
+          "project_settings_excluding_build_version": "035de3a49f03ad1f7ba78ccd728646141914a0e105b313bc91d529b3ffa255e7"
+        }
+      }
+    },
+    "tooling": {
+      "tools/qa/performance/texture_budget/witness.gd": "3523fd7c9c0ae743c281c6eafc9c107c8c765960c2c9515402bed9129f01096c",
+      ".github/workflows/vperf-005.yml": "d612009c51a3cca10ab4769d64a1fa9fce149f76e92912ad0841c08f40c72fb4",
+      "tools/qa/performance/texture_budget/pair.py": "7a8d0a153830537daf33728be6eb503fdf67ae021f3c8cf6eacc3a672ee708e3",
+      "tools/qa/performance/texture_budget/inventory.py": "6503d0d948266dd391ea87664fae94f4d00dc7da5812f38c772c3f54a33d3957",
+      "tools/qa/performance/perf_contract.py": "9001bab28f3dc583f6bf7dedbaa901d4b5ae87cda06055e25af16571ec2638fc",
+      "tools/qa/performance/pass_cost/collect.py": "a5aa1a1fde8de0452d30a74f75e35c370cda7213156a0f7f182c7ab37754e3a5",
+      "tools/qa/performance/pass_cost/contract.py": "4410ea970a72a32d240894cb42c2539d5ba9a6988933284aadde96d918efc366",
+      "tools/common/git.py": "4387c77bad0fb536b9391e05b2a8aa31c3701fcb2385f14f320d256ed202e6c8",
+      "tools/common/paths.py": "3cc7f84bdd520e8489d60f05b2050999c841f403eec91aa56574ecdc5feb389e"
+    },
+    "configuration": {
+      "location": "overworld",
+      "entry_id": "overworld-entry-v1",
+      "entry_source": "docs/reports/visual-overhaul/vbase-003/camera-points.json",
+      "path": "Stationary at the village entry during samples. Native world and clock advance, with no character input or location transition.",
+      "player_world_xy": [
+        600.25,
+        700.25
+      ],
+      "camera_offset_xy": [
+        120.25,
+        430.25
+      ],
+      "camera_tolerance_world_units_exclusive": 0.001,
+      "seed": 20261015,
+      "starting_day": 1,
+      "starting_minutes_before_warmup": 720,
+      "starting_weather": "clear",
+      "window_mode": "windowed",
+      "physical_window_px": [
+        1152,
+        648
+      ],
+      "physical_root_viewport_px": [
+        1152,
+        648
+      ],
+      "physical_readback_px": [
+        1152,
+        648
+      ],
+      "logical_world_field": [
+        960,
+        540
+      ],
+      "world_scale": 1.2,
+      "hud_scale": 1,
+      "locale": "ru",
+      "quality": "Production defaults, including standard lighting and accepted overworld visuals",
+      "reduced_motion": true,
+      "screen_shake": false,
+      "audio_enabled": false,
+      "vsync": "enabled",
+      "max_fps_engine_cap": 0,
+      "physics_hz": 60,
+      "pause_on_focus_loss": false,
+      "focus_required_throughout": true
+    },
+    "export_inputs": [
+      "project.godot",
+      "VERSION",
+      "main.tscn",
+      "assets",
+      "scripts",
+      "tools/qa",
+      "docs/reports/visual-overhaul/vperf-002/budget.json",
+      "docs/reports/visual-overhaul/vbase-003/camera-points.json",
+      "docs/epics/visual-overhaul-2026-10/evidence/native-1152.json",
+      "docs/reports/visual-overhaul/vperf-001/native",
+      "docs/reports/visual-overhaul/vperf-003/native-ci-01/summary.json"
+    ],
+    "export_paths": {
+      "baseline": "/tmp/vperf-005-4f6okycm/baseline",
+      "candidate": "/tmp/vperf-005-4f6okycm/candidate"
+    },
+    "schedule": [
+      [
+        "repeat-1",
+        "baseline",
+        30
+      ],
+      [
+        "repeat-1",
+        "candidate",
+        30
+      ],
+      [
+        "repeat-2",
+        "candidate",
+        30
+      ],
+      [
+        "repeat-2",
+        "baseline",
+        30
+      ],
+      [
+        "repeat-3",
+        "baseline",
+        30
+      ],
+      [
+        "repeat-3",
+        "candidate",
+        30
+      ],
+      [
+        "long-cycle",
+        "candidate",
+        600
+      ],
+      [
+        "long-cycle",
+        "baseline",
+        600
+      ]
+    ],
+    "host": {
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "logical_cpu_count": 4,
+      "ram_bytes": 16464273408
+    },
+    "engine": "4.7.1.stable.official.a13da4feb",
+    "engine_binary_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+    "runner_id": "46157303212",
+    "runner_attempt": "1",
+    "complete": true
+  },
+  "startup_nominal_rgba8_reduction_bytes": 50320512,
+  "startup": {
+    "baseline": {
+      "dependency_count": 1047,
+      "texture_count": 301,
+      "rgba8_estimate": 440811004,
+      "texture_disk_bytes": 117449179
+    },
+    "candidate": {
+      "dependency_count": 944,
+      "texture_count": 293,
+      "rgba8_estimate": 390490492,
+      "texture_disk_bytes": 101066274
+    }
+  },
+  "observed_paired_texture_delta_median_bytes": -67072576.0,
+  "actual_native_configuration": {
+    "vsync": 0,
+    "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "engine": "4.7.1-stable (official)",
+    "screen_scale": 1.0,
+    "hidpi": true
+  },
+  "witness": {
+    "states": {
+      "baseline": {
+        "after_workshop_draw": [
+          "res://assets/game/artisan/candlebench_atlas_a.png",
+          "res://assets/game/artisan/fermenter_atlas_a.png",
+          "res://assets/game/artisan/fruit_press_atlas_a.png",
+          "res://assets/game/artisan/gardenbench_atlas_a.png",
+          "res://assets/game/artisan/loom_atlas_a.png",
+          "res://assets/game/artisan/preserver_atlas_a.png",
+          "res://assets/game/artisan/smoker_atlas_a.png",
+          "res://assets/game/artisan/tannery_atlas_a.png"
+        ],
+        "atlas_readback": {
+          "res://assets/game/artisan/candlebench_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "4908e175060cf8fe76e5d9a269c92542250c8abe5862ef11a5d5bb33cf498f9e",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/fermenter_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "15d7c1327850f5a98086ea0f5926fac8be7388273f7095a7f6e6eb438943cd2f",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/fruit_press_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "4c7f1e1870bbf9f773d9dc8bd20dc5732e0ff0ea2367e968f48b700911ca241d",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/gardenbench_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "ae7b4af331813fc7e8eb6f50e9d206e8dcca4643b40a834d472c4ce0a8a80827",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/loom_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "2537c313c69394420f2fd4db77d1e3e3d187a94c07bfcb32c5cfff496c96158f",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/preserver_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "26822b8ffa2ab12db0d0db7dad2445fb4c1a09c6d1e7b3bbe2c5f0df5bc9501e",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/smoker_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "4c451f7ad22642a3d8b03581c050db57fa2ed561f0b86e0559124e10e0b2afed",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/tannery_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "b2313c292dbee90f59f0824e73e845a00b128d2eaa3f676bc688f44a1f34f8f0",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          }
+        },
+        "overworld": {
+          "camera": [
+            120.250030517578,
+            430.25
+          ],
+          "day": 1,
+          "facing": [
+            0.0,
+            1.0
+          ],
+          "id": "overworld-entry-v1",
+          "location": "overworld",
+          "minutes": 720.0,
+          "phase": "day",
+          "physics_processing": false,
+          "player": [
+            600.25,
+            700.25
+          ],
+          "season": "spring",
+          "seed": 20261015,
+          "walkable": "walkable",
+          "weather": "clear"
+        },
+        "profile": "Codex-VPERF-005-e9f4c6cd4955421fa1d7c804c231e09f",
+        "startup_cached": [
+          "res://assets/game/artisan/candlebench_atlas_a.png",
+          "res://assets/game/artisan/fermenter_atlas_a.png",
+          "res://assets/game/artisan/fruit_press_atlas_a.png",
+          "res://assets/game/artisan/gardenbench_atlas_a.png",
+          "res://assets/game/artisan/loom_atlas_a.png",
+          "res://assets/game/artisan/preserver_atlas_a.png",
+          "res://assets/game/artisan/smoker_atlas_a.png",
+          "res://assets/game/artisan/tannery_atlas_a.png"
+        ],
+        "workshop_camera": [
+          180.0,
+          426.0
+        ],
+        "workshop_save": {
+          "next_id": 2,
+          "objects": [
+            {
+              "direction": 0,
+              "duration": 5.0,
+              "energy": 1,
+              "id": 1,
+              "kind": "fruit_press",
+              "level": 1,
+              "paid": {
+                "metal": 2,
+                "nails": 4,
+                "plank": 6
+              },
+              "phase": "building",
+              "production": {
+                "completed": 0,
+                "fuel": "wood",
+                "heat": 0.0,
+                "level": 1,
+                "queue": []
+              },
+              "target": 1,
+              "work": 0.0,
+              "x": 25,
+              "y": 16
+            }
+          ],
+          "revision": 1,
+          "version": 1
+        }
+      },
+      "candidate": {
+        "after_workshop_draw": [
+          "res://assets/game/artisan/fruit_press_atlas_a.png"
+        ],
+        "atlas_readback": {
+          "res://assets/game/artisan/candlebench_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "4908e175060cf8fe76e5d9a269c92542250c8abe5862ef11a5d5bb33cf498f9e",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/fermenter_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "15d7c1327850f5a98086ea0f5926fac8be7388273f7095a7f6e6eb438943cd2f",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/fruit_press_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "4c7f1e1870bbf9f773d9dc8bd20dc5732e0ff0ea2367e968f48b700911ca241d",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/gardenbench_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "ae7b4af331813fc7e8eb6f50e9d206e8dcca4643b40a834d472c4ce0a8a80827",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/loom_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "2537c313c69394420f2fd4db77d1e3e3d187a94c07bfcb32c5cfff496c96158f",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/preserver_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "26822b8ffa2ab12db0d0db7dad2445fb4c1a09c6d1e7b3bbe2c5f0df5bc9501e",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/smoker_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "4c451f7ad22642a3d8b03581c050db57fa2ed561f0b86e0559124e10e0b2afed",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          },
+          "res://assets/game/artisan/tannery_atlas_a.png": {
+            "decoded_bytes": 6290064,
+            "decoded_sha256": "b2313c292dbee90f59f0824e73e845a00b128d2eaa3f676bc688f44a1f34f8f0",
+            "image_format": 5,
+            "mipmaps": false,
+            "size": [
+              1254.0,
+              1254.0
+            ]
+          }
+        },
+        "overworld": {
+          "camera": [
+            120.250030517578,
+            430.25
+          ],
+          "day": 1,
+          "facing": [
+            0.0,
+            1.0
+          ],
+          "id": "overworld-entry-v1",
+          "location": "overworld",
+          "minutes": 720.0,
+          "phase": "day",
+          "physics_processing": false,
+          "player": [
+            600.25,
+            700.25
+          ],
+          "season": "spring",
+          "seed": 20261015,
+          "walkable": "walkable",
+          "weather": "clear"
+        },
+        "profile": "Codex-VPERF-005-f26d70236e954d0291eba8ea6c1bacea",
+        "startup_cached": [],
+        "workshop_camera": [
+          180.0,
+          426.0
+        ],
+        "workshop_save": {
+          "next_id": 2,
+          "objects": [
+            {
+              "direction": 0,
+              "duration": 5.0,
+              "energy": 1,
+              "id": 1,
+              "kind": "fruit_press",
+              "level": 1,
+              "paid": {
+                "metal": 2,
+                "nails": 4,
+                "plank": 6
+              },
+              "phase": "building",
+              "production": {
+                "completed": 0,
+                "fuel": "wood",
+                "heat": 0.0,
+                "level": 1,
+                "queue": []
+              },
+              "target": 1,
+              "work": 0.0,
+              "x": 25,
+              "y": 16
+            }
+          ],
+          "revision": 1,
+          "version": 1
+        }
+      }
+    },
+    "images": {
+      "overworld": {
+        "max_channel_rms_0_255": 0.0,
+        "changed_bounds": null
+      },
+      "workshop": {
+        "max_channel_rms_0_255": 0.0,
+        "changed_bounds": null,
+        "station_region": {
+          "bounds": [
+            502,
+            188,
+            626,
+            296
+          ],
+          "max_channel_rms_0_255": 0.0
+        }
+      }
+    }
+  },
+  "runs": {
+    "repeat-1": {
+      "baseline": {
+        "interval_ms": {
+          "p50": 17.788,
+          "p95": 20.128700000000002,
+          "p99": 21.1604,
+          "max": 27.34
+        },
+        "engine_frame_ms": {
+          "p50": 16.943,
+          "p95": 18.446,
+          "p99": 24.219,
+          "max": 24.219
+        },
+        "engine_physics_ms": {
+          "p50": 2.858,
+          "p95": 3.451,
+          "p99": 3.629,
+          "max": 3.629
+        },
+        "callback_span_ms": {
+          "p50": 0.082,
+          "p95": 0.098,
+          "p99": 0.107,
+          "max": 0.127
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 243.0,
+          "p99": 243.0,
+          "max": 243.0
+        },
+        "static_bytes": {
+          "p50": 139845830.0,
+          "p95": 139845830.0,
+          "p99": 139845830.0,
+          "max": 139845982.0
+        },
+        "seconds": 30.015475000000006,
+        "frames": 1667,
+        "simulation": {
+          "physics_frame": 1800.0,
+          "absolute_minutes": 29.999999999972943
+        },
+        "maintenance_cycles": 1.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 695621772.0,
+            "p95": 695621772.0,
+            "p99": 695621772.0,
+            "max": 695621772.0
+          }
+        },
+        "render": {
+          "frames": 1666,
+          "seconds": 29.99821600000001,
+          "interval_ms": {
+            "p50": 17.78,
+            "p95": 20.150750000000002,
+            "p99": 21.157849999999996,
+            "max": 26.812
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1115639808.0,
+          "p95": 1115639808.0,
+          "p99": 1115639808.0,
+          "max": 1115639808
+        }
+      },
+      "candidate": {
+        "interval_ms": {
+          "p50": 18.063,
+          "p95": 20.345,
+          "p99": 21.289599999999997,
+          "max": 25.2
+        },
+        "engine_frame_ms": {
+          "p50": 17.098,
+          "p95": 18.741,
+          "p99": 20.236,
+          "max": 20.236
+        },
+        "engine_physics_ms": {
+          "p50": 2.814,
+          "p95": 3.439,
+          "p99": 3.477,
+          "max": 3.477
+        },
+        "callback_span_ms": {
+          "p50": 0.084,
+          "p95": 0.099,
+          "p99": 0.107,
+          "max": 0.121
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 243.0,
+          "p99": 243.0,
+          "max": 243.0
+        },
+        "static_bytes": {
+          "p50": 139560059.0,
+          "p95": 139560059.0,
+          "p99": 139560059.0,
+          "max": 139560211.0
+        },
+        "seconds": 30.010298000000038,
+        "frames": 1641,
+        "simulation": {
+          "physics_frame": 1799.0,
+          "absolute_minutes": 29.983333333306064
+        },
+        "maintenance_cycles": 1.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 628549196.0,
+            "p95": 628549196.0,
+            "p99": 628549196.0,
+            "max": 628549196.0
+          }
+        },
+        "render": {
+          "frames": 1640,
+          "seconds": 29.987574,
+          "interval_ms": {
+            "p50": 18.061,
+            "p95": 20.49305,
+            "p99": 21.339009999999995,
+            "max": 22.949
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1063944192.0,
+          "p95": 1063944192.0,
+          "p99": 1063944192.0,
+          "max": 1063944192
+        }
+      },
+      "delta_candidate_minus_baseline": {
+        "render_p95_ms": 0.34229999999999805,
+        "texture_counter_p50_bytes": -67072576.0
+      }
+    },
+    "repeat-2": {
+      "candidate": {
+        "interval_ms": {
+          "p50": 18.242,
+          "p95": 20.494,
+          "p99": 21.4665,
+          "max": 23.563
+        },
+        "engine_frame_ms": {
+          "p50": 17.038,
+          "p95": 18.644,
+          "p99": 20.841,
+          "max": 20.841
+        },
+        "engine_physics_ms": {
+          "p50": 2.862,
+          "p95": 3.581,
+          "p99": 3.628,
+          "max": 3.628
+        },
+        "callback_span_ms": {
+          "p50": 0.086,
+          "p95": 0.1,
+          "p99": 0.10878999999999997,
+          "max": 0.127
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 243.0,
+          "p99": 243.0,
+          "max": 243.0
+        },
+        "static_bytes": {
+          "p50": 139560059.0,
+          "p95": 139560059.0,
+          "p99": 139560059.0,
+          "max": 139560211.0
+        },
+        "seconds": 30.01241499999999,
+        "frames": 1622,
+        "simulation": {
+          "physics_frame": 1800.0,
+          "absolute_minutes": 29.999999999973056
+        },
+        "maintenance_cycles": 1.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 628549196.0,
+            "p95": 628549196.0,
+            "p99": 628549196.0,
+            "max": 628549196.0
+          }
+        },
+        "render": {
+          "frames": 1621,
+          "seconds": 29.994603000000012,
+          "interval_ms": {
+            "p50": 18.221,
+            "p95": 20.719,
+            "p99": 21.397199999999998,
+            "max": 24.528
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1065787392.0,
+          "p95": 1065787392.0,
+          "p99": 1065787392.0,
+          "max": 1065787392
+        }
+      },
+      "baseline": {
+        "interval_ms": {
+          "p50": 18.076500000000003,
+          "p95": 20.37795,
+          "p99": 21.33511,
+          "max": 27.439
+        },
+        "engine_frame_ms": {
+          "p50": 17.049,
+          "p95": 19.864,
+          "p99": 22.531,
+          "max": 22.531
+        },
+        "engine_physics_ms": {
+          "p50": 2.79,
+          "p95": 3.15,
+          "p99": 3.252,
+          "max": 3.252
+        },
+        "callback_span_ms": {
+          "p50": 0.086,
+          "p95": 0.101,
+          "p99": 0.109,
+          "max": 0.118
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 243.0,
+          "p99": 243.0,
+          "max": 243.0
+        },
+        "static_bytes": {
+          "p50": 139845830.0,
+          "p95": 139845830.0,
+          "p99": 139845830.0,
+          "max": 139845982.0
+        },
+        "seconds": 30.000297999999944,
+        "frames": 1642,
+        "simulation": {
+          "physics_frame": 1799.0,
+          "absolute_minutes": 29.983333333306064
+        },
+        "maintenance_cycles": 1.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 695621772.0,
+            "p95": 695621772.0,
+            "p99": 695621772.0,
+            "max": 695621772.0
+          }
+        },
+        "render": {
+          "frames": 1641,
+          "seconds": 29.983005999999957,
+          "interval_ms": {
+            "p50": 18.072,
+            "p95": 20.497,
+            "p99": 21.617,
+            "max": 25.337
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1116389376.0,
+          "p95": 1116389376.0,
+          "p99": 1116389376.0,
+          "max": 1116389376
+        }
+      },
+      "delta_candidate_minus_baseline": {
+        "render_p95_ms": 0.2220000000000013,
+        "texture_counter_p50_bytes": -67072576.0
+      }
+    },
+    "repeat-3": {
+      "baseline": {
+        "interval_ms": {
+          "p50": 17.256,
+          "p95": 19.592799999999997,
+          "p99": 20.737559999999995,
+          "max": 22.619
+        },
+        "engine_frame_ms": {
+          "p50": 16.45,
+          "p95": 18.146,
+          "p99": 18.441,
+          "max": 18.441
+        },
+        "engine_physics_ms": {
+          "p50": 2.761,
+          "p95": 3.249,
+          "p99": 3.36,
+          "max": 3.36
+        },
+        "callback_span_ms": {
+          "p50": 0.076,
+          "p95": 0.092,
+          "p99": 0.102,
+          "max": 0.116
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 243.0,
+          "p99": 243.0,
+          "max": 243.0
+        },
+        "static_bytes": {
+          "p50": 139845830.0,
+          "p95": 139845830.0,
+          "p99": 139845830.0,
+          "max": 139845982.0
+        },
+        "seconds": 30.00246499999999,
+        "frames": 1717,
+        "simulation": {
+          "physics_frame": 1798.0,
+          "absolute_minutes": 29.96666666663907
+        },
+        "maintenance_cycles": 1.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 695621772.0,
+            "p95": 695621772.0,
+            "p99": 695621772.0,
+            "max": 695621772.0
+          }
+        },
+        "render": {
+          "frames": 1716,
+          "seconds": 29.985077999999994,
+          "interval_ms": {
+            "p50": 17.261499999999998,
+            "p95": 19.4675,
+            "p99": 20.921649999999996,
+            "max": 23.158
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1114738688.0,
+          "p95": 1114738688.0,
+          "p99": 1114738688.0,
+          "max": 1114738688
+        }
+      },
+      "candidate": {
+        "interval_ms": {
+          "p50": 16.015,
+          "p95": 16.861,
+          "p99": 17.662679999999998,
+          "max": 19.555
+        },
+        "engine_frame_ms": {
+          "p50": 15.071,
+          "p95": 16.957,
+          "p99": 17.004,
+          "max": 17.183
+        },
+        "engine_physics_ms": {
+          "p50": 2.509,
+          "p95": 3.084,
+          "p99": 3.212,
+          "max": 3.212
+        },
+        "callback_span_ms": {
+          "p50": 0.065,
+          "p95": 0.12,
+          "p99": 0.13402,
+          "max": 0.17
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 243.0,
+          "p99": 243.0,
+          "max": 243.0
+        },
+        "static_bytes": {
+          "p50": 139560059.0,
+          "p95": 139560059.0,
+          "p99": 139560059.0,
+          "max": 139560211.0
+        },
+        "seconds": 30.01267800000008,
+        "frames": 1899,
+        "simulation": {
+          "physics_frame": 1800.0,
+          "absolute_minutes": 29.999999999972943
+        },
+        "maintenance_cycles": 1.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 628549196.0,
+            "p95": 628549196.0,
+            "p99": 628549196.0,
+            "max": 628549196.0
+          }
+        },
+        "render": {
+          "frames": 1898,
+          "seconds": 29.996027999999992,
+          "interval_ms": {
+            "p50": 16.02,
+            "p95": 16.876,
+            "p99": 17.603199999999998,
+            "max": 19.636
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1064542208.0,
+          "p95": 1064542208.0,
+          "p99": 1064542208.0,
+          "max": 1064542208
+        }
+      },
+      "delta_candidate_minus_baseline": {
+        "render_p95_ms": -2.5915,
+        "texture_counter_p50_bytes": -67072576.0
+      }
+    },
+    "long-cycle": {
+      "candidate": {
+        "interval_ms": {
+          "p50": 16.7,
+          "p95": 20.2844,
+          "p99": 21.382,
+          "max": 27.354
+        },
+        "engine_frame_ms": {
+          "p50": 16.438,
+          "p95": 19.122,
+          "p99": 20.973,
+          "max": 24.036
+        },
+        "engine_physics_ms": {
+          "p50": 2.544,
+          "p95": 3.149,
+          "p99": 3.396,
+          "max": 3.675
+        },
+        "callback_span_ms": {
+          "p50": 0.066,
+          "p95": 0.085,
+          "p99": 0.132,
+          "max": 0.222
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 250.0,
+          "p99": 250.0,
+          "max": 250.0
+        },
+        "static_bytes": {
+          "p50": 139560095.0,
+          "p95": 139570881.0,
+          "p99": 139570881.0,
+          "max": 139571385.0
+        },
+        "seconds": 600.0048140000056,
+        "frames": 34953,
+        "simulation": {
+          "physics_frame": 35999.0,
+          "absolute_minutes": 599.983333332789
+        },
+        "maintenance_cycles": 20.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 628549196.0,
+            "p95": 628549196.0,
+            "p99": 628549196.0,
+            "max": 628549196.0
+          }
+        },
+        "render": {
+          "frames": 34952,
+          "seconds": 599.9889439999981,
+          "interval_ms": {
+            "p50": 16.709,
+            "p95": 20.267,
+            "p99": 21.407,
+            "max": 27.83
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1064112128.0,
+          "p95": 1064112128.0,
+          "p99": 1064112128.0,
+          "max": 1064112128
+        },
+        "texture_counter_by_minute": [
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628549196.0,
+              "p95": 628549196.0,
+              "p99": 628549196.0,
+              "max": 628549196.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628549196.0,
+              "p95": 628549196.0,
+              "p99": 628549196.0,
+              "max": 628549196.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628549196.0,
+              "p95": 628549196.0,
+              "p99": 628549196.0,
+              "max": 628549196.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628549196.0,
+              "p95": 628549196.0,
+              "p99": 628549196.0,
+              "max": 628549196.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628549196.0,
+              "p95": 628549196.0,
+              "p99": 628549196.0,
+              "max": 628549196.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628461816.0,
+              "p95": 628461816.0,
+              "p99": 628549196.0,
+              "max": 628549196.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628461816.0,
+              "p95": 628461816.0,
+              "p99": 628461816.0,
+              "max": 628461816.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628461816.0,
+              "p95": 628461816.0,
+              "p99": 628461816.0,
+              "max": 628461816.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628461816.0,
+              "p95": 628461816.0,
+              "p99": 628461816.0,
+              "max": 628461816.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 628461816.0,
+              "p95": 628461816.0,
+              "p99": 628461816.0,
+              "max": 628461816.0
+            }
+          }
+        ]
+      },
+      "baseline": {
+        "interval_ms": {
+          "p50": 16.943,
+          "p95": 20.3035,
+          "p99": 21.478,
+          "max": 24.967
+        },
+        "engine_frame_ms": {
+          "p50": 16.388,
+          "p95": 18.943,
+          "p99": 19.759,
+          "max": 20.485
+        },
+        "engine_physics_ms": {
+          "p50": 2.573,
+          "p95": 3.105,
+          "p99": 3.352,
+          "max": 3.569
+        },
+        "callback_span_ms": {
+          "p50": 0.069,
+          "p95": 0.087,
+          "p99": 0.13,
+          "max": 0.271
+        },
+        "draw_calls": {
+          "p50": 243.0,
+          "p95": 250.0,
+          "p99": 250.0,
+          "max": 250.0
+        },
+        "static_bytes": {
+          "p50": 139845866.0,
+          "p95": 139856652.0,
+          "p99": 139856652.0,
+          "max": 139857156.0
+        },
+        "seconds": 600.0177010000008,
+        "frames": 34651,
+        "simulation": {
+          "physics_frame": 36000.0,
+          "absolute_minutes": 599.999999999452
+        },
+        "maintenance_cycles": 20.0,
+        "texture_counter": {
+          "status": "observed",
+          "bytes": {
+            "p50": 695621772.0,
+            "p95": 695621772.0,
+            "p99": 695621772.0,
+            "max": 695621772.0
+          }
+        },
+        "render": {
+          "frames": 34650,
+          "seconds": 600.0013349999955,
+          "interval_ms": {
+            "p50": 16.949,
+            "p95": 20.300549999999994,
+            "p99": 21.556,
+            "max": 24.574
+          }
+        },
+        "process_rss_bytes": {
+          "p50": 1115652096.0,
+          "p95": 1115652096.0,
+          "p99": 1115652096.0,
+          "max": 1115652096
+        },
+        "texture_counter_by_minute": [
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695621772.0,
+              "p95": 695621772.0,
+              "p99": 695621772.0,
+              "max": 695621772.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695621772.0,
+              "p95": 695621772.0,
+              "p99": 695621772.0,
+              "max": 695621772.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695621772.0,
+              "p95": 695621772.0,
+              "p99": 695621772.0,
+              "max": 695621772.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695621772.0,
+              "p95": 695621772.0,
+              "p99": 695621772.0,
+              "max": 695621772.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695621772.0,
+              "p95": 695621772.0,
+              "p99": 695621772.0,
+              "max": 695621772.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695534392.0,
+              "p95": 695534392.0,
+              "p99": 695621772.0,
+              "max": 695621772.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695534392.0,
+              "p95": 695534392.0,
+              "p99": 695534392.0,
+              "max": 695534392.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695534392.0,
+              "p95": 695534392.0,
+              "p99": 695534392.0,
+              "max": 695534392.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695534392.0,
+              "p95": 695534392.0,
+              "p99": 695534392.0,
+              "max": 695534392.0
+            }
+          },
+          {
+            "status": "observed",
+            "bytes": {
+              "p50": 695534392.0,
+              "p95": 695534392.0,
+              "p99": 695534392.0,
+              "max": 695534392.0
+            }
+          }
+        ]
+      },
+      "delta_candidate_minus_baseline": {
+        "render_p95_ms": -0.03354999999999464,
+        "texture_counter_p50_bytes": -67072576.0
+      }
+    }
+  },
+  "hardware_vram_or_fps_accepted": false,
+  "gpu_time_ms": null
+}

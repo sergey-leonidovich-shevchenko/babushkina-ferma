@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
-      BASE: b65a63a07c364a36284b1632f787270300e05abd
+      BASE: ec0911a379805adf096840d6206f5161e8390393
       CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4

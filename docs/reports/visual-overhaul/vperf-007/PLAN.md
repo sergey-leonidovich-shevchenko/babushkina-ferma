@@ -11,11 +11,11 @@ python3 tools/run.py qa.performance.hot_path.foliage.test_trace
 python3 tools/run.py qa.performance.pass_cost.test_verify
 ```
 
-Контрольные трассы и изображения учтены как синтетические. Команда `preflight` сверяет уникальные места наблюдения и пересчитывает хеши файлов в двух Git-экспортах. Принятый ориентир для сравнения — `b65a63a07c364a36284b1632f787270300e05abd`.
+Контрольные трассы и изображения учтены как синтетические. Команда `preflight` сверяет уникальные места наблюдения и пересчитывает хеши файлов в двух Git-экспортах. Принятый ориентир для сравнения — `ec0911a379805adf096840d6206f5161e8390393`.
 
 ```sh
 python3 tools/run.py qa.performance.hot_path.storage.packet preflight \
-  --repo "$PWD" --baseline b65a63a07c364a36284b1632f787270300e05abd \
+  --repo "$PWD" --baseline ec0911a379805adf096840d6206f5161e8390393 \
   --candidate "$(git rev-parse HEAD)"
 ```
 

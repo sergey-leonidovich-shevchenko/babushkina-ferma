@@ -1,0 +1,254 @@
+{
+  "schema": 3,
+  "task": "VPERF-005",
+  "baseline": "b65a63a07c364a36284b1632f787270300e05abd",
+  "head": "0cac6ca889109f1ed59169705ded3bb3b7106890",
+  "variants": {
+    "baseline": {
+      "commit": "b65a63a07c364a36284b1632f787270300e05abd",
+      "tree": "f1f91d6209ed9aa4afe6202cfd3a36d8e7fdc272",
+      "export_git_blobs_sha256": "6f963d21af2f0246328338b2a7397efb6a23c0861cd2876e82261637436e016c",
+      "project_godot_sha256": "e0cbd130ff3e6d2f7f1fab8f73f9a1533dc19339733cb2659fd130fcd819bcd4",
+      "configuration": {
+        "tools/qa/performance/perf_contract_capture.gd": "014561944158ae231842c7719ca2c4df924925dbe5711a5145f338fc7c68baa8",
+        "docs/reports/visual-overhaul/vbase-003/camera-points.json": "3848320b5130ce3b29baf65a0a6ca1705e0675f2186d28934cc9d8ff9f2df7b8",
+        "docs/reports/visual-overhaul/vperf-002/budget.json": "0af16272471c16c40c695aed45f3e51759e1ec115a8c51d05097dc573540e081",
+        "tools/qa/camera/visual_camera_points.gd": "2c3e44fd91c7a3ed1ce93f448d0447127955db5380b9f86c5325b8e2894220b7",
+        "project_settings_excluding_build_version": "035de3a49f03ad1f7ba78ccd728646141914a0e105b313bc91d529b3ffa255e7"
+      }
+    },
+    "candidate": {
+      "commit": "0cac6ca889109f1ed59169705ded3bb3b7106890",
+      "tree": "f2db2197e3a04725620b31ed2318af820ec78270",
+      "export_git_blobs_sha256": "c9d97dfd96ef50ce0cdf8c153f5bcfe0b97583fa008c99f676b94f9a32f408b3",
+      "project_godot_sha256": "e892860be103a7b15de857f39d521f20a6a709041b6f777e747088625f27535a",
+      "configuration": {
+        "tools/qa/performance/perf_contract_capture.gd": "014561944158ae231842c7719ca2c4df924925dbe5711a5145f338fc7c68baa8",
+        "docs/reports/visual-overhaul/vbase-003/camera-points.json": "3848320b5130ce3b29baf65a0a6ca1705e0675f2186d28934cc9d8ff9f2df7b8",
+        "docs/reports/visual-overhaul/vperf-002/budget.json": "0af16272471c16c40c695aed45f3e51759e1ec115a8c51d05097dc573540e081",
+        "tools/qa/camera/visual_camera_points.gd": "2c3e44fd91c7a3ed1ce93f448d0447127955db5380b9f86c5325b8e2894220b7",
+        "project_settings_excluding_build_version": "035de3a49f03ad1f7ba78ccd728646141914a0e105b313bc91d529b3ffa255e7"
+      }
+    }
+  },
+  "tooling": {
+    "tools/qa/performance/texture_budget/witness.gd": "3523fd7c9c0ae743c281c6eafc9c107c8c765960c2c9515402bed9129f01096c",
+    ".github/workflows/vperf-005.yml": "d612009c51a3cca10ab4769d64a1fa9fce149f76e92912ad0841c08f40c72fb4",
+    "tools/qa/performance/texture_budget/pair.py": "7a8d0a153830537daf33728be6eb503fdf67ae021f3c8cf6eacc3a672ee708e3",
+    "tools/qa/performance/texture_budget/inventory.py": "6503d0d948266dd391ea87664fae94f4d00dc7da5812f38c772c3f54a33d3957",
+    "tools/qa/performance/perf_contract.py": "9001bab28f3dc583f6bf7dedbaa901d4b5ae87cda06055e25af16571ec2638fc",
+    "tools/qa/performance/pass_cost/collect.py": "a5aa1a1fde8de0452d30a74f75e35c370cda7213156a0f7f182c7ab37754e3a5",
+    "tools/qa/performance/pass_cost/contract.py": "4410ea970a72a32d240894cb42c2539d5ba9a6988933284aadde96d918efc366",
+    "tools/common/git.py": "4387c77bad0fb536b9391e05b2a8aa31c3701fcb2385f14f320d256ed202e6c8",
+    "tools/common/paths.py": "3cc7f84bdd520e8489d60f05b2050999c841f403eec91aa56574ecdc5feb389e"
+  },
+  "configuration": {
+    "location": "overworld",
+    "entry_id": "overworld-entry-v1",
+    "entry_source": "docs/reports/visual-overhaul/vbase-003/camera-points.json",
+    "path": "Stationary at the village entry during samples. Native world and clock advance, with no character input or location transition.",
+    "player_world_xy": [
+      600.25,
+      700.25
+    ],
+    "camera_offset_xy": [
+      120.25,
+      430.25
+    ],
+    "camera_tolerance_world_units_exclusive": 0.001,
+    "seed": 20261015,
+    "starting_day": 1,
+    "starting_minutes_before_warmup": 720,
+    "starting_weather": "clear",
+    "window_mode": "windowed",
+    "physical_window_px": [
+      1152,
+      648
+    ],
+    "physical_root_viewport_px": [
+      1152,
+      648
+    ],
+    "physical_readback_px": [
+      1152,
+      648
+    ],
+    "logical_world_field": [
+      960,
+      540
+    ],
+    "world_scale": 1.2,
+    "hud_scale": 1,
+    "locale": "ru",
+    "quality": "Production defaults, including standard lighting and accepted overworld visuals",
+    "reduced_motion": true,
+    "screen_shake": false,
+    "audio_enabled": false,
+    "vsync": "enabled",
+    "max_fps_engine_cap": 0,
+    "physics_hz": 60,
+    "pause_on_focus_loss": false,
+    "focus_required_throughout": true
+  },
+  "export_inputs": [
+    "project.godot",
+    "VERSION",
+    "main.tscn",
+    "assets",
+    "scripts",
+    "tools/qa",
+    "docs/reports/visual-overhaul/vperf-002/budget.json",
+    "docs/reports/visual-overhaul/vbase-003/camera-points.json",
+    "docs/epics/visual-overhaul-2026-10/evidence/native-1152.json",
+    "docs/reports/visual-overhaul/vperf-001/native",
+    "docs/reports/visual-overhaul/vperf-003/native-ci-01/summary.json"
+  ],
+  "export_paths": {
+    "baseline": "/tmp/vperf-005-4f6okycm/baseline",
+    "candidate": "/tmp/vperf-005-4f6okycm/candidate"
+  },
+  "schedule": [
+    [
+      "repeat-1",
+      "baseline",
+      30
+    ],
+    [
+      "repeat-1",
+      "candidate",
+      30
+    ],
+    [
+      "repeat-2",
+      "candidate",
+      30
+    ],
+    [
+      "repeat-2",
+      "baseline",
+      30
+    ],
+    [
+      "repeat-3",
+      "baseline",
+      30
+    ],
+    [
+      "repeat-3",
+      "candidate",
+      30
+    ],
+    [
+      "long-cycle",
+      "candidate",
+      600
+    ],
+    [
+      "long-cycle",
+      "baseline",
+      600
+    ]
+  ],
+  "host": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+    "logical_cpu_count": 4,
+    "ram_bytes": 16464273408
+  },
+  "engine": "4.7.1.stable.official.a13da4feb",
+  "engine_binary_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+  "runner_id": "46157303212",
+  "runner_attempt": "1",
+  "complete": true,
+  "artifacts": {
+    "baseline-import.txt": "575527679a71c3dc2c76cd31643acab22b4609353add0fd3d4e776b95f4037da",
+    "baseline-inventory.json": "40397b572d84f479e050548b54bcd36b92eb3cf69a996ec9fa7dcd52d44ea502",
+    "candidate-import.txt": "6a71995694b0937c1d62b225af514ae2bfbdae5e449e51e5c9f142ad0ef0ed1d",
+    "candidate-inventory.json": "8a027cf85fb366a5dd685caf4fb2f9fed7c71eda601f13ef2aa6bec86977fa68",
+    "long-cycle/baseline/after.png": "c5b9399a1458867751853da8815cd31d45fc15758b46d16f1c93c9391928e3e1",
+    "long-cycle/baseline/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "long-cycle/baseline/cpu-rss.json": "a0897e1c86a5d6f79f9d0dfeab99e2fbc27d61efca6b59fa508103ce808e3046",
+    "long-cycle/baseline/engine.log": "e07d591c80fcffaf5d4bb52644809382753d153ff3733ab46abd76b80bfff59b",
+    "long-cycle/baseline/launch.json": "68bb54796da0ea9ad0aa3d4b80d1c0c244451c7614971fad469fe148400b1d87",
+    "long-cycle/baseline/render-rows.csv.gz": "c7af91cbe37f0faffa4cc4e30d1d92c693eda079b2c6409d4f2ae3a96fd227c0",
+    "long-cycle/baseline/rows.csv.gz": "ec46c9e5731f1c9c56ea4b6df8609cb2ab65ebd004bef4bcd839362e6bd0c7e3",
+    "long-cycle/baseline/run.json": "dbba723577e0069eb1f721d1c0ec88c38cd8160637966bce477b5db742068af1",
+    "long-cycle/baseline/stdout.txt": "d47c04ea8108a86f02e41a363981502d7157893018454d15ce6b3061effec1ec",
+    "long-cycle/candidate/after.png": "8c046b2a013e216ea286d15b5bd404c60d14facd7b379891739ebde816765199",
+    "long-cycle/candidate/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "long-cycle/candidate/cpu-rss.json": "52cf91caf66176848ddd8ced621c91ab7afd751e2822f0c8ae203878ce865ce5",
+    "long-cycle/candidate/engine.log": "f21b0349a9742f0734ba9ba37e589bbb495a667f8f01f5cfb6c7ff9d3ee616a8",
+    "long-cycle/candidate/launch.json": "d85aadd201b9e08b74306a3ce7a1b691bcd17974a32a41199d83a77d860cb9b6",
+    "long-cycle/candidate/render-rows.csv.gz": "cdeaaa35bf628fef773a7a77ef8c433823b7802de359c69d6f70923aa19db941",
+    "long-cycle/candidate/rows.csv.gz": "f36ec2984ccebf77fd97458ca57df399d31b9fa2235d0e9e0aa0548cc81807e5",
+    "long-cycle/candidate/run.json": "005ec47728f04bddb38fe3776a56d4b2c2c8d421205e4b78f5c1abcc366c49f6",
+    "long-cycle/candidate/stdout.txt": "af66197dd820452e162c3c1318f7c131a7c85ea4f2a7cc66c5eacfa78637cacd",
+    "repeat-1/baseline/after.png": "b2cf2f90fa845f158a841b98a3d1b0cbf2fc899ec61350cb51ab39a65e89591d",
+    "repeat-1/baseline/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "repeat-1/baseline/cpu-rss.json": "06dcd04db642b0a14f7aec310b397a453c587e3887c6f61da550c0fd06c0ad03",
+    "repeat-1/baseline/engine.log": "d04e9be633db242ec942f429c4915e92bec8053d4861344f44fbbf328c25ef44",
+    "repeat-1/baseline/launch.json": "f58e8d82dd27d43f4fe703f1a018cb3f9cebab7589fa28cfd581a508c09ed796",
+    "repeat-1/baseline/render-rows.csv.gz": "1f07f5e1ff24cd4c3d60e72575933758912410a5d0a43dfbb09e939be4f785bc",
+    "repeat-1/baseline/rows.csv.gz": "bca7fb119a7f48456a189b12e24746b61afcac606f9cf91274781ac4358e816b",
+    "repeat-1/baseline/run.json": "eeb976c5544b3883cce48ff195d9a6d774ccba07188b438cd628dac5c3eb5199",
+    "repeat-1/baseline/stdout.txt": "9a2e57a2d330dd31a338376b2c738461a494de4cbc578cf3809bf41de2059e26",
+    "repeat-1/candidate/after.png": "10d3b7faa3164ef2212f1d5dd7aebe5290db94ccb9ca9d032aee6b68c88881e1",
+    "repeat-1/candidate/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "repeat-1/candidate/cpu-rss.json": "abe9d46c65bfc2e25a78bfa51f77a6f1f561b94ba3b46e9fb91d6e0fb485b998",
+    "repeat-1/candidate/engine.log": "fa40e72c992b5ef698d7a438a0cafbd8a5706dd1b4f1125d92117a983540984d",
+    "repeat-1/candidate/launch.json": "c37c26bd2f6cb56855f522b6864ed979031f003f8cafb4a6d01f1f20448dc1fa",
+    "repeat-1/candidate/render-rows.csv.gz": "7c083926ae0ed54b93871e929d6c8c7d889d7b83858a2f4578d79ed482f0cf00",
+    "repeat-1/candidate/rows.csv.gz": "cdd0f3aab0b5058471459ec41e7ea146d9b9d273f40c18b5209b9741d4b985e7",
+    "repeat-1/candidate/run.json": "9a4440c38465d8930eee910cb0281c7cce9722f25a81690e18d206b7d9410559",
+    "repeat-1/candidate/stdout.txt": "993852c4e49d2e454b74f8fc8f46d4c899801e729c41d0c71a327256f16db7b5",
+    "repeat-2/baseline/after.png": "3c6d06aa77a4ed1c26e836fb9860457e9ebc46f12fad7c087331c06804b7d03f",
+    "repeat-2/baseline/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "repeat-2/baseline/cpu-rss.json": "824101f2283e958cc750f19e6c30c2cba03302ce6147d70d493af5948e0bff5f",
+    "repeat-2/baseline/engine.log": "e258db1a429499fbabd5369e8b3048a7dd5b66bcc4cb069c38b6c2c2eea72e5f",
+    "repeat-2/baseline/launch.json": "b5ad55d12fc504b856a2dfccda2a3c0f520f7183ffa1a3b67f6e98c578494a59",
+    "repeat-2/baseline/render-rows.csv.gz": "c300562e9f3ca10fce28b4e77fa595838d32a65a4cdd260838acf6e89ee5b838",
+    "repeat-2/baseline/rows.csv.gz": "9c0f8cf67eb4886f54b3f6aafbf51fb85e5f7263682223ffdc4b1a5fd49a6b08",
+    "repeat-2/baseline/run.json": "21dd9c189dbf691f51dd9beb0da70f471a39312740e3eb94706af59d652eebf4",
+    "repeat-2/baseline/stdout.txt": "d521fe0824c0382cdcf34f037f1050a31954b16e01990b83656409fe873e6c1e",
+    "repeat-2/candidate/after.png": "7194775a105c86d28dc21a79e7adc1c28c473fa602969516be3ff19ff0e2837e",
+    "repeat-2/candidate/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "repeat-2/candidate/cpu-rss.json": "b47f7aac96a73753f1d560ff8ee6871444c75a412c3a0303ad29950214744fec",
+    "repeat-2/candidate/engine.log": "43924926f154b0e308b3730a9c3e8aaf8eb9f4966fb5f9b7514082163f35e5bc",
+    "repeat-2/candidate/launch.json": "74506f8fdecdc97e227bb6dd2bf36186493632526d2aa3bcfdf52d0f00af3168",
+    "repeat-2/candidate/render-rows.csv.gz": "307398251fee7ff44071327dd2044b1886880eacc465c61ac33dcca4e1d86725",
+    "repeat-2/candidate/rows.csv.gz": "eac7e4ea60c300818eb0db1a6fd81585988dddcfae442f43cd34980b433a5e7c",
+    "repeat-2/candidate/run.json": "365d5fd02509ae24d2739885ec16d8f33c8a6f247b773a9639053248abbfee40",
+    "repeat-2/candidate/stdout.txt": "09ac1dbe1809bbb8e2bbabb2b40cece91fc9e84a24bc625cced9b48824b2a469",
+    "repeat-3/baseline/after.png": "10d3b7faa3164ef2212f1d5dd7aebe5290db94ccb9ca9d032aee6b68c88881e1",
+    "repeat-3/baseline/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "repeat-3/baseline/cpu-rss.json": "9adb3b658b9c5aa7787de1f36bab9685091af9aefb2520c00d495449b77252ab",
+    "repeat-3/baseline/engine.log": "f24dfec3d356916a81b7cbcf643887012c0771716bc3281a850376492364a580",
+    "repeat-3/baseline/launch.json": "3cd8e37e3ccc31f53f9605fb677a7d458b2848c393f754c887ad2583f288f7de",
+    "repeat-3/baseline/render-rows.csv.gz": "1911a255a71066050c9c6e0aaa94a1c2e69873b29a3e21824ee66fd9bf1eb9fa",
+    "repeat-3/baseline/rows.csv.gz": "eaae3b72c9ccd61bd2d9cc0bd6be9634fd12d0d6b6d10dee7e8137e4a1def28d",
+    "repeat-3/baseline/run.json": "0d7aa0e82d3a947a54417127741d2f0b128991e6bcb5d80bbfe63694a73984f1",
+    "repeat-3/baseline/stdout.txt": "dcc4c93a9604111be7ab6cd992846409d6aded6f85c39d57181de0d275f731f0",
+    "repeat-3/candidate/after.png": "f251da8adc0c04bce668564f197235f25e312161cc25801812597be3561374f3",
+    "repeat-3/candidate/before.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "repeat-3/candidate/cpu-rss.json": "41771f96d8b41cab3f6b7aaad44d0aeb3f4c5163688476969d7a160e52a26c6e",
+    "repeat-3/candidate/engine.log": "8b75af76928e63abf17b976cdd485078f9badd3872412d474b19517951b84793",
+    "repeat-3/candidate/launch.json": "3c25e754988f542044f88c5b05584c5dc9846f7f63558eb770c77be93f2cddaa",
+    "repeat-3/candidate/render-rows.csv.gz": "df287ec56b3e952fb873bf68d2be38e2b4cead45957d9e0fdb65e80ab1ba397a",
+    "repeat-3/candidate/rows.csv.gz": "cb018ea141080874c9e18986687565ac7000d03a5319f3ecbbf08896f9cef313",
+    "repeat-3/candidate/run.json": "7c187276dd0baa38b5a6040c03eb398010fc5baa8b4813a3491626538844b1ce",
+    "repeat-3/candidate/stdout.txt": "379ac4bc674fa44bab9905123860384cd065ca87131d4d17428bac31ab069185",
+    "witness/baseline/engine.log": "fb48a6b18d5b616535cffa9311aef052370406c6e5ccc4b52d05b08b96f60bdc",
+    "witness/baseline/launch.json": "038f62b4347f4e33b8e226c73d444496ebe27e6f69d2648883c6ab7b7a47ddaf",
+    "witness/baseline/overworld.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "witness/baseline/stdout.txt": "46dd9dc7fcb839d0a53f82f2f944e00f07b2a345a5168e8dfcaae5d7911f007b",
+    "witness/baseline/witness.json": "c96a646d1f689cd6bd47b456c7da92e3fd70902c16e940b62a21561244974b8c",
+    "witness/baseline/workshop.png": "96b5c43272881545d31499bd01ae3aafc5043a956e73dff1d3fcc3a6f8d4ed5c",
+    "witness/candidate/engine.log": "fb48a6b18d5b616535cffa9311aef052370406c6e5ccc4b52d05b08b96f60bdc",
+    "witness/candidate/launch.json": "e47f9114ac054ae2da40cc683464b69395080da282648ef3e36525a22341dbe7",
+    "witness/candidate/overworld.png": "963b863970c76fbdf0a3c35484550488f34f99ea1372db8c061c2d623350eac8",
+    "witness/candidate/stdout.txt": "46dd9dc7fcb839d0a53f82f2f944e00f07b2a345a5168e8dfcaae5d7911f007b",
+    "witness/candidate/witness.json": "d82abcccb02486e45514282c35310f40742db71342e3e21e027f23e9b0875729",
+    "witness/candidate/workshop.png": "96b5c43272881545d31499bd01ae3aafc5043a956e73dff1d3fcc3a6f8d4ed5c"
+  }
+}
