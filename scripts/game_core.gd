@@ -41,6 +41,7 @@ func _process(_delta: float) -> void:
 	)
 	FoliageWind.update(self)
 	GamePreviewController.process(self)
+	preload("res://scripts/presentation/storage_view_cache.gd").prepare_preview(self)
 	if _physics_redraw_pending or pose_changed:
 		_physics_redraw_pending = false
 		queue_redraw()

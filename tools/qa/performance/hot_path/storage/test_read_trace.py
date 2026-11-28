@@ -1,0 +1,230 @@
+"""Synthetic corruption controls. No values here come from an engine run."""
+
+import json
+import unittest
+from copy import deepcopy
+from typing import Any
+
+from tools.common.paths import project_root
+from tools.qa.performance.hot_path.storage.packet import ATL
+from tools.qa.performance.hot_path.storage.read_trace import (
+    FRAME_COUNT,
+    KEYS,
+    NO_FRAMES,
+    ROUTE,
+    SIZE,
+    validate,
+)
+
+Record = dict[str, Any]
+
+ATLAS = json.loads((project_root() / ATL).read_text())["levels"][0]
+CONFIG = {
+    "mode": "candidate",
+    "storage": "cabinet",
+    "revision": "a" * 40,
+    "tree": "b" * 40,
+    "run_id": "1" * 32,
+    "profile": "Codex-VPERF-007-" + "1" * 32,
+    "launch_sha256": "2" * 64,
+}
+ORIGIN = "offline-fixture"
+
+
+def packet(item: str, window: int, seq: int, drawn: int, surface: str, role: str) -> Record:
+    return {
+        "kind": item,
+        "window": window,
+        "action_seq": seq,
+        "us": drawn,
+        "surface": surface,
+        "role": role,
+        "path": ATLAS["file"]
+        if role == "thumbnail"
+        else f"res://assets/game/items/ui/preview/{item}.png",
+        "region": deepcopy(ATLAS["entries"][item]) if role == "thumbnail" else [],
+    }
+
+
+def fixture(*, baseline: bool = False) -> Record:
+    data: Record = {
+        **CONFIG,
+        "mode": "baseline" if baseline else "candidate",
+        "schema": 2,
+        "status": "complete",
+        "origin": ORIGIN,
+        "seed": 20261014,
+        "engine": "fixture",
+        "renderer": "fixture",
+        "adapter": "fixture",
+        "window_size": SIZE,
+        "events": [],
+    }
+    clock = 1_000
+    serial = 0
+    for seq, label in enumerate(ROUTE, 1):
+        window = 2 if label == "reopen-warm" else 1
+        item = {"next-cold": "bread", "burst-b": "bread", "close": ""}.get(label, "apple")
+        cache = {"open-cold": [], "next-cold": ["apple"]}.get(label, ["apple", "bread"])
+        data["events"].append(
+            {
+                "type": "input",
+                "label": label,
+                "seq": seq,
+                "key": KEYS[label],
+                "window": window,
+                "kind": item,
+                "input_us": clock,
+                "selected_us": clock + 10,
+                "cached_before": cache,
+            }
+        )
+        clock += 100
+        if label in NO_FRAMES:
+            continue
+        for index in range(FRAME_COUNT):
+            serial += 1
+            role = (
+                "thumbnail"
+                if not baseline and label.endswith("-cold") and index == 0
+                else "preview"
+            )
+            data["events"].append(
+                {
+                    "type": "frame",
+                    "serial": serial,
+                    "us": clock + 10,
+                    "focused": True,
+                    "window_size": SIZE,
+                    "framebuffer": SIZE,
+                    "action_seq": seq,
+                    "preview_ids": sorted(set(cache + ([item] if role == "preview" else []))),
+                    "packets": [
+                        packet(item, window, seq, clock, "slot", "thumbnail"),
+                        packet(item, window, seq, clock + 1, "detail", role),
+                    ],
+                }
+            )
+            clock += 100
+    return data
+
+
+def result(data: Record, **changes: str) -> Record:
+    return validate(data, ATLAS, origin=ORIGIN, **(CONFIG | changes))
+
+
+def after(data: Record, label: str) -> list[Record]:
+    events: list[Record] = data["events"]
+    start = next(index for index, event in enumerate(events) if event.get("label") == label)
+    return events[start + 1 : start + 1 + FRAME_COUNT]
+
+
+class TraceReader(unittest.TestCase):
+    def test_separate_thumbnail_and_preview_for_cold_and_warm(self) -> None:
+        report = result(fixture())
+        cold, next_cold, warm, superseded, burst, close, reopen = report["results"]
+        self.assertEqual(report["origin"], ORIGIN)
+        self.assertEqual(
+            cold["from_input_us"],
+            {"slot_thumbnail": 110, "detail_thumbnail": 110, "detail_preview": 210},
+        )
+        self.assertEqual(next_cold["cache"], "cold")
+        self.assertEqual(warm["cache"], "warm")
+        self.assertEqual(warm["from_input_us"], {"slot_thumbnail": 110, "detail_preview": 110})
+        self.assertEqual(superseded["status"], "superseded")
+        self.assertNotIn("present_us", superseded)
+        self.assertEqual(burst["item"], "apple")
+        self.assertEqual(close["status"], "closed")
+        self.assertEqual(reopen["window"], 2)
+
+    def test_baseline_direct_full_detail_has_no_synthetic_thumbnail(self) -> None:
+        report = result(fixture(baseline=True), mode="baseline")
+        self.assertNotIn("detail_thumbnail", report["results"][0]["present_us"])
+        self.assertIn("slot_thumbnail", report["results"][0]["present_us"])
+
+    def test_rejects_foreign_item_and_foreign_texture_even_with_correct_label(self) -> None:
+        for field, value in (
+            ("kind", "bread"),
+            ("path", "res://assets/game/items/ui/preview/bread.png"),
+        ):
+            with self.subTest(field=field):
+                data = fixture()
+                after(data, "open-cold")[1]["packets"][1][field] = value
+                with self.assertRaisesRegex(ValueError, "different selected item|foreign item"):
+                    result(data)
+
+    def test_rejects_wrong_atlas_region_at_same_size(self) -> None:
+        data = fixture()
+        after(data, "open-cold")[0]["packets"][0]["region"] = ATLAS["entries"]["bread"]
+        with self.assertRaisesRegex(ValueError, "foreign region"):
+            result(data)
+
+    def test_rejects_present_or_packet_before_selection(self) -> None:
+        for mutate, condition in (
+            (lambda frame: frame.update(us=1005), "present timestamp"),
+            (lambda frame: frame["packets"][1].update(us=1005), "before selection"),
+        ):
+            with self.subTest(condition=condition):
+                data = fixture()
+                mutate(after(data, "open-cold")[0])
+                with self.assertRaisesRegex(ValueError, condition):
+                    result(data)
+
+    def test_rejects_missing_preview_and_truncated_frames(self) -> None:
+        data = fixture()
+        for frame in after(data, "reopen-warm"):
+            frame["packets"].pop()
+        with self.assertRaisesRegex(ValueError, "missing large preview"):
+            result(data)
+        data = fixture()
+        data["events"].pop()
+        with self.assertRaisesRegex(ValueError, "incomplete frame sequence"):
+            result(data)
+
+    def test_rejects_stale_a_frame_and_b_frame_after_final_a(self) -> None:
+        for violation, message in (
+            ("earlier-a", "before selection"),
+            ("late-b", "different selected item"),
+        ):
+            with self.subTest(violation=violation):
+                data = fixture()
+                first_burst = after(data, "burst-a")[0]
+                if violation == "earlier-a":
+                    first_burst["packets"][1]["us"] = after(data, "back-warm")[-1]["us"]
+                else:
+                    first_burst["packets"][1]["kind"] = "bread"
+                with self.assertRaisesRegex(ValueError, message):
+                    result(data)
+
+    def test_rejects_a_physical_frame_in_unpresented_b_segment(self) -> None:
+        data = fixture()
+        index = next(i for i, item in enumerate(data["events"]) if item.get("label") == "burst-a")
+        data["events"].insert(index, deepcopy(data["events"][index - 2]))
+        with self.assertRaisesRegex(ValueError, "burst-b: unexpected frame"):
+            result(data)
+
+    def test_rejects_previous_window_even_when_item_matches(self) -> None:
+        data = fixture()
+        after(data, "reopen-warm")[0]["packets"][1]["window"] = 1
+        with self.assertRaisesRegex(ValueError, "old or unbound window"):
+            result(data)
+
+    def test_rejects_unproven_temperature_and_fixture_as_native(self) -> None:
+        data = fixture()
+        data["events"][0]["cached_before"] = ["apple"]
+        with self.assertRaisesRegex(ValueError, "cache temperature"):
+            result(data)
+        with self.assertRaisesRegex(ValueError, "wrong origin"):
+            validate(fixture(), ATLAS, **CONFIG)
+
+    def test_rejects_changed_focus_or_configuration(self) -> None:
+        data = fixture()
+        after(data, "reopen-warm")[0]["focused"] = False
+        with self.assertRaisesRegex(ValueError, "lost focus"):
+            result(data)
+        with self.assertRaisesRegex(ValueError, "revision"):
+            result(fixture(), revision="c" * 40)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

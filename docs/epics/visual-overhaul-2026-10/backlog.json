@@ -7480,7 +7480,7 @@
       "id": "VPERF-007",
       "epic": "VPERF",
       "title": "Убрать загрузки с горячего пути",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7516,7 +7516,10 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-007-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-007/PLAN.md"
+      ],
+      "result": "Крупное превью шкафа и сундука готовится вне отрисовки. Подготовлены диагностика ресурсов и парный X11-маршрут. Нативные замеры и независимое ревью ожидаются."
     },
     {
       "id": "VPERF-008",

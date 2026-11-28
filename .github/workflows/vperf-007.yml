@@ -1,0 +1,60 @@
+name: VPERF-007 hot path
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vperf-007.yml'
+      - 'tools/qa/performance/hot_path/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paired-hot-path:
+    name: Paired X11 hot path capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      BASE: b65a63a07c364a36284b1632f787270300e05abd
+      CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install X11 and verifier dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation xvfb xauth openbox libgl1-mesa-dri libglx-mesa0
+          python -m pip install Pillow==11.3.0
+      - name: Download and verify Godot 4.7.1
+        run: |
+          owner_dir="$RUNNER_TEMP/vperf-007"
+          mkdir "$owner_dir"
+          archive="$owner_dir/godot.zip"
+          curl -fsSL -o "$archive" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$archive" | sha256sum -c -
+          unzip -q "$archive" -d "$owner_dir"
+          engine="$owner_dir/Godot_v4.7.1-stable_linux.x86_64"
+          chmod +x "$engine"
+          printf 'FARM_GODOT_BIN=%s\nVPERF007_OUTPUT=%s\n' "$engine" "$owner_dir/evidence" >> "$GITHUB_ENV"
+      - name: Collect and verify storage, foliage and route evidence
+        run: |
+          set -o pipefail
+          bash tools/qa/performance/hot_path/run-x11.sh 2>&1 | tee "$RUNNER_TEMP/vperf-007/collection.log"
+      - name: Preserve raw captures and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vperf-007-hot-path
+          path: |
+            ${{ runner.temp }}/vperf-007/evidence/
+            ${{ runner.temp }}/vperf-007/collection.log
+          if-no-files-found: warn
+          retention-days: 30

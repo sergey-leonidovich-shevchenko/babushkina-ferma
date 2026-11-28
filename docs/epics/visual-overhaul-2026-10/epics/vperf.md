@@ -246,7 +246,7 @@ MultiMesh применяется только после сравнения; г�
 
 ## VPERF-007 — Убрать загрузки с горячего пути
 
-Статус: `backlog` · P0 · этап `foundation` · `engineering`
+Статус: `in_progress` · P0 · этап `foundation` · `engineering`
 
 Ни get_image, ни декодирование, ни создание материала не происходят для каждой иконки или травинки в draw
 
@@ -262,7 +262,7 @@ MultiMesh применяется только после сравнения; г�
 - [scripts/systems/render_pacing_system.gd](../../../../scripts/systems/render_pacing_system.gd)
 - [tools/water_audit.gd](../../../../tools/water_audit.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vperf-007/`.
+Результаты: `docs/reports/visual-overhaul/vperf-007/`.
 
 Критерии:
 
@@ -280,7 +280,7 @@ MultiMesh применяется только после сравнения; г�
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: docs/reports/visual-overhaul/vperf-007/PLAN.md.
 
 <a id="vperf-008"></a>
 

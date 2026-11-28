@@ -773,6 +773,17 @@ tools/qa/performance/decor_batching/*
 !tools/qa/performance/decor_batching/*.py
 !tools/qa/performance/decor_batching/*.gd
 !tools/qa/performance/decor_batching/*.gd.uid
+!tools/qa/performance/hot_path/
+tools/qa/performance/hot_path/*
+!tools/qa/performance/hot_path/*.py
+!tools/qa/performance/hot_path/*.sh
+!tools/qa/performance/hot_path/foliage/
+!tools/qa/performance/hot_path/storage/
+tools/qa/performance/hot_path/*/*
+!tools/qa/performance/hot_path/*/*.py
+!tools/qa/performance/hot_path/*/probe/
+tools/qa/performance/hot_path/*/probe/*
+!tools/qa/performance/hot_path/*/probe/*.gd.in
 
 # REFACTOR-03: camera context preparation; source implementations have not moved.
 !tools/qa/camera/
