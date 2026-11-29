@@ -20,7 +20,9 @@ CANDIDATE = "70b28a7443171c5439e26c432c1322fef6ab3047"
 CANDIDATE_TREE = "b47d5de98030e27c8f6bc559817bf37f6327abda"
 MERGE = "9398f7305b9b945dc1e5deac740f895fde2323f1"
 RUN = 46290240658
+X11_JOB = 141431972780
 ARTIFACT = 15323315391
+ACCEPTANCE_REVIEW = 6104122520
 ARCHIVE_SHA = "9abec3f7ab8bc7d04c7c5abe1b51a0b03ba9d95b24e9cdc03b8dd66438c55e6b"
 ARCHIVE_BYTES = 19_960_487
 FILE_COUNT = 156
@@ -160,6 +162,13 @@ def main() -> None:
             .splitlines()
             == [BASE, CANDIDATE, CANDIDATE_TREE],
             "accepted merge has different parents or tree",
+        )
+        base_tree = packet.git(source, "rev-parse", f"{BASE}^{{tree}}").decode().strip()
+        packet.require(receipt["base"]["tree"] == base_tree, "base tree differs from Git source")
+        packet.require(receipt["event"]["github_job_id"] == X11_JOB, "GitHub X11 job differs")
+        packet.require(
+            receipt["acceptance"]["review_id"] == ACCEPTANCE_REVIEW,
+            "acceptance review differs",
         )
         archive = receipt["archive"]
         report = replay(
