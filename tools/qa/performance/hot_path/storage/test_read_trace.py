@@ -119,7 +119,73 @@ def after(data: Record, label: str) -> list[Record]:
     return events[start + 1 : start + 1 + FRAME_COUNT]
 
 
+def prepare_within_first_frame(data: Record) -> Record:
+    frame = after(data, "open-cold")[0]
+    slot, fallback = frame["packets"]
+    slot["visual_texture_id"] = "42"
+    fallback["visual_texture_id"] = slot["visual_texture_id"]
+    second_slot = slot | {"us": fallback["us"] + 3}
+    preview = fallback | {
+        "us": fallback["us"] + 4,
+        "role": "preview",
+        "path": f"res://assets/game/items/ui/preview/{fallback['kind']}.png",
+        "region": [],
+        "visual_texture_id": "72",
+    }
+    frame["packets"].extend((second_slot, preview))
+    frame["preview_ids"] = [preview["kind"]]
+    binding = {
+        "action_seq": preview["action_seq"],
+        "window": preview["window"],
+        "frame_serial": frame["serial"],
+        "kind": preview["kind"],
+        "path": preview["path"],
+        "phase": "detail-update",
+    }
+    frame["io"] = [
+        binding
+        | {
+            "us": fallback["us"] + 1,
+            "operation": "preview_load",
+            "resource_type": "CompressedTexture2D",
+            "loader_cached": False,
+            "texture_id": "71",
+        },
+        binding
+        | {
+            "us": fallback["us"] + 2,
+            "operation": "canvas_texture",
+            "resource_type": "CanvasTexture",
+            "loader_cached": None,
+            "texture_id": "72",
+        },
+    ]
+    return frame
+
+
 class TraceReader(unittest.TestCase):
+    def test_prepared_preview_is_the_only_presented_detail_in_the_frame(self) -> None:
+        data = fixture()
+        prepare_within_first_frame(data)
+        first = result(data)["results"][0]
+        self.assertEqual(first["from_input_us"], {"slot_thumbnail": 110, "detail_preview": 110})
+
+    def test_changed_detail_requires_bound_preparation_between_submissions(self) -> None:
+        for field, value in (
+            ("texture_id", "78"),
+            ("window", 2),
+            ("kind", "bread"),
+            ("frame_serial", 2),
+            ("phase", "detail-draw"),
+            ("us", 1099),
+        ):
+            with self.subTest(field=field):
+                data = fixture()
+                frame = prepare_within_first_frame(data)
+                frame["io"][1][field] = value
+                with self.assertRaisesRegex(ValueError, "unmatched preparation"):
+                    result(data)
+
     def test_identical_native_order_repeat_uses_last_submission(self) -> None:
         data = fixture(baseline=True)
         frame = after(data, "open-cold")[-1]

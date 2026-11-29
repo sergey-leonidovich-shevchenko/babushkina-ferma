@@ -23,6 +23,7 @@ ROUTE = (
 )
 NO_FRAMES = {"burst-b", "close"}
 PRESENTED_SURFACES = {"slot", "detail"}
+PREVIEW_ROOT = "res://assets/game/items/ui/preview/"
 KEYS = dict(zip(ROUTE, ("E", "Right", "Left", "Right", "Left", "Escape", "E"), strict=True))
 
 
@@ -35,27 +36,78 @@ def tick(value: object) -> bool:
     return type(value) is int and value >= 0
 
 
-def presented_packets(packets: list[Record], *, after: int, before: int) -> list[Record]:
-    """Use the last complete repeat when every submission carries identical pixels' inputs."""
+def prepared_between_draws(fallback: Record, preview: Record, slot: Record, frame: Record) -> bool:
+    """Bind a changed card to the measured preparation between two complete submissions."""
+    visual_fields = ("role", "path", "region", "visual_texture_id", "us")
+    if (
+        fallback["role"] != "thumbnail"
+        or preview["role"] != "preview"
+        or preview != (fallback | {key: preview[key] for key in visual_fields})
+        or any(fallback[key] != slot[key] for key in ("path", "region", "visual_texture_id"))
+        or not isinstance(frame.get("io"), list)
+    ):
+        return False
+    calls = [
+        call
+        for call in frame["io"]
+        if isinstance(call, dict) and call.get("phase") == "detail-update"
+    ]
+    if len(calls) != 2:
+        return False
+    load, canvas = calls
+    loaded_texture = load.get("texture_id")
+    preview_texture = preview["visual_texture_id"]
+    binding = {
+        "action_seq": preview["action_seq"],
+        "window": preview["window"],
+        "frame_serial": frame["serial"],
+        "kind": preview["kind"],
+        "path": preview["path"],
+    }
+    return (
+        all(all(call.get(key) == value for key, value in binding.items()) for call in calls)
+        and load.get("operation") == "preview_load"
+        and load.get("resource_type") == "CompressedTexture2D"
+        and load.get("loader_cached") is False
+        and canvas.get("operation") == "canvas_texture"
+        and canvas.get("resource_type") == "CanvasTexture"
+        and "loader_cached" in canvas
+        and canvas["loader_cached"] is None
+        and all(
+            isinstance(value, str) and re.fullmatch(r"-?[1-9]\d*", value)
+            for value in (loaded_texture, preview_texture)
+        )
+        and canvas.get("texture_id") == preview_texture != loaded_texture
+        and all(tick(call.get("us")) for call in calls)
+        and fallback["us"] <= load["us"] <= canvas["us"] <= preview["us"]
+    )
+
+
+def presented_packets(frame: Record, *, after: int, allow_preparation: bool) -> list[Record]:
+    """Use the last complete submission and check any earlier submission in that frame."""
+    packets = frame["packets"]
     require(isinstance(packets, list), "malformed presentation packets")
     latest: dict[str, Record] = {}
     order: list[str] = []
+    replacement: tuple[Record, Record] | None = None
     previous = after
     for packet in packets:
         require(isinstance(packet, dict), "malformed packet")
         drawn = packet["us"]
         require(
-            tick(drawn) and previous <= drawn <= before,
+            tick(drawn) and previous <= drawn <= frame["us"],
             "packet drawn before selection or outside frame order",
         )
         previous = drawn
         surface = packet["surface"]
         require(surface in PRESENTED_SURFACES, "invalid presentation surface")
-        if surface in latest:
+        previous_packet = latest.get(surface)
+        if previous_packet is not None and packet != (previous_packet | {"us": drawn}):
             require(
-                packet == (latest[surface] | {"us": drawn}),
+                allow_preparation and surface == "detail" and replacement is None,
                 f"conflicting repeated {surface} for one presented frame",
             )
+            replacement = previous_packet, packet
         latest[surface] = packet
         order.append(surface)
     require(
@@ -66,6 +118,11 @@ def presented_packets(packets: list[Record], *, after: int, before: int) -> list
         require(
             order == list(latest) * (len(order) // len(latest)),
             "incomplete or reordered repeated presentation",
+        )
+    if replacement is not None:
+        require(
+            prepared_between_draws(*replacement, latest["slot"], frame),
+            "conflicting repeated detail for one presented frame: unmatched preparation",
         )
     return list(latest.values())
 
@@ -159,7 +216,7 @@ def check_packet(
             "thumbnail resource identifies a foreign region",
         )
     elif surface == "detail" and role == "preview":
-        expected = f"res://assets/game/items/ui/preview/{selection.item}.png"
+        expected = PREVIEW_ROOT + selection.item + ".png"
         require(
             packet["path"] == expected and packet["region"] == [],
             "large texture identifies a foreign item",
@@ -325,13 +382,21 @@ def validate(
             tick(present) and last_us < present,
             "present timestamp precedes selection or a previous frame",
         )
-        packets = presented_packets(event["packets"], after=last_us, before=present)
-        last_us = present
         require(
             event["action_seq"] == selection.seq,
             "frame refers to a different operation",
         )
         require(valid_cache(event["preview_ids"]), "invalid observed cache inventory")
+        packets = presented_packets(
+            event,
+            after=last_us,
+            allow_preparation=(
+                mode == "candidate"
+                and selection.label.endswith("-cold")
+                and "detail_preview" not in selection.first
+            ),
+        )
+        last_us = present
         selection.frames += 1
         seen: set[str] = set()
         for packet in packets:

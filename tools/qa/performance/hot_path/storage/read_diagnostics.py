@@ -11,8 +11,8 @@ from PIL import Image, ImageChops
 
 from tools.qa.performance.hot_path.storage.read_trace import (
     FRAME_COUNT,
+    PREVIEW_ROOT,
     SIZE,
-    presented_packets,
     require,
     tick,
 )
@@ -30,7 +30,6 @@ SELECTED_FILL = (211, 194, 154)
 PHASES = {"slot-draw", "detail-draw", "detail-update"}
 LOADS = {"preview_load", "atlas_page_load", "source_load"}
 ALLOCATIONS = {"canvas_texture": "CanvasTexture", "atlas_region": "AtlasTexture"}
-PREVIEW_ROOT = "res://assets/game/items/ui/preview/"
 
 
 def digest(path: Path) -> str:
@@ -98,12 +97,8 @@ def focus_box(rect: list[int]) -> list[int]:
 def read_image(folder: Path, frame: Record, selection: Record) -> Record:
     name = f"frame-{frame['serial']}.png"
     require(digest(folder / name) == frame["pixel_sha256"], "captured pixels differ from raw trace")
-    packets = {
-        packet["surface"]: packet
-        for packet in presented_packets(
-            frame["packets"], after=selection["selected_us"], before=frame["us"]
-        )
-    }
+    # The trace reader has already validated the complete submissions in this frame.
+    packets = {packet["surface"]: packet for packet in frame["packets"]}
     require(
         set(packets) == {"slot", "detail"}
         and packets["slot"]["role"] == "thumbnail"
@@ -111,7 +106,8 @@ def read_image(folder: Path, frame: Record, selection: Record) -> Record:
         and packets["detail"]["sample_rect"] == ICON
         and all(
             selection["last_confirmed"][surface]["frame_serial"] == frame["serial"]
-            for surface in packets
+            and selection["last_confirmed"][surface]["draw_us"] == packet["us"]
+            for surface, packet in packets.items()
         ),
         "pixel sample is missing stable selected slot or preview draw",
     )
