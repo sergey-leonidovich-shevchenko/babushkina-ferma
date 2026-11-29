@@ -6,6 +6,7 @@ const HOME := "cottage_interior"
 const VILLAGE := "overworld"
 const MARKET := "village_market"
 const POTION := "healing_potion"
+const HEALING_APPROACH := Vector2(1668, 744)
 
 
 static func run(session: Session) -> bool:
@@ -83,7 +84,8 @@ static func _block(session: Session) -> bool:
 
 static func _heal(session: Session) -> bool:
 	var game := session.game
-	if not await session.move("healing-approach", VILLAGE, Vector2(1668, 798)):
+	# Leave both the slime’s hit radius and the bridge’s interaction radius.
+	if not await session.move("healing-approach", VILLAGE, HEALING_APPROACH):
 		return false
 	var nearest: String = game.nearest_interaction()
 	if not nearest.is_empty():

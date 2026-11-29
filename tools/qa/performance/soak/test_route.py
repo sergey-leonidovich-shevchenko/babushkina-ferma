@@ -1,6 +1,9 @@
 """Synthetic controls with real cleanup reader and no game runtime."""
 
+import re
 import unittest
+from math import dist
+from pathlib import Path
 
 from tools.qa.performance.soak.read_timeline import COLUMNS, EVENTS, LOCATIONS, JsonObject
 from tools.qa.performance.soak.route_check import ROUTE, plan, verify
@@ -161,6 +164,45 @@ def state_for(phase: str, cycle: int) -> JsonObject:
             "salvage": {"wood": 4, "stone": 3, "sawdust": 4, "slag": 3},
         }
     return {}
+
+
+class RouteGeometryTest(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[4]
+    SOAK = Path(__file__).resolve().parent
+    SYSTEMS = ROOT / "scripts" / "systems"
+
+    def vector(self, path: Path, name: str) -> tuple[float, float]:
+        match = re.search(
+            rf"(?m)^(?:const|var) {name} := Vector2\((\d+),\s*(\d+)\)", path.read_text()
+        )
+        assert match is not None, (path, name)
+        return float(match[1]), float(match[2])
+
+    def scalar(self, path: Path, name: str) -> float:
+        match = re.search(rf"(?m)^const {name} := (\d+(?:\.\d+)?)$", path.read_text())
+        assert match is not None, (path, name)
+        return float(match[1])
+
+    def test_healing_approach_leaves_bridge_context_and_slime_reach(self) -> None:
+        approach = self.vector(self.SOAK / "stock_overworld.gd", "HEALING_APPROACH")
+        tolerance = self.scalar(self.SOAK / "native_input.gd", "POSITION_TOLERANCE")
+        bridge = self.vector(self.SYSTEMS / "village_map_data.gd", "REPAIR")
+        slime = self.vector(self.ROOT / "scripts" / "game_context.gd", "slime_position")
+        use_radius = self.scalar(
+            self.ROOT / "scripts" / "core" / "game_interaction_router.gd", "DEFAULT_RADIUS"
+        )
+        self.assertGreater(dist(approach, bridge) - tolerance, use_radius)
+        self.assertGreater(dist(approach, slime) - tolerance, 72.0)
+
+    def test_cellar_approach_resolves_stairs_ahead_of_alchemy_within_tolerance(self) -> None:
+        approach = self.vector(self.SOAK / "stock_workshop.gd", "CELLAR_APPROACH")
+        tolerance = self.scalar(self.SOAK / "native_input.gd", "POSITION_TOLERANCE")
+        stairs = self.vector(self.SYSTEMS / "basement_data.gd", "HOUSE_ENTRY")
+        alchemy = self.vector(self.SYSTEMS / "house_furniture_data.gd", "ALCHEMY_POINT")
+        trigger = self.scalar(self.SYSTEMS / "location_transition_system.gd", "TRIGGER_RADIUS")
+        self.assertGreater(dist(approach, stairs) - tolerance, trigger)
+        self.assertLess(dist(approach, stairs) + tolerance, 92.0)
+        self.assertLess(dist(approach, stairs) + tolerance, dist(approach, alchemy) - tolerance)
 
 
 class RouteTest(unittest.TestCase):

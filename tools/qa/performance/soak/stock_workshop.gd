@@ -6,6 +6,7 @@ const Basement := preload("res://scripts/systems/basement_system.gd")
 const Menu := preload("res://scripts/systems/basement_input_system.gd")
 const HOME := "cottage_interior"
 const CELLAR := "cellar_workshop"
+const CELLAR_APPROACH := Vector2(768, 500)
 const CELL := Vector2i(25, 20)
 const BOARD := Vector2(528, 442)
 const MATERIALS := ["wood", "stone", "sawdust", "slag"]
@@ -13,7 +14,7 @@ const MATERIALS := ["wood", "stone", "sawdust", "slag"]
 
 static func run(session: Session) -> bool:
 	if not await session.transition(
-		"cellar-enter", HOME, CELLAR, Vector2(764, 514), "interior_link:cellar_workshop"
+		"cellar-enter", HOME, CELLAR, CELLAR_APPROACH, "interior_link:cellar_workshop"
 	):
 		return false
 	if not await _board(session, "blueprint-approach", 0):

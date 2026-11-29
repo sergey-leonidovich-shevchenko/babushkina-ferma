@@ -182,6 +182,8 @@ def launch(
         "x11",
         "--rendering-method",
         "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
         "--script",
         SCRIPT + "native_capture.gd",
         "--",
