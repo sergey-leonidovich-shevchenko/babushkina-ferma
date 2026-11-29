@@ -1,5 +1,6 @@
 """Offline controls. Generated pixels and events carry the fixture origin."""
 
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
@@ -48,7 +49,7 @@ def produce_case(folder: Path, mode: str, storage: str, launch: Record) -> Recor
         for record, rect in zip(event["packets"], (slot, diagnostics.ICON), strict=True):
             record["sample_rect"] = rect
             record["visual_texture_id"] = preview_id if record["role"] == "preview" else "21"
-        event.update(io=[], pixel_sha256="")
+        event.update(io=[], pixel_sha256="", reduced_motion=True, transition_ratio=0.0)
         start = current["label"]
         if (start, role, (event["serial"] - 1) % 5) in {
             ("open-cold", "preview", int(mode == "candidate")),
@@ -135,9 +136,38 @@ class DiagnosticTest(TestCase):
     def test_full_pair(self) -> None:
         report = self.check()
         self.assertEqual(set(report["matched_pixel_crops"]), {"cabinet", "chest"})
+        for run in report["launches"].values():
+            self.assertEqual(
+                run["diagnostic"]["presentation"],
+                {"reduced_motion": True, "transition_ratio": 0.0, "verified_frames": 25},
+            )
         self.assertIsNone(
             report["launches"]["candidate/cabinet"]["diagnostic"]["codec_internal_calls"]
         )
+
+    def test_readback_must_match_launch_in_every_presented_frame(self) -> None:
+        launch = packet.read(self.target / "launch.json")
+        self.assertIs(launch["reduced_motion"], True)
+        raw_path = self.target / "raw.json"
+        original = raw_path.read_bytes()
+        for field, value in (
+            ("reduced_motion", False),
+            ("reduced_motion", 1),
+            ("transition_ratio", 0.4),
+            ("transition_ratio", False),
+            ("transition_ratio", None),
+        ):
+            with self.subTest(field=field, value=value):
+                raw = json.loads(original)
+                frame = next(event for event in raw["events"] if event.get("serial") == 1)
+                frame[field] = value
+                self.rewrite(self.target, "raw.json", raw)
+                self.source["runs"]["candidate/cabinet"]["files"] = packet.hashes(
+                    self.target, packet.PAYLOAD
+                )
+                self.rewrite(self.root, "manifest.json", self.source)
+                with self.assertRaisesRegex(ValueError, "frame 1: storage motion readback"):
+                    self.check()
 
     def test_missing_positive_wrong_phase_or_warm_io(self) -> None:
         for control in ("missing", "draw", "warm", "wrong-texture", "cached"):

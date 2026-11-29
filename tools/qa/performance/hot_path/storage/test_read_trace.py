@@ -148,6 +148,19 @@ class TraceReader(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete or reordered"):
             result(data)
 
+    def test_rejects_lost_surface_in_a_non_sampled_frame(self) -> None:
+        for missing in ({"slot"}, {"detail"}, {"slot", "detail"}):
+            with self.subTest(missing=missing):
+                data = fixture(baseline=True)
+                frame = after(data, "open-cold")[0]
+                packets = frame["packets"]
+                repeated = packets + [entry | {"us": entry["us"] + 2} for entry in packets]
+                frame["packets"] = [entry for entry in repeated if entry["surface"] not in missing]
+                with self.assertRaisesRegex(
+                    ValueError, "presented frame is missing slot or detail"
+                ):
+                    result(data, mode="baseline")
+
     def test_separate_thumbnail_and_preview_for_cold_and_warm(self) -> None:
         report = result(fixture())
         cold, next_cold, warm, superseded, burst, close, reopen = report["results"]
@@ -201,7 +214,15 @@ class TraceReader(unittest.TestCase):
     def test_rejects_missing_preview_and_truncated_frames(self) -> None:
         data = fixture()
         for frame in after(data, "reopen-warm"):
-            frame["packets"].pop()
+            detail = frame["packets"][-1]
+            frame["packets"][-1] = packet(
+                detail["kind"],
+                detail["window"],
+                detail["action_seq"],
+                detail["us"],
+                "detail",
+                "thumbnail",
+            )
         with self.assertRaisesRegex(ValueError, "missing large preview"):
             result(data)
         data = fixture()

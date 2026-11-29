@@ -184,6 +184,11 @@ def validate(raw: Record, latency: Record, folder: Path) -> Record:
     shown: dict[int, list[str]] = {seq: [] for seq in selections}
     previous = 0
     for frame in frames:
+        ratio = frame.get("transition_ratio")
+        require(
+            frame.get("reduced_motion") is True and type(ratio) in (float, int) and ratio == 0.0,
+            f"frame {frame['serial']}: storage motion readback differs from launch",
+        )
         selected = selections[frame["action_seq"]]
         require(isinstance(frame["io"], list), "missing resource observations")
         for call in frame["io"]:
@@ -241,7 +246,16 @@ def validate(raw: Record, latency: Record, folder: Path) -> Record:
             ),
             "events": len(events),
         }
-    return {"phases": phases, "pixels": pixels, "codec_internal_calls": None}
+    return {
+        "phases": phases,
+        "pixels": pixels,
+        "codec_internal_calls": None,
+        "presentation": {
+            "reduced_motion": frames[0]["reduced_motion"],
+            "transition_ratio": frames[0]["transition_ratio"],
+            "verified_frames": len(frames),
+        },
+    }
 
 
 def compare(

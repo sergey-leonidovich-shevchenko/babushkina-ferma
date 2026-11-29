@@ -34,6 +34,8 @@ RENDERERS = (
     "scripts/presentation/storage_grid_layout.gd",
     "scripts/game_renderer.gd",
     "scripts/presentation/storage_grid_renderer.gd",
+    "scripts/systems/ui_feedback_renderer.gd",
+    "scripts/systems/ui_feedback_system.gd",
     PALETTE,
     THEME,
 )
@@ -174,6 +176,7 @@ def launch_record(
         "display_driver": "x11",
         "rendering_method": "gl_compatibility",
         "software_gl": True,
+        "reduced_motion": True,
         "seed": 20261014,
         "purpose": "storage-io-and-pixels-v1",
     }
@@ -189,6 +192,7 @@ def raw_summary(
         and "llvmpipe" in raw["adapter"].lower(),
         "renderer or engine differs from the launch",
     )
+    require(launch.get("reduced_motion") is True, "storage launch must request reduced motion")
     identity = {
         key: launch[key] for key in ("mode", "storage", "revision", "tree", "run_id", "profile")
     }
@@ -278,6 +282,7 @@ def collect_case(
             "tree": variant["tree"],
             "run-id": launch["run_id"],
             "launch-sha256": signature,
+            "reduced-motion": "true" if launch["reduced_motion"] else "false",
         }
         require(
             hashes(project, variant["inputs"]) == variant["inputs"],

@@ -22,6 +22,7 @@ ROUTE = (
     "reopen-warm",
 )
 NO_FRAMES = {"burst-b", "close"}
+PRESENTED_SURFACES = {"slot", "detail"}
 KEYS = dict(zip(ROUTE, ("E", "Right", "Left", "Right", "Left", "Escape", "E"), strict=True))
 
 
@@ -49,7 +50,7 @@ def presented_packets(packets: list[Record], *, after: int, before: int) -> list
         )
         previous = drawn
         surface = packet["surface"]
-        require(surface in {"slot", "detail"}, "invalid presentation surface")
+        require(surface in PRESENTED_SURFACES, "invalid presentation surface")
         if surface in latest:
             require(
                 packet == (latest[surface] | {"us": drawn}),
@@ -57,6 +58,10 @@ def presented_packets(packets: list[Record], *, after: int, before: int) -> list
             )
         latest[surface] = packet
         order.append(surface)
+    require(
+        latest.keys() == PRESENTED_SURFACES,
+        "presented frame is missing slot or detail",
+    )
     if len(order) > len(latest):
         require(
             order == list(latest) * (len(order) // len(latest)),
@@ -142,7 +147,7 @@ def check_packet(
     surface = packet["surface"]
     role = packet["role"]
     require(
-        surface in {"slot", "detail"} and surface not in seen,
+        surface in PRESENTED_SURFACES and surface not in seen,
         "duplicate or invalid surface",
     )
     seen.add(surface)
