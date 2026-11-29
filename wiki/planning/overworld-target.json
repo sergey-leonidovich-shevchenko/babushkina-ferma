@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "overworld-v3",
+  "date": "2026-11-29",
+  "guide": "overworld-target",
+  "worldSize": [
+    2880,
+    1728
+  ],
+  "reference": "docs/concepts/overworld-full-2026-11-29/v3/concept.png",
+  "referenceSha256": "f2b5e9f821882fcbffc05e84e06135d20834ff92f52d81402c6ca673ae6a5b27",
+  "stages": [
+    {
+      "id": "foundation",
+      "title": "1. Завершить техническую основу",
+      "outcome": "Принять текущую производительность пилота; текущие назначения Team Lead сохраняются.",
+      "roots": [
+        "visual--VPERF-007",
+        "visual--VPERF-009",
+        "visual--VPERF-008",
+        "visual--VPERF-010",
+        "visual--VRELEASE-004"
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "2. Расширить и разметить карту",
+      "outcome": "Координаты, берега, два моста, проходы и шесть мест.",
+      "roots": [
+        "visual--VSCENE-001",
+        "visual--VMAP-001",
+        "visual--VSCENE-002"
+      ]
+    },
+    {
+      "id": "village",
+      "title": "3. Собрать дома и рынок",
+      "outcome": "Все фасады, модульная площадь, настоящая выкладка/покупка и три живых акцента: дым, вывеска, блик.",
+      "roots": [
+        "visual--VSCENE-003",
+        "visual--VSCENE-004",
+        "visual--VSTALL-005",
+        "fair--FAIR-09",
+        "idea-342--IDEA-342-04"
+      ]
+    },
+    {
+      "id": "land",
+      "title": "4. Довести ферму и природу",
+      "outcome": "Огород, сад, вода, лесная кромка и вся земля.",
+      "roots": [
+        "visual--VSCENE-005",
+        "visual--VSCENE-008"
+      ]
+    },
+    {
+      "id": "life",
+      "title": "5. Поселить героев, жителей и животных",
+      "outcome": "Естественные движения, предметы в руках и читаемый масштаб.",
+      "roots": [
+        "visual--VSCENE-006",
+        "visual--VSCENE-007"
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "6. Свести с эталоном и принять",
+      "outcome": "Свет, дождь, совместная приёмка живого двора и рынка, сравнение всех зон, полный маршрут и бюджет.",
+      "roots": [
+        "visual--VSCENE-009",
+        "visual--VMAP-002",
+        "rainfall--RAIN-03",
+        "visual--VSTALL-006",
+        "idea-342--IDEA-342-07",
+        "visual--VSCENE-010",
+        "visual--VMAP-003"
+      ]
+    }
+  ],
+  "updated": "2026-11-30"
+}

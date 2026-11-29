@@ -1,5 +1,7 @@
 import type { PlanEpic, PlanTask } from './planning.ts'
 import { locationSupport, supportContext } from './location-scope.ts'
+import target from '../../planning/overworld-target.json' with { type: 'json' }
+import { taskClosure } from './task-graph.ts'
 
 export const firstLocationGroups = [
   {
@@ -27,12 +29,19 @@ export const firstLocationGroups = [
   {
     title: 'Предметы, фасады и обитатели',
     goal: 'Единый рисунок объектов, жителей, животных и посадок, видимых на первой карте.',
-    keys: ['visual--VPROP', 'visual--VBUILD', 'visual--VACTOR', 'visual--VPLANT'],
+    keys: [
+      'visual--VPROP',
+      'visual--VBUILD',
+      'visual--VACTOR',
+      'visual--VPLANT',
+      'visual--VSCENE',
+      'visual--VSTALL',
+    ],
   },
   {
     title: 'Свет и атмосфера',
     goal: 'Мягкие тени, общий свет, вечер, ночь и существующая погода.',
-    keys: ['visual--VSHADOW', 'visual--VLIGHT', 'visual--VWEATHER'],
+    keys: ['visual--VSHADOW', 'visual--VLIGHT', 'visual--VWEATHER', 'idea-342--IDEA-342'],
   },
   {
     title: 'Надёжность и приёмка',
@@ -72,7 +81,7 @@ const locationScopes = [
 ]
 
 // Подтверждённая работа первой карты за пределами перечня статичного пилота и блокеров VMAP.
-const firstLocationExtra = [
+export const firstLocationExtra = [
   'visual--VRENDER-007',
   'visual--VRENDER-009',
   'visual--VRENDER-010',
@@ -112,7 +121,12 @@ export function locationPortions(tasks: PlanTask[], pilotKeys: readonly string[]
       portion.push(task)
     }
     if (index === 0) {
-      for (const key of [...pilotKeys, ...firstLocationExtra]) include(key)
+      for (const key of [
+        ...pilotKeys,
+        ...firstLocationExtra,
+        ...target.stages.flatMap((stage) => stage.roots),
+      ])
+        include(key)
     }
     include(final)
     return {
@@ -131,12 +145,30 @@ export function firstLocationTasks(key: string, tasks: PlanTask[]) {
     (task) =>
       task.epic === key &&
       (key !== 'visual--VMAP' || mapTasks.has(task.id)) &&
+      (key !== 'idea-342--IDEA-342' ||
+        [
+          'IDEA-342-00',
+          'IDEA-342-01',
+          'IDEA-342-02',
+          'IDEA-342-03',
+          'IDEA-342-04',
+          'IDEA-342-07',
+        ].includes(task.id)) &&
       (key !== 'visual--VRELEASE' || releaseTasks.has(task.id))
   )
 }
 
 /** Собирает обзор из текущих статусов без копирования задач и без общего процента готовности карты. */
-export function firstLocationOverview(catalog: { epics: PlanEpic[]; tasks: PlanTask[] }) {
+export function firstLocationOverview(
+  catalog: { epics: PlanEpic[]; tasks: PlanTask[] },
+  pilotKeys: readonly string[] = [],
+  pilotIssue = ''
+) {
+  const first = taskClosure(
+    [...pilotKeys, ...firstLocationExtra, ...target.stages.flatMap((stage) => stage.roots)],
+    catalog.tasks
+  )
+  const routeKeys = new Set(first.tasks.map((task) => task.key))
   const groups = firstLocationGroups.map((group) => ({
     ...group,
     epics: group.keys.map((key) => {
@@ -158,15 +190,19 @@ export function firstLocationOverview(catalog: { epics: PlanEpic[]; tasks: PlanT
             ? 'Только первая карта · 3 карточки'
             : key === 'visual--VRELEASE'
               ? 'Первая очередь · 5 карточек'
-              : catalogEpics.has(key)
-                ? 'Весь каталог · состав первой карты уточнит VMAP-001'
-                : 'Все карточки эпика',
+              : key === 'idea-342--IDEA-342'
+                ? 'Три акцента до overworld · 6 карточек'
+                : catalogEpics.has(key)
+                  ? 'Весь каталог · состав первой карты уточнит VMAP-001'
+                  : 'Все карточки эпика',
       }
     }),
   }))
   const selected = new Set(groups.flatMap((group) => group.keys))
   const onRoute = (task: PlanTask) =>
-    selected.has(task.epic) && firstLocationTasks(task.epic, [task]).length > 0
+    task.plan === 'overworld-target' ||
+    routeKeys.has(task.key) ||
+    (selected.has(task.epic) && firstLocationTasks(task.epic, [task]).length > 0)
   const context = (task: PlanTask) =>
     onRoute(task)
       ? 'Маршрут первой локации'
@@ -194,11 +230,17 @@ export function firstLocationOverview(catalog: { epics: PlanEpic[]; tasks: PlanT
     ...gate,
     task: catalog.tasks.find((task) => task.plan === 'visual' && task.id === gate.id),
   }))
+
   return {
     groups,
     active,
     history,
     milestones,
-    accepted: milestones.find((gate) => gate.id === 'VMAP-003')?.task?.status === 'done',
+    accepted:
+      milestones.find((gate) => gate.id === 'VMAP-003')?.task?.status === 'done' &&
+      pilotKeys.length > 0 &&
+      !pilotIssue &&
+      !first.issues.length &&
+      first.tasks.every((task) => task.status === 'done'),
   }
 }

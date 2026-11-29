@@ -65,8 +65,9 @@ onBeforeUnmount(() => clearInterval(refreshTimer))
     </div>
     <p v-if="!firstLocationAccepted && section !== 'first-location'" class="planning-notice">
       <strong>Текущий курс: первая локация целиком до VMAP-003.</strong>
-      Новые механики и другие карты — после её приёмки.
-      <RouterLink to="/guides/visual-pilot">Эталон и порядок эпиков</RouterLink>
+      Выкладка, первые продажи, дым, вывеска и блики входят в этот выпуск. Строительство прилавков и
+      другие карты — позже.
+      <RouterLink to="/guides/overworld-target">Эталон и порядок эпиков</RouterLink>
     </p>
     <nav
       v-if="section !== 'first-location'"

@@ -7,8 +7,11 @@ import { queueProgress, queueIssue } from '../lib/task-queue.ts'
 import WikiIcon from './WikiIcon.vue'
 import LocationHistory from './LocationHistory.vue'
 import ReleaseRoadmap from './ReleaseRoadmap.vue'
+import OverworldTarget from './OverworldTarget.vue'
 
-const overview = computed(() => firstLocationOverview(planning.value!.catalog))
+const overview = computed(() =>
+  firstLocationOverview(planning.value!.catalog, pilot.value?.taskKeys ?? [], pilotError.value)
+)
 const pilot = computed(() =>
   catalog.value?.rolloutQueues?.find((queue) => queue.id === 'village-pilot')
 )
@@ -31,12 +34,12 @@ const progress = computed(() =>
         <span class="eyebrow">ЦЕЛЬ · ВСЯ OVERWORLD</span>
         <h2>{{ overview.accepted ? 'Первая локация принята' : 'До приёмки VMAP-003' }}</h2>
         <p>
-          Набережная, двор, огород, площадь, загоны, фасады, оба моста и края карты — в мягком
-          живописном стиле A.
+          Полный эталон 29 ноября: расширенная карта, шесть прилавков, все фасады, герои, животные и
+          оба моста — в мягком живописном стиле.
         </p>
       </div>
       <div class="location-links">
-        <RouterLink class="button" to="/guides/visual-pilot">
+        <RouterLink class="button" to="/guides/overworld-target">
           <WikiIcon name="map" :size="18" />
           Эталоны и порядок работы
         </RouterLink>
@@ -46,8 +49,8 @@ const progress = computed(() =>
         </RouterLink>
       </div>
       <p class="muted">
-        Статусы обновляются каждые 30 секунд и по кнопке «Обновить». Состав всей карты уточняет
-        VMAP-001; готовность подтверждает VMAP-003.
+        Статусы обновляются каждые 30 секунд и по кнопке «Обновить». Полный состав уже включён в
+        roadmap ниже; координаты уточняет VMAP-001, готовность подтверждает VMAP-003.
       </p>
     </section>
 
@@ -79,6 +82,7 @@ const progress = computed(() =>
       </template>
     </section>
 
+    <OverworldTarget :pilot-keys="pilot?.taskKeys ?? []" :pilot-issue="pilotError" />
     <ReleaseRoadmap :pilot-keys="pilot?.taskKeys ?? []" :pilot-issue="pilotError" />
 
     <section aria-labelledby="location-gates">

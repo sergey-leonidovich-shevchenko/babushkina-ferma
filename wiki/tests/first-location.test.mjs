@@ -28,7 +28,7 @@ test('location portions contain their mapped cards once and count only canonical
   assert.equal(new Set(keys).size, keys.length)
   assert.deepEqual(
     forest.tasks.map((task) => task.id),
-    ['VMAP-004', 'VMAP-005', 'VMAP-006']
+    ['VMAP-004', 'VWEATHER-010', 'VMAP-005', 'VMAP-006']
   )
   assert.deepEqual(
     rocky.tasks.map((task) => task.id),
@@ -59,7 +59,11 @@ test('location portions contain their mapped cards once and count only canonical
       ['VMAP-004', 'VMAP-007', 'WIKI-004', 'REFACTOR-03'].includes(task.id)
     )
   )
-  assert.ok(!first.tasks.some((task) => /^visual--V(BUILD|ACTOR|PLANT)$/.test(task.epic)))
+  for (const epic of ['visual--VBUILD', 'visual--VACTOR', 'visual--VPLANT'])
+    assert.ok(
+      first.tasks.some((task) => task.epic === epic),
+      epic
+    )
 })
 
 test('next location statuses do not change first portion, and a missing card is flagged', () => {
@@ -89,17 +93,34 @@ test('history keeps the native bridge comparison alongside accepted proof', () =
 
 // Сценарий: обзор дублирует выбранные эпики без переноса их владельцев и статусов.
 // Исходное состояние: действующий общий каталог, включая WATER и VIS.
-// Ожидаемый результат: все 22 ссылки разрешаются в исходные эпики и исходные задачи остаются прежними.
+// Ожидаемый результат: все 25 ссылок разрешаются в исходные эпики и исходные задачи остаются прежними.
 test('first location resolves all selected epics without changing the catalog', () => {
   const before = JSON.stringify(catalog)
   const view = firstLocationOverview(catalog)
   const rows = view.groups.flatMap((group) => group.epics)
   assert.equal(firstLocationGroups.length, 5)
-  assert.equal(rows.length, 22)
-  assert.equal(new Set(rows.map((row) => row.key)).size, 22)
+  assert.equal(rows.length, 25)
+  assert.equal(new Set(rows.map((row) => row.key)).size, 25)
   assert.ok(rows.every((row) => row.epic && row.total > 0))
   assert.ok(rows.some((row) => row.key === 'water--WATER'))
+  const yard = rows.find((row) => row.key === 'idea-342--IDEA-342')
+  assert.equal(yard.total, 6)
+  assert.equal(yard.scope, 'Три акцента до overworld · 6 карточек')
   assert.equal(JSON.stringify(catalog), before)
+})
+
+test('early FAIR and selected goods are first-location work, later expansion remains separate', () => {
+  const data = structuredClone(catalog)
+  for (const task of data.tasks) if (task.status === 'in_progress') task.status = 'backlog'
+  for (const id of ['FAIR-01', 'VICON-047', 'FAIR-20'])
+    data.tasks.find((task) => task.id === id).status = 'in_progress'
+  const view = firstLocationOverview(data, pilot.taskKeys)
+  for (const id of ['FAIR-01', 'VICON-047'])
+    assert.equal(view.active.find((task) => task.id === id).context, 'Маршрут первой локации')
+  assert.notEqual(
+    view.active.find((task) => task.id === 'FAIR-20').context,
+    'Маршрут первой локации'
+  )
 })
 
 // Сценарий: завершение других карт не увеличивает прогресс первой локации.
@@ -178,7 +199,7 @@ test('live changes update active cards and per-epic counts', () => {
   )
 })
 
-// Реальный технический статус виден без добавления REFACTOR в22 графических эпика.
+// Реальный технический статус виден без добавления REFACTOR в25 графических эпика.
 test('current technical work is visible without accepting or inflating the map', () => {
   const data = structuredClone(catalog)
   for (const task of data.tasks) if (task.status === 'in_progress') task.status = 'backlog'
@@ -190,7 +211,7 @@ test('current technical work is visible without accepting or inflating the map',
     [task.key]
   )
   assert.match(view.active[0].context, /Технический приоритет.*tools/)
-  assert.equal(view.groups.flatMap((group) => group.epics).length, 22)
+  assert.equal(view.groups.flatMap((group) => group.epics).length, 25)
   assert.equal(view.accepted, false)
   assert.equal(
     view.history.some((entry) => entry.key === task.key),
@@ -250,7 +271,7 @@ test('history uses canonical done, stable dates, and bounded route/support scope
 
 // Сценарий: подготовка и статичный показ не означают приёмку всей карты.
 // Исходное состояние: пилот завершён, VMAP-003 отсутствует либо открыт, рядом есть одноимённая чужая задача.
-// Ожидаемый результат: принято только явное done настоящей visual--VMAP-003, потерянные данные остаются видимыми.
+// Ожидаемый результат: требуется настоящая VMAP-003 и её полный состав; потерянные данные видимы.
 test('only the canonical final acceptance completes the first location', () => {
   const data = structuredClone(catalog)
   for (const task of data.tasks) task.status = task.id.startsWith('VRELEASE-') ? 'done' : 'backlog'
@@ -259,7 +280,15 @@ test('only the canonical final acceptance completes the first location', () => {
   data.tasks.push({ ...gate, plan: 'other', key: 'other--VMAP-003', status: 'done' })
   assert.equal(firstLocationOverview(data).accepted, false)
   gate.status = 'done'
-  assert.equal(firstLocationOverview(data).accepted, true)
+  assert.equal(firstLocationOverview(data).accepted, false)
+  for (const task of locationPortions(data.tasks, pilot.taskKeys)[0].tasks) task.status = 'done'
+  assert.equal(firstLocationOverview(data, pilot.taskKeys).accepted, true)
+  assert.equal(firstLocationOverview(data).accepted, false)
+  assert.equal(firstLocationOverview(data, pilot.taskKeys, 'Очередь устарела').accepted, false)
+  const rain = data.tasks.find((task) => task.id === 'RAIN-03')
+  rain.dependencies.push('VMAP-003')
+  assert.equal(firstLocationOverview(data, pilot.taskKeys).accepted, false)
+  rain.dependencies.pop()
   data.tasks = data.tasks.filter((task) => task.key !== gate.key)
   const view = firstLocationOverview(data)
   assert.equal(view.accepted, false)

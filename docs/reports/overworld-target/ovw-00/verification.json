@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "task": "OVW-00",
+  "date": "2026-11-30",
+  "base": "9398f7305b9b945dc1e5deac740f895fde2323f1",
+  "branch": "codex/ovw-00-full-location-target",
+  "status": "pre_commit_snapshot",
+  "runtime_changed": false,
+  "reference": "docs/concepts/overworld-full-2026-11-29/v3/concept.png",
+  "reference_sha256": "f2b5e9f821882fcbffc05e84e06135d20834ff92f52d81402c6ca673ae6a5b27",
+  "counts": {
+    "total": 231,
+    "done": 95,
+    "remaining": 136,
+    "new_vscene_tasks": 10,
+    "new_vstall_tasks": 6,
+    "early_fair_tasks": 9,
+    "early_vicon_tasks": 9,
+    "future_fair_tasks": 11,
+    "future_fisher_tasks": 6,
+    "early_yard_tasks": 6,
+    "future_yard_tasks": 2,
+    "overview_epic_links": 25
+  },
+  "checks": {
+    "visual_backlog": "PASS:27 epics/1053 tasks, archive, generated documents",
+    "visual_tests": "PASS:21 tests, including uppercase FAIR status, multi-part IDEA-342 dependencies, missing yard acceptance and cross-plan cycles",
+    "pilot": "PASS:52/52 historic cards unchanged;15 tests",
+    "target_wiki_tests": "PASS:61 tests across overworld-target, first-location, release-roadmap, ambient-yard, planning, idea-assessment, planning-draft and articles; real producer links and missing/cyclic prerequisites checked",
+    "wiki_all_node": "PASS: fresh pnpm11.19.0 check, export0.0.524, TypeScript/Vite and183/183 Node; exact pre-commit source3292e118. Normal userdata and Git config unchanged; startup override removed. Post-bump repeat still pending.",
+    "typescript": "PASS",
+    "vite": "PASS using cached game export plus fresh planning/articles; not pnpm check",
+    "python_quality": "Ruff check/format and mypy PASS for both changed Python files after fixes",
+    "full_quality": "PENDING: shared machine window explicitly handed to OVW-00; normal commit hook is next.",
+    "documentation": "PASS",
+    "browser": "Board shows231/95/136, three required yard accents,43 village tasks and21 final-stage tasks; IDEA-342-07 resolves with four dependencies before VSCENE-010. Desktop and390x844 checked, document width390 and no console errors. Cached game export0.0.493 is not fresh game validation.",
+    "preservation": "All1037 prior visual IDs/statuses/evidence unchanged; done cards equal as data; all241 previous idea decisions, groups and epic groups,80 assessments and190 article entries preserved. Only IDEA-342 records added from the verified frozen packet; OVW additions retained."
+  },
+  "preliminary_review": {
+    "reviewer": "Tech Lead Agent",
+    "patch_sha256": "3cb5de777acc836b477eff01dddb2d227c4749c6cb9a920684faaddf00723475",
+    "status": "Previous pre-VSTALL patch independently rechecked with no new blocking findings. Expanded VSTALL/FAIR scope is NOT covered by that review; fresh independent review and published exact-head CI remain required.",
+    "changes": [
+      "Shared graph closure guards upper acceptance against missing/stale pilot and cycles",
+      "VMAP-002 -> RAIN-03 -> VSCENE-010 -> VMAP-003",
+      "Migration collision/interruption/idempotence scenarios",
+      "Explicit chimney-smoke visual ownership and future IDEA-342 boundary",
+      "Minimal article registry diff"
+    ]
+  },
+  "validation_base": "9398f7305b9b945dc1e5deac740f895fde2323f1",
+  "integration": "Unpublished joint OVW-00 package based on accepted PR107. Creative frozen files and selected metadata records integrated by ID, preserving both sides. PR108 remains draft history; one joint OVW PR is the agreed publication route.",
+  "pending_at_snapshot": [
+    "Full architecture and run_tests.sh on this package",
+    "Fresh Godot export and full pnpm check",
+    "Normal hook/commit/push and independent exact-head review",
+    "Merge/accounting and shared Wiki update"
+  ],
+  "constraint_at_snapshot": "Team Lead explicitly handed the complete machine window to OVW-00 after VPERF-007 hook and Wiki. OVW fresh Wiki passed in a verified isolated profile; normal hook and post-bump Wiki follow in the same window.",
+  "launch_attempts": [
+    {
+      "phase": "fresh Wiki",
+      "result": "environment failure before Godot",
+      "reason": "Bundled pnpm 11.25.0 attempted to switch to pinned 11.19.0; platform identity metadata missing. Exact pnpm 11.19.0 subsequently installed separately from npm; repository lockfile/dependencies unchanged."
+    },
+    {
+      "phase": "fresh Wiki retry",
+      "result": "interrupted during resource handoff; no completed check claimed",
+      "cleanup": "No OVW runner/engine remains; only owned byte-matching startup override removed."
+    }
+  ],
+  "scope_update": {
+    "authorization": "Owner instruction of 29 November: visible per-unit goods and purchases before overworld release",
+    "before_vmap_003": [
+      "VSTALL-001..006",
+      "FAIR-01..09",
+      "VICON-005/022/041/047/113/157/212/274/374",
+      "IDEA-342-00..04/07"
+    ],
+    "after_vmap_003": [
+      "FAIR-10..20",
+      "FISHER-01..06",
+      "IDEA-342-05/06 and remaining yard extensions"
+    ],
+    "initial_capacity": 10,
+    "initial_site": "Existing stall by shop; player session stock separated from NPC shop stock",
+    "runtime_implemented": false,
+    "yard_authorization": "Direct owner instruction30 November: smoke, hanging sign and glints are required before overworld release"
+  },
+  "expanded_scope_review": {
+    "reviewed_patch_sha256": "94816ac63a0521169b8cef1cfb539b4ab6f0f609278ad1cd3afedce14fa58882",
+    "findings": "Two P2: status case parity and acceptance ownership/order",
+    "corrections": [
+      "Normalize allowed Markdown status case in Python as Wiki does; real mutated FAIR-09 fixture fails unfinished FAIR-05..08 in Python and retains in_progress in both parsers",
+      "FAIR-09 owns trade state load/close; VSTALL-005/006 own move, display restore, effect cleanup",
+      "VSTALL-005 owns six independent real-format snapshots by stable stall_id; one sale changes only its slot and own trade state",
+      "Replace obsolete direct local main merge in FAIR README with current PR review process"
+    ],
+    "status": "Tech Lead independently rechecked corrected VSTALL packet with no blocking findings. This preliminary verdict predates the new yard scope; the joint packet still requires independent review and published exact-head CI.",
+    "corrected_patch_sha256": "ee0dd9c2a23c79500c2535f70793287174caaed2f69e2d82d00fceda90345041"
+  },
+  "creative_source": {
+    "pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/108",
+    "published_head": "07dcb66fad128f17d8079ee7e81e34269aa7f975",
+    "frozen_tree": "204b4a11780538d20b1d6029aed093153ef298d5",
+    "manifest": "idea-342-source.json",
+    "manifest_sha256": "f39d472fead6c5a3864340e6a8fdf1716b1bca3010a3152978dd5c826e84aab5",
+    "full_patch_sha256": "4da6a0b2e049da985dd67cce33948ca1229b525ccea590f93252cda3769f883c",
+    "integration": "Four owned source files initially copied byte-for-byte; metadata merged by ID; renderGuides export retained. Following preliminary review, article and TASKS received the documented P3 corrections; README/test retain original bytes. All14 ideas stay proposed; only01..04/07 explicitly approved.",
+    "post_frozen_changes": {
+      "reason": "Two P3 from Tech Lead via Team Lead: replace conditional OVW wording and explicitly bind moving-yard acceptance to existing per-run limits before measurement. Original manifest retained unchanged.",
+      "files": [
+        {
+          "path": "wiki/articles/IDEA-342.md",
+          "source_sha256": "328bb7bdf03be905c6c67a1955902a7a196e4407e7ecc034d2a28fd3704264f5",
+          "current_sha256": "929fe5934532267bfe9071f0aeb647d976ca29b9b5a81d55f1298b6fb5c0a0f5"
+        },
+        {
+          "path": "docs/epics/ideas/idea-342/TASKS.md",
+          "source_sha256": "9a008464799c848800c0d50e8876ecc40c3e11a56eb9b27fccb637edc06de9ba",
+          "current_sha256": "a166c88f0a81770ddaef1b61d6328d3dbeba0611632c1a3af4919bcf7a9124e6"
+        }
+      ]
+    }
+  },
+  "joint_preliminary_review": {
+    "reviewer": "Tech Lead Agent",
+    "patch_sha256": "1f83824dfa7e152b312d22e9af30424a6a1664052f4f14820eb892e44b5b3c8a",
+    "snapshot_tree_prefix": "ec298028",
+    "result": "Tech Lead independently confirmed both P3 corrections and source/current hashes on3292e118;14 targeted Node passed, no new findings. Preliminary review does not replace published exact-head review/CI.",
+    "corrected_patch_sha256": "3292e118ebc9e2ce3b8843b3434732e10de775f5a76c7ebc8d1300a20334298e"
+  },
+  "pre_commit_wiki": "checks/pre-commit-wiki.json"
+}
