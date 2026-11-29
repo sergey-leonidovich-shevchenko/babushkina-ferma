@@ -83,9 +83,18 @@ def produce_case(folder: Path, mode: str, storage: str, launch: Record) -> Recor
             file = folder / f"frame-{event['serial']}.png"
             image = Image.new("RGB", diagnostics.SIZE, (195, 161, 119))
             painter = ImageDraw.Draw(image)
+            edge_x, edge_y, _, height = diagnostics.focus_box(slot)
+            painter.line(
+                (edge_x, edge_y, edge_x, edge_y + height - 1), fill=diagnostics.SELECTED_EDGE
+            )
+            painter.line(
+                (edge_x + 1, edge_y, edge_x + 1, edge_y + height - 1),
+                fill=diagnostics.SELECTED_FILL,
+            )
+            ink = (13, 74, 89) if selected == "apple" else (26, 39, 78)
             for box in (slot, diagnostics.CARD, diagnostics.CARD_DETAILS, diagnostics.ICON):
                 x, y, _, _ = box
-                painter.rectangle((x + 3, y + 3, x + 10, y + 10), fill=(13, 74, 89))
+                painter.rectangle((x + 3, y + 3, x + 10, y + 10), fill=ink)
             image.save(file)
             event["pixel_sha256"] = packet.digest(file)
     return data
@@ -183,8 +192,47 @@ class DiagnosticTest(TestCase):
                 if name == "outside":
                     self.check()
                 else:
-                    with self.assertRaisesRegex(ValueError, f"open-cold/{name}"):
+                    with self.assertRaisesRegex(ValueError, f"(open-cold|back-warm)/{name}"):
                         self.check()
+
+    def test_native_style_swapped_selection_rejected_for_each_paired_side(self) -> None:
+        for mode in ("baseline", "candidate"):
+            target = self.root / mode / "cabinet"
+            (target / "frame-10.png").write_bytes((target / "frame-5.png").read_bytes())
+            raw = packet.read(target / "raw.json")
+            launch = packet.read(target / "launch.json")
+            frame = next(event for event in raw["events"] if event.get("serial") == 10)
+            frame["pixel_sha256"] = packet.digest(target / "frame-10.png")
+            self.rewrite(target, "raw.json", raw)
+            self.source["runs"][f"{mode}/cabinet"]["files"] = packet.hashes(target, packet.PAYLOAD)
+            with (
+                self.subTest(mode=mode),
+                self.assertRaisesRegex(ValueError, "highlight the selected slot"),
+            ):
+                packet.raw_summary(raw, ATLAS, launch, raw["launch_sha256"], ORIGIN, target)
+        self.rewrite(self.root, "manifest.json", self.source)
+        with self.assertRaisesRegex(ValueError, "highlight the selected slot"):
+            self.check()
+
+    def test_focused_slot_with_stale_card_and_updated_png_hash_is_rejected(self) -> None:
+        raw = packet.read(self.target / "raw.json")
+        launch = packet.read(self.target / "launch.json")
+        frame = next(event for event in raw["events"] if event.get("serial") == 10)
+        filename = self.target / "frame-10.png"
+        with Image.open(filename) as png:
+            original = png.convert("RGB")
+        with Image.open(self.target / "frame-5.png") as png:
+            first = png.convert("RGB")
+        for name, box in (("card-title", diagnostics.CARD), ("large-preview", diagnostics.ICON)):
+            with self.subTest(name=name):
+                mixed = original.copy()
+                mixed.paste(diagnostics.crop(first, box), tuple(box[:2]))
+                mixed.save(filename)
+                frame["pixel_sha256"] = packet.digest(filename)
+                with self.assertRaisesRegex(ValueError, f"next-cold/{name}: captured B displays A"):
+                    packet.raw_summary(
+                        raw, ATLAS, launch, raw["launch_sha256"], ORIGIN, self.target
+                    )
 
     def test_rejects_runtime_build_that_does_not_match_the_pinned_launch(self) -> None:
         raw = packet.read(self.target / "raw.json")

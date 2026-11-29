@@ -120,6 +120,34 @@ def after(data: Record, label: str) -> list[Record]:
 
 
 class TraceReader(unittest.TestCase):
+    def test_identical_native_order_repeat_uses_last_submission(self) -> None:
+        data = fixture(baseline=True)
+        frame = after(data, "open-cold")[-1]
+        original = frame["packets"].copy()
+        frame["packets"].extend(packet | {"us": packet["us"] + 2} for packet in original)
+        report = result(data, mode="baseline")
+        self.assertEqual(
+            report["results"][0]["last_confirmed"]["detail"]["draw_us"],
+            original[-1]["us"] + 2,
+        )
+
+    def test_conflicting_or_incomplete_repeated_packet_is_rejected(self) -> None:
+        for field, value in (("window", 2), ("kind", "bread"), ("visual_texture_id", "99")):
+            with self.subTest(field=field):
+                data = fixture()
+                frame = after(data, "open-cold")[0]
+                original = frame["packets"].copy()
+                frame["packets"].extend(packet | {"us": packet["us"] + 2} for packet in original)
+                frame["packets"][-1][field] = value
+                with self.assertRaisesRegex(ValueError, "conflicting repeated detail"):
+                    result(data)
+        data = fixture()
+        frame = after(data, "open-cold")[0]
+        duplicate = frame["packets"][0]
+        frame["packets"].append(duplicate | {"us": duplicate["us"] + 2})
+        with self.assertRaisesRegex(ValueError, "incomplete or reordered"):
+            result(data)
+
     def test_separate_thumbnail_and_preview_for_cold_and_warm(self) -> None:
         report = result(fixture())
         cold, next_cold, warm, superseded, burst, close, reopen = report["results"]

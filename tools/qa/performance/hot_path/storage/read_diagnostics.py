@@ -9,7 +9,13 @@ from typing import Any
 
 from PIL import Image, ImageChops
 
-from tools.qa.performance.hot_path.storage.read_trace import FRAME_COUNT, SIZE, require, tick
+from tools.qa.performance.hot_path.storage.read_trace import (
+    FRAME_COUNT,
+    SIZE,
+    presented_packets,
+    require,
+    tick,
+)
 
 Record = dict[str, Any]
 
@@ -19,6 +25,8 @@ PNG_FILES = tuple(f"frame-{number}.png" for number in SAMPLES)
 ICON = [446, 262, 120, 104]
 CARD = [394, 208, 224, 48]
 CARD_DETAILS = [394, 374, 224, 94]
+SELECTED_EDGE = (63, 81, 46)
+SELECTED_FILL = (211, 194, 154)
 PHASES = {"slot-draw", "detail-draw", "detail-update"}
 LOADS = {"preview_load", "atlas_page_load", "source_load"}
 ALLOCATIONS = {"canvas_texture": "CanvasTexture", "atlas_region": "AtlasTexture"}
@@ -82,10 +90,20 @@ def slot_box(rect: list[int]) -> list[int]:
     return rect
 
 
+def focus_box(rect: list[int]) -> list[int]:
+    x, y, _, _ = rect
+    return [x - 8, y + 10, 2, 12]
+
+
 def read_image(folder: Path, frame: Record, selection: Record) -> Record:
     name = f"frame-{frame['serial']}.png"
     require(digest(folder / name) == frame["pixel_sha256"], "captured pixels differ from raw trace")
-    packets = {packet["surface"]: packet for packet in frame["packets"]}
+    packets = {
+        packet["surface"]: packet
+        for packet in presented_packets(
+            frame["packets"], after=selection["selected_us"], before=frame["us"]
+        )
+    }
     require(
         set(packets) == {"slot", "detail"}
         and packets["slot"]["role"] == "thumbnail"
@@ -97,8 +115,10 @@ def read_image(folder: Path, frame: Record, selection: Record) -> Record:
         ),
         "pixel sample is missing stable selected slot or preview draw",
     )
+    slot = slot_box(packets["slot"]["sample_rect"])
     boxes = {
-        "slot": slot_box(packets["slot"]["sample_rect"]),
+        "slot": slot,
+        "slot-focus": focus_box(slot),
         "card-title": CARD,
         "card-details": CARD_DETAILS,
         "large-preview": ICON,
@@ -106,6 +126,11 @@ def read_image(folder: Path, frame: Record, selection: Record) -> Record:
     with Image.open(folder / name) as image:
         require(image.format == "PNG" and list(image.size) == SIZE, "wrong diagnostic framebuffer")
         rgb = image.convert("RGB")
+        require(
+            crop(rgb, boxes["slot-focus"]).tobytes()
+            == bytes((*SELECTED_EDGE, *SELECTED_FILL)) * 12,
+            "captured pixels do not highlight the selected slot",
+        )
         for box in boxes.values():
             extrema = (channel.getextrema() for channel in crop(rgb, box).split())
             require(
@@ -128,6 +153,25 @@ def read_image(folder: Path, frame: Record, selection: Record) -> Record:
 def crop(image: Image.Image, box: Sequence[int]) -> Image.Image:
     x, y, width, height = box
     return image.crop((x, y, x + width, y + height))
+
+
+def verify_pixel_selection(folder: Path, pixels: dict[str, Record]) -> None:
+    """Check that both card surfaces change to B and return to A in each independent run."""
+    surfaces = ("card-title", "large-preview")
+    seen: dict[str, dict[str, bytes]] = {}
+    for label, sample in pixels.items():
+        with Image.open(folder / sample["file"]) as png:
+            image = png.convert("RGB")
+            seen[label] = {name: crop(image, sample["boxes"][name]).tobytes() for name in surfaces}
+    first, second = seen["open-cold"], seen["next-cold"]
+    require(
+        pixels["open-cold"]["boxes"]["slot"] != pixels["next-cold"]["boxes"]["slot"],
+        "native A and B selected the same visible slot",
+    )
+    for name in surfaces:
+        require(first[name] != second[name], f"next-cold/{name}: captured B displays A")
+        for label in LABELS[2:]:
+            require(seen[label][name] == first[name], f"{label}/{name}: captured A did not return")
 
 
 def validate(raw: Record, latency: Record, folder: Path) -> Record:
@@ -156,6 +200,7 @@ def validate(raw: Record, latency: Record, folder: Path) -> Record:
         else:
             require(frame["pixel_sha256"] == "", "unexpected pixel capture inside a stage")
     require(tuple(pixels) == LABELS, "incomplete pixel witness route")
+    verify_pixel_selection(folder, pixels)
 
     phases = {}
     prepared = {}

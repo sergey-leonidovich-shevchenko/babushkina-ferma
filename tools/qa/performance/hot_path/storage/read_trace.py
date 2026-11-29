@@ -34,6 +34,37 @@ def tick(value: object) -> bool:
     return type(value) is int and value >= 0
 
 
+def presented_packets(packets: list[Record], *, after: int, before: int) -> list[Record]:
+    """Use the last complete repeat when every submission carries identical pixels' inputs."""
+    require(isinstance(packets, list), "malformed presentation packets")
+    latest: dict[str, Record] = {}
+    order: list[str] = []
+    previous = after
+    for packet in packets:
+        require(isinstance(packet, dict), "malformed packet")
+        drawn = packet["us"]
+        require(
+            tick(drawn) and previous <= drawn <= before,
+            "packet drawn before selection or outside frame order",
+        )
+        previous = drawn
+        surface = packet["surface"]
+        require(surface in {"slot", "detail"}, "invalid presentation surface")
+        if surface in latest:
+            require(
+                packet == (latest[surface] | {"us": drawn}),
+                f"conflicting repeated {surface} for one presented frame",
+            )
+        latest[surface] = packet
+        order.append(surface)
+    if len(order) > len(latest):
+        require(
+            order == list(latest) * (len(order) // len(latest)),
+            "incomplete or reordered repeated presentation",
+        )
+    return list(latest.values())
+
+
 @dataclass
 class Selection:
     label: str
@@ -289,6 +320,7 @@ def validate(
             tick(present) and last_us < present,
             "present timestamp precedes selection or a previous frame",
         )
+        packets = presented_packets(event["packets"], after=last_us, before=present)
         last_us = present
         require(
             event["action_seq"] == selection.seq,
@@ -297,7 +329,7 @@ def validate(
         require(valid_cache(event["preview_ids"]), "invalid observed cache inventory")
         selection.frames += 1
         seen: set[str] = set()
-        for packet in event["packets"]:
+        for packet in packets:
             check_packet(packet, event, selection, atlas, seen)
 
     if input_count != len(ROUTE) or selection is None:

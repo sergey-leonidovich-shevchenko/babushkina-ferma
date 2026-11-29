@@ -27,11 +27,15 @@ Record = dict[str, Any]
 PACKAGE = Path(__file__).resolve().parent
 TOOLS = "tools/qa/performance/hot_path/storage/probe"
 ATL = "assets/game/items/ui/padded/catalog.json"
+PALETTE = "scripts/presentation/paper_theme_palette.gd"
+THEME = "scripts/presentation/moon_theme.gd"
 RENDERERS = (
     "scripts/game_core.gd",
     "scripts/presentation/storage_grid_layout.gd",
     "scripts/game_renderer.gd",
     "scripts/presentation/storage_grid_renderer.gd",
+    PALETTE,
+    THEME,
 )
 PROBES = ("trace.gd", "capture.gd", "io_trace.gd")
 PAYLOAD = (
@@ -126,6 +130,17 @@ def expected_inputs(repo: Path, hashes_by_mode: dict[str, str]) -> dict[str, Rec
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(git(repo, "show", f"{revision}:{relative}"))
             instrument.apply(project, mode)
+            palette = (project / PALETTE).read_text()
+            theme = (project / THEME).read_text()
+            require(
+                f'const SELECTED := Color("{bytes(read_diagnostics.SELECTED_FILL).hex()}")'
+                in palette
+                and f'const ACCENT_TEXT := Color("{bytes(read_diagnostics.SELECTED_EDGE).hex()}")'
+                in palette
+                and "panel(game,rect,SELECTED if selected else INSET,ACCENT if selected else EDGE)"
+                in theme,
+                "selected slot pixel contract changed",
+            )
             atlas = read(project / ATL)["levels"][0]
             result[mode] = {
                 "revision": revision,
