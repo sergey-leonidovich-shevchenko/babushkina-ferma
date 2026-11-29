@@ -2,7 +2,7 @@
 
 import re
 import unittest
-from math import dist
+from math import dist, hypot
 from pathlib import Path
 
 from tools.qa.performance.soak.read_timeline import COLUMNS, EVENTS, LOCATIONS, JsonObject
@@ -193,6 +193,26 @@ class RouteGeometryTest(unittest.TestCase):
         )
         self.assertGreater(dist(approach, bridge) - tolerance, use_radius)
         self.assertGreater(dist(approach, slime) - tolerance, 72.0)
+
+    def test_market_approach_clears_captured_trash_and_resolves_passage(self) -> None:
+        approach = self.vector(self.SOAK / "stock_overworld.gd", "MARKET_APPROACH")
+        tolerance = self.scalar(self.SOAK / "native_input.gd", "POSITION_TOLERANCE")
+        auto_radius = self.scalar(self.SYSTEMS / "location_transition_system.gd", "TRIGGER_RADIUS")
+        body_radius = self.scalar(self.ROOT / "scripts" / "game_context.gd", "PLAYER_RADIUS")
+        use_radius = self.scalar(
+            self.ROOT / "scripts" / "core" / "game_interaction_router.gd", "DEFAULT_RADIUS"
+        )
+        # The d7d2e894 fixture has a 72×24 trash footprint centered at this spawn.
+        trash = (2160.0, 672.0)
+        port = (2232.0, 672.0)
+        clearance = hypot(
+            max(abs(approach[0] - trash[0]) - 36.0, 0.0),
+            max(abs(approach[1] - trash[1]) - 12.0, 0.0),
+        )
+        self.assertGreater(clearance - tolerance, body_radius)
+        self.assertGreater(dist(approach, port) - tolerance, auto_radius + 6.0)
+        self.assertLess(dist(approach, port) + tolerance, use_radius)
+        self.assertLess(dist(approach, port) + tolerance, dist(approach, trash) - tolerance)
 
     def test_cellar_approach_resolves_stairs_ahead_of_alchemy_within_tolerance(self) -> None:
         approach = self.vector(self.SOAK / "stock_workshop.gd", "CELLAR_APPROACH")

@@ -7,6 +7,8 @@ const VILLAGE := "overworld"
 const MARKET := "village_market"
 const POTION := "healing_potion"
 const HEALING_APPROACH := Vector2(1668, 744)
+# Leave the trash pile on the west approach outside the player’s reach.
+const MARKET_APPROACH := Vector2(2220, 720)
 
 
 static func run(session: Session) -> bool:
@@ -17,7 +19,7 @@ static func run(session: Session) -> bool:
 	if not await _block(session) or not await _heal(session):
 		return false
 	if not await session.transition(
-		"market-enter", VILLAGE, MARKET, Vector2(2180, 672), "village_passage:right"
+		"market-enter", VILLAGE, MARKET, MARKET_APPROACH, "village_passage:right"
 	):
 		return false
 	if not await session.transition(
