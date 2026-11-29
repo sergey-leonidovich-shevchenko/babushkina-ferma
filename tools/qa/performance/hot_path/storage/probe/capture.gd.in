@@ -1,0 +1,323 @@
+# The playable scene is the project's dynamic gameplay facade.
+@warning_ignore_start("unsafe_call_argument", "unsafe_method_access", "unsafe_property_access")
+extends SceneTree
+
+const Trace := preload("res://tools/qa/performance/hot_path/storage/probe/trace.gd")
+const PreviewIO := preload("res://tools/qa/performance/hot_path/storage/probe/io_trace.gd")
+const Cabinet := preload("res://scripts/systems/dev_cabinet_system.gd")
+const Grid := preload("res://scripts/systems/storage_grid_system.gd")
+const Prepared := preload("res://scripts/presentation/prepared_item_icon_system.gd")
+const SIZE := Vector2i(1152, 648)
+const SEED := 20261014
+const MAX_US := 30_000_000
+const SAMPLE_FRAMES := 5
+const INPUT_NAMES := {KEY_E: "E", KEY_RIGHT: "Right", KEY_LEFT: "Left", KEY_ESCAPE: "Escape"}
+
+
+# Nodes are long-lived, whereas SceneTree is also the runner.
+class SampleSink:
+	extends Node
+	var packets: Array[Dictionary] = []
+	var io_events: Array[Dictionary] = []
+	var next_frame := 1
+	var bound: Dictionary = {}
+	var window_id := 0
+	var action_seq := 0
+
+	func record_packet(
+		grid: Dictionary,
+		kind: String,
+		surface: String,
+		role: String,
+		path: String,
+		region: Array[int],
+		tick_us: int,
+		sample_rect: Array[int],
+		visual_texture_id: String
+	) -> void:
+		var observed_window := window_id if is_same(grid, bound) else 0
+		(
+			packets
+			. append(
+				{
+					"us": tick_us,
+					"window": observed_window,
+					"action_seq": action_seq,
+					"kind": kind,
+					"surface": surface,
+					"role": role,
+					"path": path,
+					"region": region,
+					"sample_rect": sample_rect,
+					"visual_texture_id": visual_texture_id,
+				}
+			)
+		)
+
+	func record_io(record: Dictionary) -> void:
+		record["action_seq"] = action_seq
+		record["window"] = window_id
+		record["frame_serial"] = next_frame
+		io_events.append(record)
+
+
+var arguments: Dictionary[String, String] = {}
+var game: Node
+var sink := SampleSink.new()
+var events: Array[Dictionary] = []
+var cabinet := false
+var active_trace := false
+var deadline_us := 0
+var ready_frames := 0
+var serial := 0
+
+
+func _initialize() -> void:
+	for raw: String in OS.get_cmdline_user_args():
+		if raw.begins_with("--") and raw.contains("="):
+			arguments[raw.get_slice("=", 0).trim_prefix("--")] = raw.substr(raw.find("=") + 1)
+	_start.call_deferred()
+
+
+func _process(_delta: float) -> bool:
+	if deadline_us > 0 and Time.get_ticks_usec() >= deadline_us:
+		_finish("timeout")
+		return true
+	return false
+
+
+func _start() -> void:
+	var profile: String = arguments.get("profile", "")
+	var output: String = arguments.get("output", "")
+	cabinet = arguments.get("storage") == "cabinet"
+	if (
+		DisplayServer.get_name() != "X11"
+		or not profile.begins_with("Codex-VPERF-007-")
+		or OS.get_user_data_dir().get_file() != profile
+		or not DirAccess.get_files_at("user://").is_empty()
+		or not output.is_absolute_path()
+		or arguments.get("mode") not in ["baseline", "candidate"]
+		or arguments.get("storage") not in ["cabinet", "chest"]
+		or arguments.get("reduced-motion") != "true"
+		or not _valid_commit(arguments.get("revision", ""))
+		or not _valid_commit(arguments.get("tree", ""))
+		or not _valid_hex(arguments.get("run-id", ""), 32)
+		or not _valid_hex(arguments.get("launch-sha256", ""), 64)
+		or DirAccess.make_dir_absolute(output) != OK
+	):
+		push_error("VPERF-007 requires X11, a fresh isolated profile/output, and provenance")
+		quit(2)
+		return
+	deadline_us = Time.get_ticks_usec() + MAX_US
+	ProjectSettings.set_setting(Cabinet.SETTING, true)
+	seed(SEED)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.mode = Window.MODE_WINDOWED
+	root.size = SIZE
+	root.show()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	DisplayServer.window_move_to_foreground()
+	var scene := load("res://main.tscn") as PackedScene
+	game = scene.instantiate()
+	game.world_loot_seed = SEED
+	game.set_meta("capture_windowed", true)
+	root.add_child(game)
+	current_scene = game
+	game.add_child(sink)
+	_setup_game()
+	RenderingServer.frame_post_draw.connect(_after_draw)
+	while ready_frames < 8:
+		game.queue_redraw()
+		await RenderingServer.frame_post_draw
+	var expected := "interior_service:dev_cabinet" if cabinet else "home_chest"
+	if game.nearest_interaction() != expected:
+		_finish("wrong opening interaction: " + String(game.nearest_interaction()))
+		return
+	active_trace = true
+	game.set_meta(Trace.SINK, sink)
+	PreviewIO.arm(sink)
+	var groups := [
+		[["open-cold", KEY_E]],
+		[["next-cold", KEY_RIGHT]],
+		[["back-warm", KEY_LEFT]],
+		[["burst-b", KEY_RIGHT], ["burst-a", KEY_LEFT]],
+		[["close", KEY_ESCAPE], ["reopen-warm", KEY_E]],
+	]
+	for group: Array in groups:
+		for action: Array in group:
+			if not _action(action[0], action[1]):
+				_finish("input refused: " + String(action[0]))
+				return
+		await _wait_frames()
+	_finish("complete")
+
+
+func _setup_game() -> void:
+	game.language_screen = false
+	game.title_screen = false
+	game.tutorial_visible = false
+	game.LocaleSystem.current = "ru"
+	game.settings_state.text_scale = 1.0
+	game.settings_state.reduced_motion = arguments["reduced-motion"] == "true"
+	game.settings_state.pause_on_focus_loss = false
+	game.InputSystem.apply_control_preset("standard")
+	game.FarmLifeSystem.state(game).first_day = 6
+	game.FarmLifeSystem.state(game).cutscene = ""
+	game.FarmLifeSystem.state(game).cutscene_timer = 0.0
+	game.current_location = "cottage_interior"
+	game.home_chest_owned = true
+	game.player = Cabinet.POSITION if cabinet else game.StorageSystem.CHEST_POSITION
+	game.change_inventory_count("apple", 10)
+	game.change_inventory_count("bread", 10)
+	game.sync_background_location()
+	game.sync_background_environment()
+	game.update_camera()
+
+
+func _wait_frames() -> void:
+	for _frame in SAMPLE_FRAMES:
+		game.queue_redraw()
+		await RenderingServer.frame_post_draw
+
+
+func _action(label: String, key: Key) -> bool:
+	var open_event := label in ["open-cold", "reopen-warm"]
+	var closed_event := label == "close"
+	var cache := Prepared.cache_info()
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.physical_keycode = key
+	event.pressed = true
+	var started := Time.get_ticks_usec()
+	game._input(event)
+	var selected := Time.get_ticks_usec()
+	var opened: bool = Cabinet.active(game) if cabinet else game.storage_open
+	if opened == closed_event:
+		return false
+	var kind := Grid.selected(game, cabinet) if opened else ""
+	if opened and kind.is_empty():
+		return false
+	if open_event:
+		var grid := Grid.state(game, cabinet)
+		if is_same(grid, sink.bound):
+			return false
+		sink.bound = grid
+		sink.window_id += 1
+	sink.action_seq += 1
+	(
+		events
+		. append(
+			{
+				"type": "input",
+				"label": label,
+				"key": INPUT_NAMES[event.physical_keycode],
+				"seq": sink.action_seq,
+				"window": sink.window_id,
+				"kind": kind,
+				"input_us": started,
+				"selected_us": selected,
+				"cached_before": cache.preview_ids,
+			}
+		)
+	)
+	event.pressed = false
+	game._input(event)
+	return true
+
+
+func _after_draw() -> void:
+	var window := DisplayServer.window_get_size()
+	var framebuffer := Vector2i(root.get_texture().get_size())
+	var focused := DisplayServer.window_is_focused()
+	var stable := focused and window == SIZE and framebuffer == SIZE
+	ready_frames = ready_frames + 1 if stable else 0
+	if not active_trace:
+		return
+	var observed := Time.get_ticks_usec()
+	var cache := Prepared.cache_info()
+	serial += 1
+	(
+		events
+		. append(
+			{
+				"type": "frame",
+				"serial": serial,
+				"action_seq": sink.action_seq,
+				"us": observed,
+				"focused": focused,
+				"window_size": [window.x, window.y],
+				"framebuffer": [framebuffer.x, framebuffer.y],
+				"reduced_motion": game.settings_state.reduced_motion,
+				"transition_ratio": game.UiFeedbackSystem.transition_ratio(game),
+				"preview_ids": cache.preview_ids,
+				"packets": sink.packets.duplicate(),
+				"io": sink.io_events.duplicate(),
+				"pixel_sha256": _save_sample() if serial % SAMPLE_FRAMES == 0 else "",
+			}
+		)
+	)
+	sink.packets.clear()
+	sink.io_events.clear()
+	sink.next_frame = serial + 1
+
+
+func _save_sample() -> String:
+	var image := root.get_texture().get_image()
+	if image.get_size() != SIZE:
+		return ""
+	var output: String = arguments["output"]
+	var filename := output.path_join("frame-%d.png" % serial)
+	if image.save_png(filename) != OK:
+		return ""
+	return FileAccess.get_sha256(filename)
+
+
+func _finish(status: String) -> void:
+	deadline_us = 0
+	active_trace = false
+	game.remove_meta(Trace.SINK)
+	PreviewIO.arm(null)
+	var camera: Vector2 = game.camera_offset
+	var data := {
+		"schema": 2,
+		"status": status,
+		"origin": "godot-x11-probe",
+		"mode": arguments.mode,
+		"storage": arguments.storage,
+		"seed": SEED,
+		"revision": arguments.revision,
+		"tree": arguments.tree,
+		"profile": arguments.profile,
+		"run_id": arguments["run-id"],
+		"launch_sha256": arguments["launch-sha256"],
+		"engine": Engine.get_version_info().string,
+		"engine_build": Engine.get_version_info().hash,
+		"renderer": RenderingServer.get_current_rendering_method(),
+		"adapter": RenderingServer.get_video_adapter_name(),
+		"camera": [camera.x, camera.y],
+		"window_size": [SIZE.x, SIZE.y],
+		"events": events,
+		"diagnostic": "storage-io-and-pixels-v1",
+		"input_driver": "synthetic InputEventKey through GameCore._input",
+	}
+	var file := FileAccess.open(String(arguments.output).path_join("raw.json"), FileAccess.WRITE)
+	if file == null:
+		push_error("Unable to write raw VPERF-007 trace")
+		quit(3)
+		return
+	file.store_string(JSON.stringify(data, "\t") + "\n")
+	file.close()
+	quit(0 if status == "complete" else 4)
+
+
+func _valid_commit(value: String) -> bool:
+	return _valid_hex(value, 40)
+
+
+func _valid_hex(value: String, digits: int) -> bool:
+	if value.length() != digits:
+		return false
+	for character in value:
+		if not "0123456789abcdef".contains(character):
+			return false
+	return true

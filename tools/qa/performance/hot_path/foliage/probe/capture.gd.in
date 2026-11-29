@@ -1,0 +1,218 @@
+# The game instance is accessed through its dynamic gameplay facade.
+@warning_ignore_start("unsafe_call_argument", "unsafe_method_access", "unsafe_property_access")
+extends SceneTree
+
+const Wind := preload("res://scripts/presentation/foliage_wind.gd")
+const WorldProjection := preload("res://scripts/systems/world_projection_system.gd")
+const Points := preload("res://tools/qa/camera/visual_camera_points.gd")
+const Pose := preload("res://scripts/systems/presentation_pose_system.gd")
+const Building := preload("res://scripts/systems/building_system.gd")
+const SIZE := Vector2i(1152, 648)
+const ATLAS_COPY := "res://tools/qa/foliage_hot_path/atlas_copy.png"
+const PLAN := {
+	"cold-100": 12,
+	"warm-100": 120,
+	"scale-120": 12,
+	"warm-120": 120,
+	"enter-house": 12,
+	"leave-house": 12,
+	"replacement-cold": 8,
+	"replacement-warm": 8,
+}
+
+var arguments: Dictionary[String, String] = {}
+var phases: Array[Dictionary] = []
+var pending: Dictionary = {}
+var game: Node2D
+var other_atlas: CompressedTexture2D
+var started := 0
+var serial := 0
+
+
+func _initialize() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--") and argument.contains("="):
+			arguments[argument.get_slice("=", 0).trim_prefix("--")] = argument.substr(
+				argument.find("=") + 1
+			)
+	_start.call_deferred()
+
+
+func _process(_delta: float) -> bool:
+	if started > 0 and Time.get_ticks_msec() - started > 45_000:
+		_finish("timed-out")
+		return true
+	return false
+
+
+func _start() -> void:
+	var profile: String = arguments.get("profile", "")
+	var output: String = arguments.get("output", "")
+	var sha := RegEx.create_from_string("^[0-9a-f]{40}$")
+	if (
+		DisplayServer.get_name() != "X11"
+		or not profile.begins_with("Codex-VPERF-007-foliage-")
+		or OS.get_user_data_dir().get_file() != profile
+		or not DirAccess.get_files_at("user://").is_empty()
+		or sha.search(arguments.get("source", "")) == null
+		or not output.is_absolute_path()
+		or DirAccess.make_dir_absolute(output) != OK
+	):
+		push_error("Expected fresh X11 output and an isolated VPERF-007 QA profile")
+		quit(2)
+		return
+	started = Time.get_ticks_msec()
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_size = Vector2i.ZERO
+	root.content_scale_factor = 1.0
+	root.mode = Window.MODE_WINDOWED
+	root.size = SIZE
+	root.show()
+	root.grab_focus()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	other_atlas = load(ATLAS_COPY) as CompressedTexture2D
+	if other_atlas == null or other_atlas == Wind.Ambient.ATLAS:
+		_finish("replacement-atlas-unavailable")
+		return
+	game = Points.create_game() as Node2D
+	game.set_meta(Wind.FLAG, false)
+	root.add_child(game)
+	current_scene = game
+	(
+		Points
+		. configure(
+			game,
+			{
+				"id": "dense-grass",
+				"location": "overworld",
+				"player": [1944, 768],
+				"facing": [0, 1],
+				"day": 1,
+				"minutes": 845.0,
+			}
+		)
+	)
+	game.settings_state.reduced_motion = false
+	game.set_process(true)
+	game.set_physics_process(true)
+	Pose.reset(game)
+	var stable := 0
+	while stable < 8:
+		game.queue_redraw()
+		await RenderingServer.frame_post_draw
+		stable = stable + 1 if _ready_window() else 0
+	if not Wind.Batch.qa_observation().is_empty():
+		_finish("observer-already-armed")
+		return
+	Wind.Batch.set_qa_observation(true)
+	for label: String in PLAN:
+		if not await _sample(label, PLAN[label]):
+			_finish("stage-failed")
+			return
+	_finish("complete")
+
+
+func _ready_window() -> bool:
+	return (
+		DisplayServer.window_is_focused()
+		and DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED
+		and DisplayServer.window_get_size() == SIZE
+		and Vector2i(root.get_texture().get_size()) == SIZE
+	)
+
+
+func _sample(label: String, frame_count: int) -> bool:
+	pending = {"name": label, "begin": _snapshot(), "frames": []}
+	if not _apply(label):
+		return false
+	for _frame in frame_count:
+		game.queue_redraw()
+		await RenderingServer.frame_post_draw
+		serial += 1
+		var sample := _snapshot()
+		pending.frames.append(sample)
+		if not sample.ready:
+			return false
+	pending["end"] = pending.frames.back().duplicate()
+	phases.append(pending)
+	pending = {}
+	return true
+
+
+func _apply(label: String) -> bool:
+	match label:
+		"cold-100":
+			game.set_meta(Wind.FLAG, true)
+		"scale-120":
+			if not WorldProjection.set_reference_zoom(game, 1.2):
+				return false
+			game.update_camera()
+		"enter-house":
+			game.player = Building.BUILDINGS.cottage.door
+			if not Building.enter(game, "cottage"):
+				return false
+			Pose.reset(game)
+		"leave-house":
+			if not Building.leave(game):
+				return false
+			Pose.reset(game)
+		"replacement-cold", "replacement-warm":
+			# Это отдельная положительная проверка Batch, она не меняет владельца травы.
+			var sample := Wind.Batch.build(Wind.placements(), other_atlas, 2, true)
+			if sample.is_empty():
+				return false
+			sample.viewport.free()
+	return true
+
+
+func _snapshot() -> Dictionary:
+	var node := game.get_node_or_null(Wind.NAME)
+	var stats := Wind.statistics(game)
+	var window := DisplayServer.window_get_size()
+	var buffer := Vector2i(root.get_texture().get_size())
+	return {
+		"frame": serial,
+		"us": Time.get_ticks_usec(),
+		"location": game.current_location,
+		"focus": DisplayServer.window_is_focused(),
+		"window": [window.x, window.y],
+		"framebuffer": [buffer.x, buffer.y],
+		"ready": _ready_window(),
+		"world_zoom": WorldProjection.zoom(game),
+		"owner": str(node.get_instance_id()) if node != null else "0",
+		"scale": stats.get("scale", 0),
+		"groups": stats.groups,
+		"active": stats.active,
+		"uploads": stats.uploads,
+		"camera": Points.pair(game.camera_offset),
+		"counts": Wind.Batch.qa_observation(),
+	}
+
+
+func _finish(status: String) -> void:
+	started = 0
+	Wind.Batch.set_qa_observation(false)
+	var data := {
+		"schema": 1,
+		"status": status,
+		"origin": "godot-x11-foliage-hot-path",
+		"source": arguments.source,
+		"profile": arguments.profile,
+		"engine": Engine.get_version_info().string,
+		"engine_build": Engine.get_version_info().hash,
+		"renderer": RenderingServer.get_current_rendering_method(),
+		"adapter": RenderingServer.get_video_adapter_name(),
+		"production_atlas": str(Wind.Ambient.ATLAS.get_instance_id()),
+		"replacement_atlas": str(other_atlas.get_instance_id()) if other_atlas != null else "0",
+		"phases": phases,
+		"partial": pending,
+	}
+	var path := String(arguments.output).path_join("foliage-counters.json")
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Unable to write foliage observations")
+		quit(3)
+		return
+	file.store_string(JSON.stringify(data, "\t") + "\n")
+	file.close()
+	quit(0 if status == "complete" else 4)

@@ -1,0 +1,43 @@
+# The playable scene and the probe expose their methods through Node.
+@warning_ignore_start("unsafe_call_argument", "unsafe_method_access", "unsafe_property_access")
+extends RefCounted
+
+const SINK := &"vperf_007_preview_trace"
+
+
+## Records the exact packet passed to the real draw call, without reading the framebuffer.
+static func record(
+	game: Node, grid: Dictionary, kind: String, surface: String, packet: Dictionary, target: Rect2
+) -> void:
+	if not game.has_meta(SINK):
+		return
+	var sink: Node = game.get_meta(SINK)
+	var texture: Texture2D = packet.texture
+	var visual_texture_id := str(texture.get_instance_id()) if texture != null else "0"
+	var region: Array[int] = []
+	var path := ""
+	var role := "glyph"
+	if texture != null:
+		role = String(packet.get("prepared_role", "source"))
+		if texture is AtlasTexture:
+			var atlas := texture as AtlasTexture
+			var bounds := Rect2i(atlas.region)
+			region = [bounds.position.x, bounds.position.y, bounds.size.x, bounds.size.y]
+			texture = atlas.atlas
+		if texture is CanvasTexture:
+			texture = (texture as CanvasTexture).diffuse_texture
+		if texture != null:
+			path = texture.resource_path
+	var box := Rect2i(target)
+	var sample_rect: Array[int] = [box.position.x, box.position.y, box.size.x, box.size.y]
+	sink.record_packet(
+		grid,
+		kind,
+		surface,
+		role,
+		path,
+		region,
+		Time.get_ticks_usec(),
+		sample_rect,
+		visual_texture_id
+	)
