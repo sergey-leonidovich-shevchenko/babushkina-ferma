@@ -186,6 +186,28 @@ class TraceReader(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "unmatched preparation"):
                     result(data)
 
+    def test_preparation_must_finish_before_the_changed_submission_slot(self) -> None:
+        for trailing_repeat in (False, True):
+            with self.subTest(trailing_repeat=trailing_repeat):
+                data = fixture()
+                frame = prepare_within_first_frame(data)
+                changed_slot, preview = frame["packets"][-2:]
+                preview["us"] = changed_slot["us"] + 3
+                if trailing_repeat:
+                    frame["packets"].extend(
+                        (
+                            changed_slot | {"us": preview["us"] + 1},
+                            preview | {"us": preview["us"] + 2},
+                        )
+                    )
+                self.assertEqual(
+                    result(data)["results"][0]["present_us"]["detail_preview"], frame["us"]
+                )
+                frame["io"][0]["us"] = changed_slot["us"] + 1
+                frame["io"][1]["us"] = changed_slot["us"] + 2
+                with self.assertRaisesRegex(ValueError, "unmatched preparation"):
+                    result(data)
+
     def test_identical_native_order_repeat_uses_last_submission(self) -> None:
         data = fixture(baseline=True)
         frame = after(data, "open-cold")[-1]

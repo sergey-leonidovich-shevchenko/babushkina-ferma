@@ -36,14 +36,18 @@ def tick(value: object) -> bool:
     return type(value) is int and value >= 0
 
 
-def prepared_between_draws(fallback: Record, preview: Record, slot: Record, frame: Record) -> bool:
+def prepared_between_draws(
+    fallback: Record, changed_slot: Record, preview: Record, frame: Record
+) -> bool:
     """Bind a changed card to the measured preparation between two complete submissions."""
     visual_fields = ("role", "path", "region", "visual_texture_id", "us")
     if (
         fallback["role"] != "thumbnail"
         or preview["role"] != "preview"
         or preview != (fallback | {key: preview[key] for key in visual_fields})
-        or any(fallback[key] != slot[key] for key in ("path", "region", "visual_texture_id"))
+        or any(
+            fallback[key] != changed_slot[key] for key in ("path", "region", "visual_texture_id")
+        )
         or not isinstance(frame.get("io"), list)
     ):
         return False
@@ -79,7 +83,7 @@ def prepared_between_draws(fallback: Record, preview: Record, slot: Record, fram
         )
         and canvas.get("texture_id") == preview_texture != loaded_texture
         and all(tick(call.get("us")) for call in calls)
-        and fallback["us"] <= load["us"] <= canvas["us"] <= preview["us"]
+        and fallback["us"] <= load["us"] <= canvas["us"] <= changed_slot["us"]
     )
 
 
@@ -89,7 +93,7 @@ def presented_packets(frame: Record, *, after: int, allow_preparation: bool) -> 
     require(isinstance(packets, list), "malformed presentation packets")
     latest: dict[str, Record] = {}
     order: list[str] = []
-    replacement: tuple[Record, Record] | None = None
+    replacement: tuple[Record, Record, Record] | None = None
     previous = after
     for packet in packets:
         require(isinstance(packet, dict), "malformed packet")
@@ -104,10 +108,13 @@ def presented_packets(frame: Record, *, after: int, allow_preparation: bool) -> 
         previous_packet = latest.get(surface)
         if previous_packet is not None and packet != (previous_packet | {"us": drawn}):
             require(
-                allow_preparation and surface == "detail" and replacement is None,
+                allow_preparation
+                and surface == "detail"
+                and replacement is None
+                and order[-1] == "slot",
                 f"conflicting repeated {surface} for one presented frame",
             )
-            replacement = previous_packet, packet
+            replacement = previous_packet, latest["slot"], packet
         latest[surface] = packet
         order.append(surface)
     require(
@@ -121,7 +128,7 @@ def presented_packets(frame: Record, *, after: int, allow_preparation: bool) -> 
         )
     if replacement is not None:
         require(
-            prepared_between_draws(*replacement, latest["slot"], frame),
+            prepared_between_draws(*replacement, frame),
             "conflicting repeated detail for one presented frame: unmatched preparation",
         )
     return list(latest.values())
