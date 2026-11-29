@@ -78,6 +78,8 @@ def fixture() -> tuple[JsonObject, JsonObject]:
             if "from" in step:
                 transition_id += 1
                 raw["data"]["nearest_before"] = step["context"]
+                if step.get("activation") == "automatic":
+                    raw["data"].update(activation="automatic", reentry_disarmed=True)
                 for event, offset in (("transition-begin", 700), ("transition-end", 699)):
                     append(
                         event,
@@ -253,6 +255,43 @@ class RouteTest(unittest.TestCase):
                 mark["data"][key] = value
                 with self.assertRaisesRegex(ValueError, message):
                     verify(actions, timeline)
+
+    def test_cellar_exit_requires_automatic_reentry_guard(self) -> None:
+        actions, timeline = fixture()
+        exit_phase = next(row for row in actions["phases"] if row["phase"] == "cellar-exit")
+        exit_phase["data"].update(activation="manual", reentry_disarmed=False)
+        with self.assertRaisesRegex(ValueError, "stair exit must disarm automatic re-entry"):
+            verify(actions, timeline)
+
+    def test_cellar_exit_rejects_a_second_transition_in_the_same_tick(self) -> None:
+        actions, timeline = fixture()
+        fields = {key: index for index, key in enumerate(COLUMNS)}
+        rows = timeline["rows"]
+        cellar = LOCATIONS.index("cellar_workshop")
+        home = LOCATIONS.index("cottage_interior")
+        begin = next(
+            index
+            for index, row in enumerate(rows)
+            if row[fields["event"]] == EVENTS.index("transition-begin")
+            and row[fields["from"]] == cellar
+            and row[fields["to"]] == home
+        )
+
+        # Reproduce the reverse cellar entry recorded in tick 2627 of run 46227680462.
+        for edge, previous in enumerate(rows[begin : begin + 2], 1):
+            rebound = previous.copy()
+            for name, value in {
+                "id": 1000,
+                "from": home,
+                "to": cellar,
+                "location": cellar,
+                "mono_us": previous[fields["mono_us"]] + 2,
+                "utc_us": previous[fields["utc_us"]] + 2,
+            }.items():
+                rebound[fields[name]] = value
+            rows.insert(begin + 1 + edge, rebound)
+        with self.assertRaisesRegex(ValueError, "missing or unexpected location cleanup"):
+            verify(actions, timeline)
 
     def test_missing_boundary_and_reused_wrong_run_are_rejected(self) -> None:
         actions, timeline = fixture()

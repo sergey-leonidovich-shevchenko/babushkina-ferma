@@ -50,7 +50,7 @@
     {"id": "workbench-reserved", "location": "cellar_workshop", "input": "Enter, move placement arrows to [25,20], Enter", "owner": "BasementInputSystem._placing -> BasementConstructionSystem.build"},
     {"id": "workbench-ready", "location": "cellar_workshop", "input": "approach the pile, hold E until ready, release E", "owner": "BasementStationSystem.interact -> BasementConstructionSystem.update_hold"},
     {"id": "workbench-dismantled", "location": "cellar_workshop", "input": "at board E, Tab to dismantle, select the same workbench ID, Enter, Escape", "owner": "BasementInputSystem.execute -> BasementConstructionSystem.dismantle"},
-    {"id": "cellar-exit", "location": "cottage_interior", "input": "E", "context": "interior_exit", "from": "cellar_workshop", "point": [240, 300], "owner": "BuildingSystem.leave"},
+    {"id": "cellar-exit", "location": "cottage_interior", "input": "walk north into the stair trigger", "activation": "automatic", "context": "interior_exit", "from": "cellar_workshop", "point": [240, 300], "owner": "LocationTransitionSystem.update -> BuildingSystem.leave"},
     {"id": "home-checkpoint", "location": "cottage_interior", "input": "walk back to the home anchor, release all keys", "observation": "settled home anchor; wait here until the cycle closes"}
   ]
 }

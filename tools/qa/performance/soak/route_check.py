@@ -172,6 +172,12 @@ def verify(
         if "from" in step:
             expected_transitions.append((cycle, mark["phase"] - 1, step["from"], step["location"]))
             require(raw["data"]["nearest_before"] == step["context"], f"wrong context {name}")
+            if step.get("activation") == "automatic":
+                require(
+                    raw["data"].get("activation") == "automatic"
+                    and raw["data"].get("reentry_disarmed") is True,
+                    "stair exit must disarm automatic re-entry",
+                )
         by_cycle.setdefault(cycle, {})[name] = raw
         previous_frame, previous_time = raw["frame"], mark["mono_us"]
 

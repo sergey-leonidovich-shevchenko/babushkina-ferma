@@ -26,7 +26,38 @@ static func run(session: Session) -> bool:
 	var id := await _reserve(session)
 	if id <= 0 or not await _build(session, id) or not await _remove(session, id):
 		return false
-	return await session.transition("cellar-exit", CELLAR, HOME, Vector2(240, 352), "interior_exit")
+	return await _leave_by_stairs(session)
+
+
+static func _leave_by_stairs(session: Session) -> bool:
+	if not await session.move("cellar-exit", CELLAR, Vector2(240, 352)):
+		return false
+	var game := session.game
+	var nearest: String = game.nearest_interaction()
+	if nearest != "interior_exit":
+		return session.fail("stair approach does not offer the cellar exit")
+	# Walking into the trigger disarms immediate re-entry at the linked spawn in the house.
+	session.keys.key(KEY_W, true)
+	var arrived := await session.keys.wait_for(
+		func() -> bool: return game.get("current_location") == HOME, "cellar stairs", 2_500
+	)
+	session.keys.key(KEY_W, false)
+	var disarmed: bool = game.get("location_transition_armed") == false
+	if not arrived or not disarmed or float(game.get("location_transition_cooldown")) <= 0.0:
+		return session.fail("automatic stair exit did not settle in the house")
+	return await (
+		session
+		. mark(
+			"cellar-exit",
+			{
+				"nearest_before": nearest,
+				"from": CELLAR,
+				"activation": "automatic",
+				"reentry_disarmed": disarmed,
+			},
+			HOME
+		)
+	)
 
 
 static func _board(session: Session, label: String, desired: int) -> bool:

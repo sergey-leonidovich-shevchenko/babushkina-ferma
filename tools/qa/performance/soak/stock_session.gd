@@ -92,7 +92,7 @@ func transition(name: String, from: String, to: String, target: Vector2, context
 		func() -> bool: return game.get("current_location") == to, name, 2_500
 	):
 		return fail("stock E did not reach %s (%s)" % [to, game.get("message")])
-	return await mark(name, {"nearest_before": nearest, "from": from})
+	return await mark(name, {"nearest_before": nearest, "from": from}, to)
 
 
 func presented(label: String) -> Dictionary:
@@ -138,12 +138,14 @@ func _image_digest(image: Image) -> String:
 	return context.finish().hex_encode()
 
 
-func mark(name: String, data: Dictionary) -> bool:
+func mark(name: String, data: Dictionary, expected_location: String = "") -> bool:
 	if phase >= phase_names.size() or phase_names[phase] != name:
 		return fail("out-of-order phase " + name)
 	var row := await presented(name)
 	if row.is_empty():
 		return false
+	if not expected_location.is_empty() and row["location"] != expected_location:
+		return fail("%s presented %s instead of %s" % [name, row["location"], expected_location])
 	row.merge({"cycle": cycle, "phase": name, "data": data})
 	action_rows.append(row)
 	if phase == 0:
