@@ -1,8 +1,11 @@
 """Synthetic controls with real cleanup reader and no game runtime."""
 
+import json
 import re
 import unittest
-from math import dist, hypot
+from collections.abc import Iterator
+from itertools import pairwise
+from math import ceil, dist, hypot
 from pathlib import Path
 
 from tools.qa.performance.soak.read_timeline import COLUMNS, EVENTS, LOCATIONS, JsonObject
@@ -215,6 +218,72 @@ class RouteGeometryTest(unittest.TestCase):
         self.assertGreater(dist(approach, port) - tolerance, auto_radius + 6.0)
         self.assertLess(dist(approach, port) + tolerance, use_radius)
         self.assertLess(dist(approach, port) + tolerance, dist(approach, trash) - tolerance)
+
+    def test_market_legs_keep_clearance_after_reproduced_narrow_segment(self) -> None:
+        layout = self.SOAK / "stock_overworld.gd"
+        tolerance = self.scalar(self.SOAK / "native_input.gd", "POSITION_TOLERANCE")
+        context = self.ROOT / "scripts" / "game_context.gd"
+        radius = self.scalar(context, "PLAYER_RADIUS")
+        slime = self.vector(context, "slime_position")
+        self.assertIn(
+            "position.distance_to(game.slime_position) < game.PLAYER_RADIUS + 28.0",
+            (self.SYSTEMS / "navigation_system.gd").read_text(),
+        )
+        # Both positions come from the full 42366171 artifact at cycle 17.
+        after_heal = (1669.5078125, 745.5135498046875)
+        old_target = (1944.0, 648.0)
+
+        def segment(
+            start: tuple[float, float],
+            end: tuple[float, float],
+        ) -> Iterator[tuple[float, float]]:
+            steps = max(1, ceil(dist(start, end)))
+            for index in range(steps + 1):
+                yield (
+                    start[0] + (end[0] - start[0]) * index / steps,
+                    start[1] + (end[1] - start[1]) * index / steps,
+                )
+
+        old_clearance = min(dist(point, slime) for point in segment(after_heal, old_target))
+        self.assertGreater(old_clearance, radius + 28.0)
+        self.assertLess(old_clearance, radius + 28.0 + tolerance)
+
+        route = (
+            after_heal,
+            self.vector(layout, "MARKET_NORTH_TURN"),
+            self.vector(layout, "MARKET_SOUTH_LANE"),
+            self.vector(layout, "MARKET_APPROACH"),
+        )
+        # The lamp uses its 24 × 24 production collision profile. The trash footprint
+        # comes from the same isolated save used by the failed full run.
+        for start, end in pairwise(route):
+            for point in segment(start, end):
+                self.assertGreater(dist(point, slime), radius + 28.0 + tolerance)
+                for left, top, right, bottom in ((1716, 672, 1740, 696), (2124, 660, 2196, 684)):
+                    nearest = (
+                        max(left, min(right, point[0])),
+                        max(top, min(bottom, point[1])),
+                    )
+                    self.assertGreater(dist(point, nearest), radius + tolerance)
+
+    def test_fixture_calendar_avoids_raid_through_measurement_deadline(self) -> None:
+        fixture = self.SOAK / "native_fixture.gd"
+        start_day = int(self.scalar(fixture, "START_DAY"))
+        start_minutes = self.scalar(fixture, "START_MINUTES")
+        estate = (self.SYSTEMS / "estate_system.gd").read_text()
+        result = re.search(
+            r"game\.state\.world\.estate\.event = (\[.+?\])\[posmod\(game\.day - 1, 4\)\]",
+            estate,
+        )
+        assert result is not None
+        events = json.loads(result[1])
+        # One game minute per simulated second, including the collector's 70 s deadline margin.
+        budget = ROUTE["cycles"] * ROUTE["nominal_cycle_seconds"] + 70
+        last_offset = int((start_minutes + budget) // 1440)
+        expected = {events[(start_day - 1 + day) % 4] for day in range(last_offset + 1)}
+        previous = {events[(6 - 1 + day) % 4] for day in range(last_offset + 1)}
+        self.assertIn("raid", previous)
+        self.assertNotIn("raid", expected)
 
     def test_cellar_approach_resolves_stairs_ahead_of_alchemy_within_tolerance(self) -> None:
         approach = self.vector(self.SOAK / "stock_workshop.gd", "CELLAR_APPROACH")

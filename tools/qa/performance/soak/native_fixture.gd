@@ -12,6 +12,9 @@ const Save := preload("res://scripts/systems/save_system.gd")
 const Settings := preload("res://scripts/systems/settings_system.gd")
 const PROFILE := "^Codex-VPERF-009-[a-f0-9]{32}$"
 const SEED := 20261015
+# The 45-minute slot crosses ordinary market, festival and traveler days.
+const START_DAY := 5
+const START_MINUTES := 720.0
 const HOME := Vector2(576, 500)
 const STARTING_ITEMS := {"wood": 84, "stone": 63, "healing_potion": 20}
 
@@ -42,13 +45,13 @@ func _generate() -> void:
 	game.current_location = "cottage_interior"
 	game.player = HOME
 	game.facing = Vector2.DOWN
-	game.day = 6
-	game.game_minutes = 720.0
+	game.day = START_DAY
+	game.game_minutes = START_MINUTES
 	game.player_hp = game.player_max_hp
 	game.energy = game.SkillSystem.max_stamina(game)
 	game.state.player.profile.created = true
 	var farm: Dictionary = game.FarmLifeSystem.state(game)
-	farm.first_day = 6
+	farm.first_day = START_DAY
 	farm.cutscene = ""
 	farm.cutscene_timer = 0.0
 	var chapter: Dictionary = game.FirstChapterSystem.state(game)

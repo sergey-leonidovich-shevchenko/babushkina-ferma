@@ -77,7 +77,12 @@ func move(label: String, location: String, destination: Vector2) -> bool:
 			"no calibrated path for %s from %s to %s" % [label, game.get("player"), destination]
 		)
 	if not await keys.walk(path, location, PATH_TIMEOUT_MS):
-		return fail("%s: %s" % [label, keys.error])
+		return fail(
+			(
+				"%s: %s on day %s at minute %.2f"
+				% [label, keys.error, game.get("day"), float(game.get("game_minutes"))]
+			)
+		)
 	return true
 
 
