@@ -43,7 +43,7 @@
     {"id": "market-enter", "location": "village_market", "input": "E", "context": "village_passage:right", "from": "overworld", "point": [2232, 672], "owner": "VillageRegionSystem.travel"},
     {"id": "market-exit", "location": "overworld", "input": "E", "context": "village_passage:left", "from": "village_market", "point": [120, 624], "owner": "VillageRegionSystem.travel"},
     {"id": "cottage-enter", "location": "cottage_interior", "input": "E", "context": "building:cottage", "from": "overworld", "point": [360, 552], "owner": "BuildingSystem.enter"},
-    {"id": "cabinet-open", "location": "cottage_interior", "input": "E, then Right and Left on the stock side", "context": "interior_service:dev_cabinet", "point_candidate": [204, 456], "owner": "DevCabinetSystem.open -> StorageGridInput.keyboard"},
+    {"id": "cabinet-open", "location": "cottage_interior", "input": "E, then Right and Left on the stock side", "context": "interior_service:dev_cabinet", "point_candidate": [204, 402], "owner": "DevCabinetSystem.open -> StorageGridInput.keyboard"},
     {"id": "cabinet-close", "location": "cottage_interior", "input": "Escape", "owner": "StorageGridInput.close -> DevCabinetSystem.close"},
     {"id": "cellar-enter", "location": "cellar_workshop", "input": "E", "context": "interior_link:cellar_workshop", "from": "cottage_interior", "point": [816, 514], "owner": "BuildingSystem.travel_inside"},
     {"id": "blueprint-open", "location": "cellar_workshop", "input": "E, Tab to build and select workbench", "context": "basement_board", "point": [528, 396], "owner": "BasementSystem.open -> BasementInputSystem._menu"},

@@ -285,6 +285,23 @@ class RouteGeometryTest(unittest.TestCase):
         self.assertIn("raid", previous)
         self.assertNotIn("raid", expected)
 
+    def test_cabinet_e_context_beats_eclipse_portal_within_movement_tolerance(self) -> None:
+        driver = self.SOAK / "stock_cabinet.gd"
+        approach = self.vector(driver, "CABINET_APPROACH")
+        tolerance = self.scalar(self.SOAK / "native_input.gd", "POSITION_TOLERANCE")
+        cabinet = self.vector(self.SYSTEMS / "house_furniture_data.gd", "CABINET_POINT")
+        portal = self.vector(self.SYSTEMS / "world_event_system.gd", "RETURN_PORTAL_POSITION")
+        stock = (self.SYSTEMS / "dev_cabinet_system.gd").read_text()
+        limit = re.search(r"game\.player\.distance_to\(POSITION\)<=(\d+)", stock)
+        assert limit is not None
+        # The old target is from the failing run before the stock E key was sent.
+        old = (204.0, 453.0)
+        self.assertLess(dist(old, portal) + 2 * tolerance, dist(old, cabinet))
+        self.assertLess(dist(approach, cabinet) + 2 * tolerance, dist(approach, portal))
+        self.assertLess(dist(approach, cabinet) + tolerance, float(limit[1]))
+        step = next(row for row in plan()["cycles"][0]["phases"] if row["id"] == "cabinet-open")
+        self.assertEqual(step["point_candidate"], list(approach))
+
     def test_cellar_approach_resolves_stairs_ahead_of_alchemy_within_tolerance(self) -> None:
         approach = self.vector(self.SOAK / "stock_workshop.gd", "CELLAR_APPROACH")
         tolerance = self.scalar(self.SOAK / "native_input.gd", "POSITION_TOLERANCE")

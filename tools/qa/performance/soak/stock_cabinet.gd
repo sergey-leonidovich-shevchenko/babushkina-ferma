@@ -5,16 +5,22 @@ extends RefCounted
 const Session := preload("res://tools/qa/performance/soak/stock_session.gd")
 const Cabinet := preload("res://scripts/systems/dev_cabinet_system.gd")
 const Grid := preload("res://scripts/systems/storage_grid_system.gd")
+const Events := preload("res://scripts/systems/world_event_system.gd")
 const HOME := "cottage_interior"
+const CABINET_AISLE := Vector2(204, 453)
+const CABINET_APPROACH := Vector2(204, 402)
 
 
 static func run(session: Session) -> bool:
-	if not await session.move("cabinet-approach", HOME, Vector2(204, 453)):
+	if not await session.move("cabinet-aisle", HOME, CABINET_AISLE):
+		return false
+	if not await session.move("cabinet-approach", HOME, CABINET_APPROACH):
 		return false
 	var game := session.game
 	var nearest: String = game.call("nearest_interaction")
+	var eclipse := Events.eclipse_active(int(game.get("day")), float(game.get("game_minutes")))
 	if nearest != "interior_service:dev_cabinet":
-		return session.fail("cabinet E context differs: " + nearest)
+		return session.fail("cabinet E context differs: %s (eclipse=%s)" % [nearest, eclipse])
 	session.keys.tap(KEY_E)
 	if not Cabinet.active(game) or int(Grid.state(game, true)["side"]) != 1:
 		return session.fail("stock E did not open the cabinet on the supply side")
@@ -51,6 +57,8 @@ static func run(session: Session) -> bool:
 			"cabinet-open",
 			{
 				"side": 1,
+				"nearest_before": nearest,
+				"eclipse_active": eclipse,
 				"first_item": items[0],
 				"right_item": items[1],
 				"left_item": items[2],
@@ -65,4 +73,6 @@ static func run(session: Session) -> bool:
 	var closing := JSON.stringify(Cabinet.state(game)["stock"], "", true).sha256_text()
 	if Cabinet.active(game) or stocked != closing:
 		return session.fail("cabinet Escape or stock conservation failed")
-	return await session.mark("cabinet-close", {"active": false, "stock_digest": closing})
+	if not await session.mark("cabinet-close", {"active": false, "stock_digest": closing}):
+		return false
+	return await session.move("cabinet-departure", HOME, CABINET_AISLE)
