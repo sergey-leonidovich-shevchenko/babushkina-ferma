@@ -24,6 +24,8 @@ EXPORT = ("project.godot", "main.tscn", "VERSION", "assets", "scripts", "tools/q
 SLOT_NAMES = ("farm-save.json", "farm-settings.cfg")
 SCRIPT = "res://tools/qa/performance/soak/"
 PROFILE = "Codex-VPERF-009-"
+GODOT_SHA256 = "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde"
+GODOT_VERSION = "4.7.1-stable (official)"
 JsonObject = dict[str, Any]
 
 
@@ -239,6 +241,9 @@ def collect(folder: Path, head: str, engine: Path, measure: bool) -> None:
     folder.mkdir()
     if not os.environ.get("DISPLAY") or not Path("/proc/self/stat").is_file():
         raise ValueError("requires a Linux X11 runner")
+    engine_digest = sha256(engine)
+    if engine_digest != GODOT_SHA256:
+        raise ValueError("Godot binary differs from the pinned Linux X11 engine")
     with tempfile.TemporaryDirectory(prefix="vperf-009-") as temporary:
         scratch = Path(temporary).resolve()
         project = scratch / "project"
@@ -260,7 +265,7 @@ def collect(folder: Path, head: str, engine: Path, measure: bool) -> None:
         inputs = {
             "head": head,
             "tree": tree,
-            "engine_sha256": sha256(engine),
+            "engine_sha256": engine_digest,
             "export_git_blobs_sha256": listing,
             "observer_patch_sha256": sha256(project / PATCH),
             **fixture_receipt,

@@ -193,6 +193,7 @@ def verify(
     last_id = 0
     nominal_us = ROUTE["nominal_cycle_seconds"] * 1_000_000
     tolerance_us = ROUTE["cycle_tolerance_seconds"] * 1_000_000
+    minimum_dwell_us = ROUTE["minimum_home_dwell_ms"] * 1_000
     for end, observed in zip(end_marks, actions["loop_ends"], strict=True):
         cycle = end["cycle"]
         state = by_cycle[cycle]
@@ -205,6 +206,10 @@ def verify(
             and state["home-checkpoint"]["presented_us"] < end["mono_us"]
             and abs(end["mono_us"] - start_us - nominal_us) <= tolerance_us,
             f"invalid completed home interval {cycle}",
+        )
+        require(
+            observed["presented_us"] - state["home-checkpoint"]["presented_us"] >= minimum_dwell_us,
+            f"home anchor dwell shorter than the measured protocol in cycle {cycle}",
         )
         require(
             anchor(state["home-start"]["data"], 4.0 if native else 0.0),

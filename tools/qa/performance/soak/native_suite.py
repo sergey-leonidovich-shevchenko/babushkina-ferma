@@ -74,6 +74,13 @@ def inspect_suite(folder: Path, expected_head: str, measure: bool) -> JsonObject
         }
         for mode in modes
     }
+    baseline = summaries[CALIBRATION]["summary"]
+    for mode in modes[1:]:
+        candidate = summaries[mode]["summary"]
+        require(
+            all(candidate[field] == baseline[field] for field in ("engine", "renderer", "vsync")),
+            f"effective renderer, Godot version or VSync differs from calibration: {mode}",
+        )
     return {
         "head": expected_head,
         "mode": "measurement" if measure else CALIBRATION,

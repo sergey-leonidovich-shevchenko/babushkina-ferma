@@ -62,6 +62,7 @@ func _run_route() -> void:
 	var calibrate: bool = identity["mode"] == "calibration"
 	var number := int(plan["cycles"]) if identity["mode"] == "measurement" else 1
 	var seconds := int(plan["nominal_cycle_seconds"])
+	var home_dwell_ms := int(plan["minimum_home_dwell_ms"])
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root.content_scale_size = Vector2i.ZERO
 	root.content_scale_factor = 1.0
@@ -91,7 +92,7 @@ func _run_route() -> void:
 	sampler.start(session)
 	for id in range(1, number + 1):
 		session.cycle = id
-		if sampler.window_changed or not await Cycle.run(session, seconds):
+		if sampler.window_changed or not await Cycle.run(session, seconds, home_dwell_ms):
 			_stop(
 				session.error if not session.error.is_empty() else "window changed during the cycle"
 			)

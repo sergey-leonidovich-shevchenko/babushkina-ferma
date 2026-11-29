@@ -4,6 +4,7 @@ from unittest import TestCase, main
 
 from tools.qa.performance.soak.native_verify import (
     FRAME_FIELDS,
+    HOME_CHECKPOINT_PHASE,
     MIB,
     frame_trace,
     same_phase_memory,
@@ -33,6 +34,12 @@ class NativeReaderTest(TestCase):
             marks.extend(
                 [
                     {"cycle": cycle, "event": 0, "utc_us": start},
+                    {
+                        "cycle": cycle,
+                        "event": 1,
+                        "phase": HOME_CHECKPOINT_PHASE,
+                        "utc_us": start + 95_000_000,
+                    },
                     {
                         "cycle": cycle,
                         "event": 2,
@@ -77,6 +84,26 @@ class NativeReaderTest(TestCase):
         self.assertIsNone(first_cycle["peak_rss_bytes"])
         self.assertEqual(first_cycle["peak_gap"], "rss-cadence-gap")
         self.assertGreater(first_cycle["peak_largest_gap_us"], 3_000_000)
+
+    def test_anchor_samples_must_follow_the_confirmed_home_checkpoint(self) -> None:
+        samples = [
+            {
+                "utc_start_us": stamp,
+                "utc_end_us": stamp + 10,
+                "rss_bytes": 600 * MIB,
+            }
+            for stamp in range(0, 4_000_000, 250_000)
+        ]
+        marks = [
+            {"cycle": 1, "event": 0, "utc_us": 0},
+            {"cycle": 1, "event": 1, "phase": HOME_CHECKPOINT_PHASE, "utc_us": 3_900_000},
+            {"cycle": 1, "event": 2, "utc_us": 4_000_000, "static_bytes": 0, "texture_bytes": 0},
+        ]
+        window = same_phase_memory(marks, samples, [])[0]
+        self.assertEqual(window["anchor_gap"], "unconfirmed-home-window")
+        self.assertEqual(window["anchor_rss_samples"], 0)
+        self.assertIsNone(window["anchor_rss_bytes"])
+        self.assertEqual(window["peak_rss_bytes"], 600 * MIB)
 
     def test_frame_trace_must_match_presented_route_without_internal_holes(self) -> None:
         with TemporaryDirectory() as directory:

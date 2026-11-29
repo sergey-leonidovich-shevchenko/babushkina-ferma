@@ -10,7 +10,16 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from tools.qa.performance.soak.native_launch import EXPORT, PATCH, PROFILE, SLOT_NAMES, git, sha256
+from tools.qa.performance.soak.native_launch import (
+    EXPORT,
+    GODOT_SHA256,
+    GODOT_VERSION,
+    PATCH,
+    PROFILE,
+    SLOT_NAMES,
+    git,
+    sha256,
+)
 from tools.qa.performance.soak.native_suite import MEASUREMENT_RUNS, inspect_suite
 from tools.qa.performance.soak.native_verify import FRAME_FIELDS, inspect, read
 from tools.qa.performance.soak.read_timeline import COLUMNS, EVENTS, JsonObject
@@ -41,7 +50,7 @@ def source_receipt(root: Path, folder: Path) -> JsonObject:
     source = {
         "head": head,
         "tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
-        "engine_sha256": "a" * 64,
+        "engine_sha256": GODOT_SHA256,
         "export_git_blobs_sha256": hashlib.sha256(
             git("ls-tree", "-rz", head, "--", *EXPORT)
         ).hexdigest(),
@@ -53,7 +62,9 @@ def source_receipt(root: Path, folder: Path) -> JsonObject:
     return source
 
 
-def route_data(mode: str, identity: JsonObject, head: str) -> tuple[JsonObject, JsonObject]:
+def route_data(
+    mode: str, identity: JsonObject, head: str, short_dwell: bool
+) -> tuple[JsonObject, JsonObject]:
     actions, timeline = fixture()
     if mode != "measurement":
         actions["phases"] = actions["phases"][: len(ROUTE["phases"])]
@@ -69,7 +80,7 @@ def route_data(mode: str, identity: JsonObject, head: str) -> tuple[JsonObject, 
         window=ROUTE["window"],
         paths=PATHS,
         renderer="llvmpipe synthetic fixture",
-        engine="4.7.1.stable.official",
+        engine=GODOT_VERSION,
         vsync=1,
     )
     timeline.update(identity, origin="godot-soak-timeline")
@@ -84,6 +95,17 @@ def route_data(mode: str, identity: JsonObject, head: str) -> tuple[JsonObject, 
                 {"presented_us": row["presented_us"] - offset} for offset in (3000, 2000, 1000)
             ]
     timeline_rows = timeline["rows"]
+    if short_dwell:
+        checkpoint = actions["phases"][-1]
+        assert checkpoint["phase"] == "home-checkpoint"
+        end = actions["loop_ends"][-1]["presented_us"]
+        stamp = end - 100_000
+        checkpoint.update(presented_us=stamp, observed_us=stamp - 50)
+        mark = timeline_rows[-2]
+        assert mark[COLUMNS.index("event")] == EVENTS.index("phase")
+        mark[COLUMNS.index("mono_us")] = stamp
+        mark[COLUMNS.index("utc_us")] = BASE_UTC + stamp
+        mark[COLUMNS.index("tick")] = stamp // 16_666
     phase_index = next(
         index
         for index, row in enumerate(timeline_rows)
@@ -148,7 +170,9 @@ def cabinet_images(path: Path, actions: JsonObject) -> None:
         ).hexdigest()
 
 
-def write_run(folder: Path, source: JsonObject, label: str, index: int) -> None:
+def write_run(
+    folder: Path, source: JsonObject, label: str, index: int, *, short_dwell: bool = False
+) -> None:
     path = folder / label
     path.mkdir()
     mode = "replay" if label.startswith("replay-") else label
@@ -165,7 +189,7 @@ def write_run(folder: Path, source: JsonObject, label: str, index: int) -> None:
     if mode != "calibration":
         request["calibration_run_id"] = f"{1:032x}"
     write(path / "request.json", request)
-    actions, timeline = route_data(mode, identity, source["head"])
+    actions, timeline = route_data(mode, identity, source["head"], short_dwell)
     render_trace(path, actions)
     if mode == "calibration":
         cabinet_images(path, actions)
@@ -242,6 +266,33 @@ class NativeSuiteTest(TestCase):
             write(path, read(path) | {"run_id": "f" * 32})
         self.assert_old_ci_passes()
         with self.assertRaisesRegex(ValueError, "does not belong to this calibration: replay-1"):
+            inspect_suite(self.folder, self.head, True)
+
+    def test_effective_configuration_stays_fixed(self) -> None:
+        self.write_runs(MEASUREMENT_RUNS)
+        path = self.folder / "measurement" / "actions.json"
+        valid = read(path)
+        for field, replacement, error in (
+            ("vsync", 0, "differs from calibration"),
+            ("renderer", "llvmpipe other adapter", "differs from calibration"),
+            ("engine", "4.6.0-stable (official)", "wrong pinned Godot version"),
+        ):
+            with self.subTest(field=field):
+                write(path, valid | {field: replacement})
+                with self.assertRaisesRegex(ValueError, error):
+                    inspect_suite(self.folder, self.head, True)
+
+    def test_pinned_binary_identity_is_required(self) -> None:
+        self.write_runs(("calibration",))
+        for path in (self.folder / "source.json", self.folder / "calibration/request.json"):
+            write(path, read(path) | {"engine_sha256": "a" * 64})
+        with self.assertRaisesRegex(ValueError, "binary differs from the pinned"):
+            inspect_suite(self.folder, self.head, False)
+
+    def test_late_presented_checkpoint_cannot_qualify_home_dwell(self) -> None:
+        self.write_runs(MEASUREMENT_RUNS[:-1])
+        write_run(self.folder, self.source, "measurement", 5, short_dwell=True)
+        with self.assertRaisesRegex(ValueError, "home anchor dwell shorter.*cycle 20"):
             inspect_suite(self.folder, self.head, True)
 
     def test_unique_profiles_and_process_starts(self) -> None:

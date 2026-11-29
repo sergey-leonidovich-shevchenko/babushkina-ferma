@@ -6,10 +6,9 @@ const Cabinet := preload("res://tools/qa/performance/soak/stock_cabinet.gd")
 const Workshop := preload("res://tools/qa/performance/soak/stock_workshop.gd")
 const HOME := Vector2(576, 500)
 const LOCATION := "cottage_interior"
-const HOME_DWELL_MS := 3_000
 
 
-static func run(session: Session, seconds: int) -> bool:
+static func run(session: Session, seconds: int, home_dwell_ms: int) -> bool:
 	session.phase = 0
 	if not at_anchor(session.anchor()):
 		return session.fail("loop did not begin at the home anchor")
@@ -30,7 +29,7 @@ static func run(session: Session, seconds: int) -> bool:
 	):
 		return session.fail("did not return to the home anchor")
 	var deadline := start + seconds * 1_000_000
-	if deadline - Time.get_ticks_usec() < HOME_DWELL_MS * 1_000:
+	if deadline - Time.get_ticks_usec() < home_dwell_ms * 1_000:
 		return session.fail("route missed the home dwell budget")
 	while Time.get_ticks_usec() < deadline:
 		if not session.window_valid() or not at_anchor(session.anchor()):

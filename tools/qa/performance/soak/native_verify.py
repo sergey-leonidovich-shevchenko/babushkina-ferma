@@ -10,7 +10,15 @@ from statistics import median
 
 from PIL import Image
 
-from tools.qa.performance.soak.native_launch import EXPORT, PATCH, SLOT_NAMES, git, sha256
+from tools.qa.performance.soak.native_launch import (
+    EXPORT,
+    GODOT_SHA256,
+    GODOT_VERSION,
+    PATCH,
+    SLOT_NAMES,
+    git,
+    sha256,
+)
 from tools.qa.performance.soak.read_timeline import (
     EVENTS,
     JsonObject,
@@ -23,6 +31,8 @@ from tools.qa.performance.soak.route_check import ROUTE, require, verify
 MIB = 1024 * 1024
 # Allow four nominal 250 ms sampling intervals, including gaps at each window edge.
 MAX_RSS_GAP_US = 1_000_000
+HOME_CHECKPOINT_PHASE = ROUTE["phases"].index("home-checkpoint")
+QUIET_RSS_WINDOW_US = 2_000_000
 FRAME_FIELDS = (
     "frame",
     "monotonic_us",
@@ -113,16 +123,20 @@ def same_phase_memory(
     boundaries: list[tuple[str, JsonObject, JsonObject]],
 ) -> list[JsonObject]:
     begins: dict[int, int] = {}
+    home_confirmed: dict[int, int] = {}
     windows = []
     for mark in marks:
         cycle = int(mark["cycle"])
         event = EVENTS[mark["event"]]
         if event == "loop-begin":
             begins[cycle] = int(mark["utc_us"])
+        if event == "phase" and mark["phase"] == HOME_CHECKPOINT_PHASE:
+            home_confirmed[cycle] = int(mark["utc_us"])
         if event != "loop-end":
             continue
         end = int(mark["utc_us"])
-        quiet_start = end - 2_000_000
+        quiet_start = end - QUIET_RSS_WINDOW_US
+        confirmed = cycle in home_confirmed and home_confirmed[cycle] <= quiet_start
         overlaps = any(
             first["utc_us"] <= end and last["utc_us"] >= quiet_start
             for _, first, last in boundaries
@@ -132,11 +146,15 @@ def same_phase_memory(
             for item in rss
             if begins[cycle] <= item["utc_start_us"] <= item["utc_end_us"] <= end
         ]
-        anchor_samples = [item for item in cycle_samples if item["utc_start_us"] >= quiet_start]
+        anchor_samples = [
+            item for item in cycle_samples if confirmed and item["utc_start_us"] >= quiet_start
+        ]
         peak_gap = largest_rss_gap(cycle_samples, begins[cycle], end)
         anchor_gap = largest_rss_gap(anchor_samples, quiet_start, end)
         anchor_reason = None
-        if overlaps:
+        if not confirmed:
+            anchor_reason = "unconfirmed-home-window"
+        elif overlaps:
             anchor_reason = "overlapping-cleanup"
         elif len(anchor_samples) < 4 or anchor_gap is None:
             anchor_reason = "missing-rss"
@@ -231,6 +249,10 @@ def inspect(folder: Path, expected: str, mode: str) -> JsonObject:
         == hashlib.sha256(git("show", f"{expected}:{PATCH}")).hexdigest(),
         "unexpected Git revision or inputs",
     )
+    require(
+        source["engine_sha256"] == GODOT_SHA256,
+        "Godot binary differs from the pinned Linux X11 engine",
+    )
     for name, digest in zip(SLOT_NAMES, ("save_sha256", "settings_sha256"), strict=True):
         require(sha256(folder / "fixture" / name) == source[digest], "fixture hash differs")
     path = folder / mode
@@ -245,9 +267,16 @@ def inspect(folder: Path, expected: str, mode: str) -> JsonObject:
         all(
             request[key] == actions[key]
             for key in ("pid", "process_start_ticks", "run_id", "head", "mode")
-        )
-        and "llvmpipe" in actions["renderer"].lower(),
-        "wrong process, input revision, or Linux adapter",
+        ),
+        "wrong process or input revision",
+    )
+    require(
+        actions["engine"] == GODOT_VERSION
+        and isinstance(actions["renderer"], str)
+        and "llvmpipe" in actions["renderer"].lower()
+        and type(actions["vsync"]) is int
+        and actions["vsync"] in (0, 1, 2, 3),
+        "wrong pinned Godot version, Linux adapter or effective VSync",
     )
     run_mode = "replay" if mode.startswith("replay-") else mode
     require(actions["mode"] == run_mode, "mode disagrees with the evidence path")

@@ -9,6 +9,7 @@
   "cycles": 20,
   "nominal_cycle_seconds": 135,
   "cycle_tolerance_seconds": 2,
+  "minimum_home_dwell_ms": 3000,
   "initial_cycles_retained_but_excluded_from_fit": 2,
   "minimum_tail_cycles": 8,
   "anchor": {
