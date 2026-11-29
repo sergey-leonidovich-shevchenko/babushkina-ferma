@@ -1,0 +1,90 @@
+{
+  "task": "VPERF-009",
+  "reference_head": "ec0911a379805adf096840d6206f5161e8390393",
+  "reference_tree": "b3eab5b1a23a6633e9bdc38feda2d613cc99d04d",
+  "window": [
+    1152,
+    648
+  ],
+  "cycles": 20,
+  "nominal_cycle_seconds": 135,
+  "cycle_tolerance_seconds": 2,
+  "initial_cycles_retained_but_excluded_from_fit": 2,
+  "minimum_tail_cycles": 8,
+  "anchor": {
+    "location": "cottage_interior",
+    "player": [
+      576,
+      500
+    ],
+    "camera": [
+      0,
+      6
+    ],
+    "zoom": 1.0
+  },
+  "phases": [
+    "home-start",
+    "first-overworld",
+    "combat-block",
+    "heal-consumed",
+    "market-enter",
+    "market-exit",
+    "cottage-enter",
+    "cabinet-open",
+    "cabinet-close",
+    "cellar-enter",
+    "blueprint-open",
+    "workbench-reserved",
+    "workbench-ready",
+    "workbench-dismantled",
+    "cellar-exit",
+    "home-checkpoint"
+  ],
+  "draft_rss_limits": {
+    "delta_mib": 16,
+    "slope_mib_per_minute": 0.3
+  },
+  "reference_source_blobs": {
+    "project.godot": "c3dc84580b67b024ecdbdf13b6d078608024459d",
+    "scripts/core/game_input_router.gd": "068097ec880b88bf424173e78d4326114eb2385d",
+    "scripts/core/game_interaction_router.gd": "a484d45a00f63552a46dbfbac3551da7da4245d9",
+    "scripts/core/game_loop.gd": "23400ff2ddff661d7b65df2649ad90da16aedef8",
+    "scripts/core/game_unhandled_input_router.gd": "0fcc7dd675f330e5f54457353bdde5f5aaa6a630",
+    "scripts/game_context.gd": "7e49e8fa6bba2076ac9aab828c1f708fad80f20c",
+    "scripts/game_core.gd": "94a4a5e1cc9d7669aab9f3a68e90c9e469e12a64",
+    "scripts/game_renderer.gd": "3a9dc5bd0f087bed814f8afe1397bb6e663f58e5",
+    "scripts/presentation/artisan_visual_system.gd": "006e25fb24f184f638ed551cdcc84424ac827ffc",
+    "scripts/presentation/basement_station_sprites.gd": "faa0b7f4599d13c93c308954f17055eb895117b6",
+    "scripts/presentation/basement_visual_system.gd": "f505323628fbcdf9a44b165b17036fe701d3c7e8",
+    "scripts/presentation/dev_cabinet_renderer.gd": "cc13a71a8f0cad5b4544a91ecca56d64521826dd",
+    "scripts/presentation/hud_chrome_system.gd": "de715da297ca066f51a33845346c909cba3cd9dd",
+    "scripts/presentation/quick_access_renderer.gd": "78e4c903637dd205ed6acc88b763c4922f5a4b7c",
+    "scripts/presentation/workshop_visual_system.gd": "32472b1ddc255378bed28cfb802515569db9c7d3",
+    "scripts/systems/action_lifecycle_system.gd": "e892b6191c4e115e7af7cd698c83fea93f3df7b6",
+    "scripts/systems/basement_construction_system.gd": "9135922c3dae794773ae10366846df0f62185d0b",
+    "scripts/systems/basement_data.gd": "f1020b5bdb4b425162f102a59b040ccb6f692f80",
+    "scripts/systems/basement_input_system.gd": "e1e9fad4d6b58f65cffe141e449bfde0719e66b7",
+    "scripts/systems/basement_layout_system.gd": "319790dbbd1cca69c162eaded8bc84774561c3ff",
+    "scripts/systems/basement_station_system.gd": "12558510a77eaf1d9ae0738c0285b3892ed8ca33",
+    "scripts/systems/basement_system.gd": "f512631eddecf16a4ac3f9d2f33beb3972ff041d",
+    "scripts/systems/building_system.gd": "28f3497fe6c39fa7d6135a3cfc0bb97d452b5c40",
+    "scripts/systems/camera_system.gd": "ead34fb0388ddfc243eaec643324c7108425f5ee",
+    "scripts/systems/combat_system.gd": "ca5565df35d9618a2abbfd80558fcd261e692cb5",
+    "scripts/systems/dev_cabinet_system.gd": "3af30e6dbf869fdbbd03c21e2f90850678d15f24",
+    "scripts/systems/house_furniture_layout_system.gd": "c9f196a670bbb2568e17665ea3e956f13f3a95f3",
+    "scripts/systems/input_system.gd": "bff63e908dee7001b63669293e010f62b0da11f3",
+    "scripts/systems/location_transition_system.gd": "35a427dcffdb1ebfe31f21ed01811c573350730c",
+    "scripts/systems/menu_system.gd": "ace7a98ea2c9dafe589416230d5bb12de4c8538c",
+    "scripts/systems/navigation_system.gd": "1de16f19273b511e7c3f35e7a120664600364221",
+    "scripts/systems/player_system.gd": "4891dc59f91202ee6d9246f1985c05c3cb159942",
+    "scripts/systems/potion_system.gd": "c5f4b4077b62868a37499a4beeee5378763192b8",
+    "scripts/systems/render_system.gd": "8b55d713402a736f0c9b2eb340c486740510e123",
+    "scripts/systems/runtime_maintenance_system.gd": "3d05c6bfc45497d087000008e50f3098fca6f22b",
+    "scripts/systems/save_system.gd": "f9e186b40bc9ad70b153ec53fd40376fb1c19e6b",
+    "scripts/systems/skill_system.gd": "0e6da5ebb0e74ff72407dc3ac42671e17585d6f5",
+    "scripts/systems/storage_grid_input.gd": "f5fbfc8e5c20d22ab5cee758d9944a7c4b1eec07",
+    "scripts/systems/village_region_system.gd": "df7f99bf10c344e095d3eb75e02f4fff4cd99f5d",
+    "scripts/systems/world_projection_system.gd": "8e73cf48015121e18906851fb32c8d0d50966aaf"
+  }
+}
