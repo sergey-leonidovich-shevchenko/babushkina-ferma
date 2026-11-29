@@ -1,0 +1,61 @@
+# Optional recorder for one diagnostic storage process.
+@warning_ignore_start("unsafe_call_argument", "unsafe_method_access", "unsafe_property_access")
+extends RefCounted
+
+static var _sink: Node
+static var _phase := ""
+static var _kind := ""
+
+
+static func arm(sink: Node) -> void:
+	_sink = sink
+	end()
+
+
+static func begin(phase: String, kind: String) -> void:
+	if _sink == null:
+		return
+	_phase = phase
+	_kind = kind
+
+
+static func end() -> void:
+	_phase = ""
+	_kind = ""
+
+
+static func active() -> bool:
+	return _sink != null and not _phase.is_empty()
+
+
+## A load for a Godot-imported resource is observable here. A codec inside Godot is not.
+static func load_texture(path: String, operation: String) -> Texture2D:
+	if not active():
+		return load(path) as Texture2D
+	var previous := ResourceLoader.has_cached(path)
+	var texture := load(path) as Texture2D
+	_record(operation, path, texture, previous)
+	return texture
+
+
+static func created(operation: String, texture: Texture2D, path: String) -> void:
+	if active():
+		_record(operation, path, texture, null)
+
+
+static func _record(operation: String, path: String, texture: Texture2D, cached: Variant) -> void:
+	(
+		_sink
+		. record_io(
+			{
+				"phase": _phase,
+				"kind": _kind,
+				"operation": operation,
+				"path": path,
+				"resource_type": texture.get_class() if texture != null else "",
+				"texture_id": str(texture.get_instance_id()) if texture != null else "0",
+				"loader_cached": cached,
+				"us": Time.get_ticks_usec(),
+			}
+		)
+	)

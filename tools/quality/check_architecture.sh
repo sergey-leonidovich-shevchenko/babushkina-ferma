@@ -107,6 +107,10 @@ python3 tools/run.py qa.performance.overdraw.test_verify
 python3 tools/run.py qa.performance.decor_batching.test_verify
 python3 tools/run.py qa.performance.decor_batching.test_native_verify
 python3 tools/run.py qa.performance.decor_batching.test_archive
+python3 tools/run.py qa.performance.hot_path.test_project_export
+python3 tools/run.py qa.performance.hot_path.storage.test_read_trace
+python3 tools/run.py qa.performance.hot_path.storage.test_diagnostics
+python3 tools/run.py qa.performance.hot_path.foliage.test_trace
 python3 tools/run.py qa.performance.perf_contract >/dev/null
 python3 tools/run.py qa.performance.perf_contract --controls --output docs/reports/visual-overhaul/vperf-001/controls >/dev/null
 python3 tools/run.py qa.world.render_order >/dev/null
