@@ -76,7 +76,6 @@ func _run_route() -> void:
 	root.add_child(game)
 	current_scene = game
 	session = Session.new(self, game, calibrate, identity.get("paths", {}), plan["phases"])
-	session.output_folder = folder
 	root.show()
 	root.grab_focus()
 	create_timer(float(number * seconds + 70)).timeout.connect(
@@ -168,6 +167,8 @@ func _stop(reason: String) -> void:
 	if game != null:
 		_write("timeline.json", Timeline.finish(game))
 	if session != null:
+		if not session.save_calibration_frames(folder) and failure.is_empty():
+			failure = session.error
 		_write(
 			"actions.json",
 			{

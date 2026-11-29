@@ -27,7 +27,7 @@ var phase_names: Array
 var error := ""
 var frame_id := 0
 var frame_usec := 0
-var output_folder := ""
+var calibration_images: Dictionary[String, Image] = {}
 
 
 func _init(tree: SceneTree, scene: Node, calibrate: bool, routes: Dictionary, plan: Array) -> void:
@@ -96,6 +96,13 @@ func transition(name: String, from: String, to: String, target: Vector2, context
 
 
 func presented(label: String) -> Dictionary:
+	var row := await _shown_state(label)
+	if row.is_empty() or not _remember_frame(label, row):
+		return {}
+	return row
+
+
+func _shown_state(label: String) -> Dictionary:
 	var observed := Time.get_ticks_usec()
 	var last := frame_id
 	var deadline := Time.get_ticks_msec() + PRESENT_LIMIT_MS
@@ -105,7 +112,7 @@ func presented(label: String) -> Dictionary:
 			return {}
 		await keys.tree.process_frame
 	var actual := Vector2(game.get("player"))
-	var observation := {
+	return {
 		"location": String(game.get("current_location")),
 		"player": _pair(actual),
 		"camera": _pair(Vector2(game.get("camera_offset"))),
@@ -114,20 +121,27 @@ func presented(label: String) -> Dictionary:
 		"presented_us": frame_usec,
 		"frame": frame_id,
 	}
-	if calibration and (label in CALIBRATION_FRAMES or label.begins_with("cabinet-item ")):
-		var image := root.get_texture().get_image()
-		var filename := "frame-%d.png" % frame_id
-		if (
-			image == null
-			or image.get_size() != SIZE
-			or image.save_png(output_folder.path_join(filename)) != OK
-		):
-			fail("could not capture the shown frame for " + label)
-			return {}
-		observation["png"] = filename
-		if label.begins_with("cabinet-item "):
-			observation["icon_sha256"] = _image_digest(image.get_region(CABINET_ICON))
-	return observation
+
+
+func _remember_frame(label: String, row: Dictionary) -> bool:
+	if not calibration or not (label in CALIBRATION_FRAMES or label.begins_with("cabinet-item ")):
+		return true
+	var image := root.get_texture().get_image()
+	if image == null or image.get_size() != SIZE:
+		return fail("could not read the shown frame for " + label)
+	var filename := "frame-%d.png" % int(row["frame"])
+	calibration_images[filename] = image
+	row["png"] = filename
+	if label.begins_with("cabinet-item "):
+		row["icon_sha256"] = _image_digest(image.get_region(CABINET_ICON))
+	return true
+
+
+func save_calibration_frames(folder: String) -> bool:
+	for filename: String in calibration_images:
+		if calibration_images[filename].save_png(folder.path_join(filename)) != OK:
+			return fail("could not persist the shown frame " + filename)
+	return true
 
 
 func _image_digest(image: Image) -> String:
@@ -141,17 +155,20 @@ func _image_digest(image: Image) -> String:
 func mark(name: String, data: Dictionary, expected_location: String = "") -> bool:
 	if phase >= phase_names.size() or phase_names[phase] != name:
 		return fail("out-of-order phase " + name)
-	var row := await presented(name)
+	var row := await _shown_state(name)
 	if row.is_empty():
 		return false
 	if not expected_location.is_empty() and row["location"] != expected_location:
 		return fail("%s presented %s instead of %s" % [name, row["location"], expected_location])
-	row.merge({"cycle": cycle, "phase": name, "data": data})
-	action_rows.append(row)
+	# Keep the phase receipt outside calibration image readback and encoding.
 	if phase == 0:
 		Timeline.loop_begin(game, cycle)
 	else:
 		Timeline.phase(game, phase)
+	if not _remember_frame(name, row):
+		return false
+	row.merge({"cycle": cycle, "phase": name, "data": data})
+	action_rows.append(row)
 	phase += 1
 	return true
 
