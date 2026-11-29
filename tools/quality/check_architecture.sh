@@ -107,6 +107,7 @@ python3 tools/run.py qa.performance.overdraw.test_verify
 python3 tools/run.py qa.performance.decor_batching.test_verify
 python3 tools/run.py qa.performance.decor_batching.test_native_verify
 python3 tools/run.py qa.performance.decor_batching.test_archive
+python3 tools/run.py qa.performance.hot_path.test_project_export
 python3 tools/run.py qa.performance.hot_path.storage.test_read_trace
 python3 tools/run.py qa.performance.hot_path.storage.test_diagnostics
 python3 tools/run.py qa.performance.hot_path.foliage.test_trace

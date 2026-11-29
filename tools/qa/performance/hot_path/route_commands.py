@@ -10,11 +10,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
+from tools.qa.performance.hot_path.project_export import PROJECT_PATHS, export_project
 from tools.qa.performance.pass_cost import contract as contract
 from tools.qa.performance.pass_cost.collect import (
     PINNED_ENGINE,
     capture,
-    export_project,
     fresh_output,
     host,
     import_project,
@@ -66,6 +66,7 @@ def expected() -> dict[str, Any]:
         "commands_sha256": contract.digest(Path(__file__).resolve()),
         "schedule": [list(row) for row in plan()],
         "mode": "all-passes-enabled",
+        "export_paths": list(PROJECT_PATHS),
     }
 
 
@@ -104,7 +105,7 @@ def collect(output: Path, inputs: dict[str, Any]) -> None:
             project = folder / (side + "-" + revision["head"])
             target = output / side
             target.mkdir()
-            export_project(revision["head"], project)
+            export_project(contract.ROOT, revision["head"], project)
             import_project(engine, project, folder / (side + "-import"), target, contract.TASK)
         for name, side, seconds in plan():
             revision = inputs["revisions"][side]

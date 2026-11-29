@@ -5,6 +5,7 @@
 ## Локальные проверки
 
 ```sh
+python3 tools/run.py qa.performance.hot_path.test_project_export
 python3 tools/run.py qa.performance.hot_path.storage.test_read_trace
 python3 tools/run.py qa.performance.hot_path.storage.test_diagnostics
 python3 tools/run.py qa.performance.hot_path.foliage.test_trace
@@ -20,6 +21,8 @@ python3 tools/run.py qa.performance.hot_path.storage.packet preflight \
 ```
 
 ## Удалённая серия X11
+
+Все три проверки используют узкий Git-экспорт ресурсов, скриптов, QA и двух исходных JSON с маршрутом и точками камеры. Исторические архивы в `docs` в игровой экспорт не попадают. Список путей сохраняется с квитанцией маршрута.
 
 - Шкаф и сундук проверяются в отдельных процессах и профилях для каждой ревизии. Диагностика привязывает загрузку импортированных ресурсов и создание `CanvasTexture` или `AtlasTexture` к фактической операции, отрисованному предмету и кадру. Четыре области сравнения покрывают выбранную ячейку, превью, название и описание.
 - Для травы счётчики отмечают создание ветрового пакета, `Texture2D.get_image()` у атласа и создание `ShaderMaterial`. Прогон проверяет холодный вход, тёплые кадры на 100% и 120%, вход и выход из дома, а также замену импортированного атласа.

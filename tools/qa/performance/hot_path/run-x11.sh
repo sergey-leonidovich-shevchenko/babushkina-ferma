@@ -56,9 +56,9 @@ scratch="$(mktemp -d "$RUNNER_TEMP/vperf-007-foliage.XXXXXX")"
 project="$scratch/project"
 target="$EVIDENCE/foliage"
 profile="Codex-VPERF-007-foliage-$(basename "$scratch")"
-mkdir -p "$target" "$project" "$scratch/import-data" "$scratch/run-data" \
+mkdir -p "$target" "$scratch/import-data" "$scratch/run-data" \
   "$scratch/config" "$scratch/cache"
-git --no-replace-objects archive "$CANDIDATE" | tar -xf - -C "$project"
+python -m tools.qa.performance.hot_path.project_export "$REPO" "$CANDIDATE" "$project"
 python -m tools.qa.performance.hot_path.foliage.instrument "$project"
 fixture="$project/tools/qa/foliage_hot_path"
 mkdir -p "$fixture"

@@ -18,6 +18,7 @@ from typing import Any
 from uuid import uuid4
 
 from tools.qa.performance.hot_path import engine_identity
+from tools.qa.performance.hot_path.project_export import export_project
 from tools.qa.performance.hot_path.storage import instrument, read_diagnostics
 from tools.qa.performance.hot_path.storage.read_trace import SIZE, require, validate
 
@@ -192,19 +193,6 @@ def raw_summary(
     return summary
 
 
-def export(repo: Path, revision: str, project: Path) -> None:
-    project.mkdir()
-    with subprocess.Popen(
-        git_command(repo, "archive", revision), stdout=subprocess.PIPE, env=git_env()
-    ) as archive:
-        assert archive.stdout
-        unpack = subprocess.run(
-            ["tar", "-xf", "-", "-C", str(project)], stdin=archive.stdout, check=False
-        )
-        archive.stdout.close()
-        require(archive.wait() == 0 and unpack.returncode == 0, "Git export failed")
-
-
 def save_execution(
     arguments: list[str], folder: Path, environment: dict[str, str], log: Path, timeout: int
 ) -> None:
@@ -238,7 +226,7 @@ def collect_case(
     with tempfile.TemporaryDirectory(prefix=f"vperf007-{mode}-") as directory:
         scratch = Path(directory).resolve()
         project = scratch / "project"
-        export(repo, variant["revision"], project)
+        export_project(repo, variant["revision"], project)
         instrument.apply(project, mode)
         probe = project / TOOLS
         probe.mkdir(parents=True, exist_ok=True)
