@@ -20,7 +20,7 @@ from PIL import Image, ImageStat
 
 from tools.common.git import parse_git_tree, regular_git_blob
 from tools.qa.performance.entry_probe import observer
-from tools.qa.performance.entry_probe.entry_reader import NATIVE
+from tools.qa.performance.entry_probe.entry_reader import FIXTURE_CLOCK, NATIVE, read_clock
 from tools.qa.performance.entry_probe.receipt import (
     ENTRY_VSYNC_MODE,
     HOST_EXIT,
@@ -30,6 +30,7 @@ from tools.qa.performance.entry_probe.receipt import (
     join,
     marker_from_line,
     read,
+    verify_log,
 )
 
 Record = dict[str, Any]
@@ -100,6 +101,36 @@ def check_cabinet_surface(image: Image.Image) -> None:
             ),
             error,
         )
+
+
+def check_village_surface(image: Image.Image) -> None:
+    """Look for the broad vegetation palette of the fixed afternoon village view."""
+    rgb = image.convert("RGB")
+    bands = ((130, 292), (292, 453), (453, 596))
+    ground_bands = 0
+    for top, bottom in bands:
+        pixels = rgb.crop((104, top, 1048, bottom)).resize((96, 24), Image.Resampling.BOX)
+        channels = pixels.tobytes()
+        green = sum(
+            44 <= g <= 183 and g - r >= 5 and g - b >= 12 and r - b >= 2
+            for r, g, b in zip(channels[::3], channels[1::3], channels[2::3], strict=True)
+        )
+        ground_bands += green >= pixels.width * pixels.height * 0.12
+    check(ground_bands >= 2, "village PNG lacks the expected outdoor terrain palette")
+
+
+def check_fixture_clock(path: Path, receipt: Record) -> None:
+    check(
+        read_clock(read(path), "frozen save")
+        == read_clock(receipt, "fixture receipt")
+        == FIXTURE_CLOCK,
+        "frozen save and fixture receipt must agree on the fixed afternoon clock",
+    )
+
+
+def script_failure(path: Path) -> str | None:
+    with path.open(errors="replace") as log:
+        return next((line.strip() for line in log if "SCRIPT ERROR:" in line), None)
 
 
 def digest(path: Path) -> str:
@@ -244,6 +275,7 @@ def collect(args: Namespace) -> None:
     )
     for file, expected in ((args.save, args.save_sha256), (args.settings, args.settings_sha256)):
         check(digest(file) == expected, "QA fixture SHA differs")
+    check_fixture_clock(args.save, fixture)
     output = args.output.resolve()
     check(
         reference not in output.parents and output != reference,
@@ -284,6 +316,8 @@ def collect(args: Namespace) -> None:
                 timeout=600,
                 check=True,
             )
+        import_error = script_failure(output / "import.log")
+        check(import_error is None, f"{args.case}/{args.mode}: Godot import: {import_error}")
         check(
             all(digest(project / path) == sha for path, sha in launch["inputs"].items()),
             "import changed a measured source input",
@@ -332,6 +366,11 @@ def collect(args: Namespace) -> None:
             )
             launch["disk_settings_after"] = digest(userdata / "farm-settings.cfg")
             launch["disk_save_after"] = digest(userdata / "farm-save.json")
+            live_error = script_failure(output / "native.log")
+            check(
+                code == 0 and live_error is None,
+                f"{args.case}/{args.mode}: Godot exit {code}: {live_error or 'see native.log'}",
+            )
             artifacts = [
                 "entry-events.json",
                 "host-markers.json",
@@ -342,8 +381,7 @@ def collect(args: Namespace) -> None:
             ]
             if args.mode == "witness":
                 artifacts.extend(("first-usable.png", "repeat-usable.png"))
-            if code == 0:
-                launch["artifacts"] = {name: digest(output / name) for name in artifacts}
+            launch["artifacts"] = {name: digest(output / name) for name in artifacts}
         finally:
             write(output / "launch.json", launch)
     replay(args, output)
@@ -390,6 +428,7 @@ def replay(args: Namespace, output: Path, *, emit: bool = True, origin: str = NA
     )
     raw = read(output / "entry-events.json")
     markers = read(output / "host-markers.json")
+    verify_log(output / "native.log", launch, markers)
     report = join(raw, launch, markers, origin=origin)
     report["host_lifetime"] = host_lifetime(launch, markers, read(output / HOST_EXIT))
     if args.mode == "witness":
@@ -399,8 +438,15 @@ def replay(args: Namespace, output: Path, *, emit: bool = True, origin: str = NA
             with Image.open(path) as image:
                 check(image.format == "PNG" and list(image.size) == SIZE, "invalid frame PNG")
                 image.load()
+                check(
+                    hashlib.sha256(image.convert("RGBA").tobytes()).hexdigest()
+                    == row["readback_rgba_sha256"],
+                    f"{name}: PNG pixels differ from the independent framebuffer readback",
+                )
                 if args.case == "cabinet":
                     check_cabinet_surface(image)
+                else:
+                    check_village_surface(image)
     if emit:
         write(output / "summary.json", report)
         print(json.dumps(report, ensure_ascii=False, indent=2))

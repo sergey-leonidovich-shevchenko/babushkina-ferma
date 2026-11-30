@@ -6,6 +6,7 @@ from typing import Any
 from tools.qa.performance.entry_probe.entry_reader import (
     ACTIONS,
     ENGINE_VERSION,
+    FIXTURE_CLOCK,
     SIZE,
     STEPS,
     verify,
@@ -80,6 +81,7 @@ def fixture(case: str) -> tuple[Record, Record]:
                     "player": launch["expected_player"],
                     "zoom": launch["expected_zoom"],
                     "cabinet_open": False,
+                    **FIXTURE_CLOCK,
                 }
                 | fields
             ),
@@ -163,6 +165,19 @@ def fixture(case: str) -> tuple[Record, Record]:
         "launch_id": launch["launch_id"],
     }
     return raw, launch
+
+
+class ContinueClockTest(unittest.TestCase):
+    def test_first_cottage_frame_must_match_the_frozen_save_clock(self) -> None:
+        raw, launch = fixture("village")
+        restored = next(
+            frame
+            for frame in raw["events"]
+            if frame.get("surface") == "cottage-world" and frame["action_seq"] == 1
+        )
+        restored["minutes"] += 2.0
+        with self.assertRaisesRegex(ValueError, "after Continue differs from the frozen save"):
+            verify(raw, launch, origin=FIXTURE)
 
 
 def chosen(raw: Record, kind: str, sequence: int) -> Record:

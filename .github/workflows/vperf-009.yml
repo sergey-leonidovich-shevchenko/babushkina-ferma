@@ -1,0 +1,96 @@
+name: VPERF-009 stock soak route
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [main]
+    paths:
+      - '.github/workflows/vperf-009.yml'
+      - 'tools/qa/performance/soak/**'
+      - 'docs/reports/visual-overhaul/vperf-009/offline/cleanup-observer.patch'
+  workflow_dispatch:
+    inputs:
+      measure:
+        description: Also run the 45-minute stock route after calibration
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  stock-soak:
+    name: X11 stock route and process memory
+    if: >-
+      github.event.action != 'edited' ||
+      (github.event.changes.body != null &&
+       contains(github.event.pull_request.body, format('<!-- vperf-009:measure:{0} -->', github.event.pull_request.head.sha)) &&
+       !contains(github.event.changes.body.from, format('<!-- vperf-009:measure:{0} -->', github.event.pull_request.head.sha)))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      VPERF_SOAK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      VPERF_SOAK_MEASURE: ${{ inputs.measure || contains(github.event.pull_request.body, format('<!-- vperf-009:measure:{0} -->', github.event.pull_request.head.sha)) }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ env.VPERF_SOAK_HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Check route and cleanup readers
+        run: |
+          python -m pip install Pillow==11.3.0
+          python tools/run.py qa.performance.soak.test_route
+          python tools/run.py qa.performance.soak.test_timeline
+          python tools/run.py qa.performance.soak.test_native_verify
+          python tools/run.py qa.performance.soak.test_native_suite
+      - name: Install X11 runner packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation xvfb xauth openbox libgl1-mesa-dri libglx-mesa0
+      - name: Download and verify Godot 4.7.1
+        run: |
+          capture_dir="$RUNNER_TEMP/vperf-009"
+          mkdir -p "$capture_dir"
+          archive="$capture_dir/godot.zip"
+          curl -fsSL -o "$archive" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$archive" | sha256sum -c -
+          unzip -q "$archive" -d "$capture_dir"
+          engine="$capture_dir/Godot_v4.7.1-stable_linux.x86_64"
+          chmod +x "$engine"
+          printf 'FARM_SOAK_GODOT=%s\nVPERF_SOAK_OUTPUT=%s\n' "$engine" "$capture_dir/evidence" >> "$GITHUB_ENV"
+      - name: Capture stock route on an isolated display
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' bash -eu -o pipefail -c '
+            openbox --sm-disable > "$RUNNER_TEMP/vperf-009/window-manager.txt" 2>&1 &
+            wm=$!
+            trap '\''kill "$wm" 2>/dev/null || true'\'' EXIT
+            args=()
+            if [[ "$VPERF_SOAK_MEASURE" == true ]]; then args+=(--measure); fi
+            python tools/run.py qa.performance.soak.native_launch \
+              --output "$VPERF_SOAK_OUTPUT" --expected-head "$VPERF_SOAK_HEAD" \
+              --godot "$FARM_SOAK_GODOT" "${args[@]}"
+          '
+      - name: Verify route and compute memory report
+        run: |
+          set -o pipefail
+          args=()
+          if [[ "$VPERF_SOAK_MEASURE" == true ]]; then args+=(--measure); fi
+          python tools/run.py qa.performance.soak.native_suite \
+            --expected-head "$VPERF_SOAK_HEAD" --output "$VPERF_SOAK_OUTPUT" "${args[@]}" |
+            tee "$RUNNER_TEMP/vperf-009/suite-summary.json"
+      - name: Retain raw observations and partial failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vperf-009-native
+          path: |
+            ${{ env.VPERF_SOAK_OUTPUT }}/
+            ${{ runner.temp }}/vperf-009/window-manager.txt
+            ${{ runner.temp }}/vperf-009/*-summary.json
+          if-no-files-found: warn
+          retention-days: 30

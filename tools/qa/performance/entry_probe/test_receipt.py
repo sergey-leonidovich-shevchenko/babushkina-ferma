@@ -53,6 +53,8 @@ def wire(case: str, mode: str) -> tuple[Record, Record, dict[str, Record]]:
         }
         if name == "title":
             event_data.update(vsync=raw["vsync"], vsync_requested=1, adapter=raw["adapter"])
+        if mode == "witness" and name in ("first-usable", "repeat-usable"):
+            event_data["readback_rgba_sha256"] = "a" * 64
         marker = marker_from_line(
             PREFIX + json.dumps(event_data).encode(),
             launch["host_spawn_ns"] + index * 1000,
@@ -63,6 +65,15 @@ def wire(case: str, mode: str) -> tuple[Record, Record, dict[str, Record]]:
             raw["frame_pngs"][name] = {"frame": event["drawn"], "sha256": "a" * 64}
     raw["events"][0].pop("host_launch_delta_us")
     return raw, launch, markers
+
+
+def marker_lines(markers: dict[str, Record]) -> bytes:
+    return b"".join(
+        PREFIX
+        + json.dumps({key: value for key, value in marker.items() if key != "received_ns"}).encode()
+        + b"\n"
+        for marker in markers.values()
+    )
 
 
 class ReceiptTest(TestCase):

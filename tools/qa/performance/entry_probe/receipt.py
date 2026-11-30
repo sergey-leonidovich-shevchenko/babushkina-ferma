@@ -1,6 +1,7 @@
 """Join the measured host markers to GDScript observations and replay the admission reader."""
 
 import json
+import re
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
@@ -13,14 +14,40 @@ PREFIX = b"VPERF008 "
 HOST_EXIT = "host-exit.json"
 ENTRY_VSYNC_MODE = 1
 MARKERS = ("armed", "language", "title", "initial-cottage", "first-usable", "repeat-usable")
+WITNESS_ROLES = ("first-usable", "repeat-usable")
 
 
 def marker_from_line(line: bytes, received_ns: int) -> Record | None:
     if not line.startswith(PREFIX):
         return None
     marker = json.loads(line[len(PREFIX) :])
-    check(marker["name"] in MARKERS, "unrecognized live marker")
+    check(
+        isinstance(marker, dict) and marker.get("name") in MARKERS and "received_ns" not in marker,
+        "unrecognized live marker",
+    )
     return {**marker, "received_ns": received_ns}
+
+
+def verify_log(path: Path, launch: Record, markers: dict[str, Record]) -> None:
+    """Match stdout payloads in order, taking receive times from the host receipt."""
+    names: list[str] = []
+    for line in path.read_bytes().splitlines():
+        marker = marker_from_line(line, 0)
+        if marker is None:
+            continue
+        name = marker["name"]
+        check(
+            (marker.get("pid"), marker.get("launch_id")) == (launch["pid"], launch["launch_id"]),
+            "stdout marker belongs to another process",
+        )
+        check(name not in names, f"duplicate stdout marker: {name}")
+        host = markers.get(name)
+        check(
+            host is not None and {**marker, "received_ns": host["received_ns"]} == host,
+            f"stdout marker differs from host receipt: {name}",
+        )
+        names.append(name)
+    check(tuple(names) == MARKERS, "stdout readiness markers missing or reordered")
 
 
 def host_lifetime(launch: Record, markers: dict[str, Record], exit_record: Record) -> Record:
@@ -155,22 +182,38 @@ def join(
     }
     if launch["mode"] == "witness":
         pngs = raw["frame_pngs"]
-        check(set(pngs) == {"first-usable", "repeat-usable"}, "missing first-frame PNGs")
-        for name, row in pngs.items():
-            check(row["frame"] == markers[name]["drawn"], "PNG belongs to another frame")
+        check(set(pngs) == set(WITNESS_ROLES), "missing first-frame PNGs")
+        frames_and_readbacks = {}
+        for name in WITNESS_ROLES:
+            row, marker = pngs[name], markers[name]
+            readback = marker.get("readback_rgba_sha256")
+            check(row["frame"] == marker["drawn"], "PNG belongs to another frame")
+            check(
+                isinstance(readback, str) and re.fullmatch(r"[0-9a-f]{64}", readback),
+                f"{name}: missing independent framebuffer readback",
+            )
+            frames_and_readbacks[name] = {
+                "frame": row["frame"],
+                "sha256": row["sha256"],
+                "readback_rgba_sha256": readback,
+            }
         witness = {
             "mode": "witness",
             "case": report["case"],
             "origin": origin,
             "revision": report["revision"],
-            "frames": pngs,
+            "frames": frames_and_readbacks,
+            "scene_clock": report["scene_clock"],
             "entry_vsync": vsync,
         }
         if "selected_item" in report:
             witness["selected_item"] = report["selected_item"]
         return witness
     check(
-        launch["mode"] == "timed" and raw["frame_pngs"] == {}, "readback present in latency sample"
+        launch["mode"] == "timed"
+        and raw["frame_pngs"] == {}
+        and all("readback_rgba_sha256" not in marker for marker in markers.values()),
+        "readback present in latency sample",
     )
     return {"mode": "timed", "entry_vsync": vsync, **report}
 

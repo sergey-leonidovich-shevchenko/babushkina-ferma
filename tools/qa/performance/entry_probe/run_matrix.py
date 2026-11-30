@@ -42,6 +42,7 @@ def load_fixtures(args: Namespace) -> dict[str, Record]:
             and fixture["settings_sha256"] == run_case.digest(folder / "farm-settings.cfg"),
             f"{case}: frozen fixture bytes differ",
         )
+        run_case.check_fixture_clock(folder / "farm-save.json", fixture)
         fixtures[case] = fixture
     check(
         len({fixture["profile"] for fixture in fixtures.values()}) == len(fixtures),

@@ -468,7 +468,7 @@ ANCHORS = {
             "## Отрисовывает соответствующий элемент по текущим данным активной сцены.\n"
             "func draw_overworld() -> void:\n"
             "\tvar modern := VisualVersion.enabled(self)\n"
-            '\tvar retained := terrain_ready and not (get_meta("terrain_direct", false) == true)\n'
+            '\tvar retained: bool = terrain_ready and not (get_meta("terrain_direct", false) == true)\n'
             "\tif retained:\n"
             "\t\tdraw_texture_rect(\n"
             "\t\t\tterrain_viewport.get_texture(),\n"

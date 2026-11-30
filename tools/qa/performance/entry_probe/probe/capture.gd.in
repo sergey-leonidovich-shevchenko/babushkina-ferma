@@ -21,7 +21,7 @@ var started := false
 
 func _initialize() -> void:
 	args = Shape.arguments()
-	var profile := "Codex-VPERF-008-" + args.get("launch-id", "")
+	var profile := "Codex-VPERF-008-" + String(args.get("launch-id", ""))
 	var output: String = args.get("output", "")
 	var files := DirAccess.get_files_at("user://")
 	if (
@@ -285,13 +285,25 @@ func _marker(name: String) -> void:
 	if first_markers.has(name):
 		return
 	first_markers[name] = serial
-	sink.notify_host(name, last_frame)
+	var readback_sha := ""
 	if args["mode"] == "witness" and name in ["first-usable", "repeat-usable"]:
 		var output: String = args["output"]
 		var path := output.get_base_dir().path_join(name + ".png")
 		var image := root.get_texture().get_image()
-		if image.get_size() == Shape.SIZE and image.save_png(path) == OK:
-			frame_pngs[name] = {"frame": serial, "sha256": FileAccess.get_sha256(path)}
+		if image == null or image.get_size() != Shape.SIZE:
+			_finish("invalid-witness-framebuffer:" + name)
+			return
+		image.convert(Image.FORMAT_RGBA8)
+		var hasher := HashingContext.new()
+		if hasher.start(HashingContext.HASH_SHA256) != OK or hasher.update(image.get_data()) != OK:
+			_finish("witness-readback-hash-failed:" + name)
+			return
+		readback_sha = hasher.finish().hex_encode()
+		if image.save_png(path) != OK:
+			_finish("witness-png-write-failed:" + name)
+			return
+		frame_pngs[name] = {"frame": serial, "sha256": FileAccess.get_sha256(path)}
+	sink.notify_host(name, last_frame, readback_sha)
 
 
 func _finish(status: String) -> void:

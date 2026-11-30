@@ -25,6 +25,9 @@ mkdir "$scratch/import-data" "$scratch/import-config" "$scratch/import-cache"
 env XDG_DATA_HOME="$scratch/import-data" XDG_CONFIG_HOME="$scratch/import-config" \
   XDG_CACHE_HOME="$scratch/import-cache" timeout 600s "$FARM_GODOT_BIN" \
   --headless --editor --import --path "$QA_PROJECT" > "$FIXTURES/import.log" 2>&1
+if grep -m 1 'SCRIPT ERROR:' "$FIXTURES/import.log" >&2; then
+  exit 1
+fi
 
 for fixture_case in village cabinet; do
   identifier="$(python -c 'import uuid; print(uuid.uuid4().hex)')"
@@ -40,6 +43,9 @@ for fixture_case in village cabinet; do
     --script res://tools/qa/performance/entry_probe/probe/make_save.gd -- \
     "--case=$fixture_case" "--fixture=$identifier" "--revision=$BASE" "--tree=$revision_tree" \
     > "$target/fixture.log" 2>&1
+  if grep -m 1 'SCRIPT ERROR:' "$target/fixture.log" >&2; then
+    exit 1
+  fi
   cp "$stage/data/$profile/farm-save.json" "$stage/data/$profile/farm-settings.cfg" "$target/"
   python - "$target" <<'PY'
 import hashlib

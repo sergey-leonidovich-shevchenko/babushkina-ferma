@@ -27,6 +27,11 @@ ACTIONS = {
 FRAME_MATCH = {"village": "village-world", "cabinet": "cabinet-content"}
 ENGINE_VERSION = "4.7.1-stable (official)"
 QA_WORK = {"qa-warmup", "qa-preview", "forced-load", "forced-draw"}
+FIXTURE_CLOCK = {"day": 6, "minutes": 845.0}
+# The game advances one minute per real second. Both entries are in the
+# afternoon; small draw/approach delays are allowed within that light state.
+CONTINUE_DRIFT_MINUTES = 1.0
+ENTRY_DRIFT_MINUTES = 5.0
 
 
 def check(condition: object, message: str) -> None:
@@ -44,6 +49,18 @@ def camera_matches(a: Sequence[float], b: Sequence[float]) -> bool:
         and all(type(value) in (int, float) and math.isfinite(value) for value in (*a, *b))
         and math.dist(a, b) <= 0.002
     )
+
+
+def read_clock(state: Record, boundary: str) -> Record:
+    day, minutes = state.get("day"), state.get("minutes")
+    check(
+        integer(day)
+        and isinstance(minutes, (int, float))
+        and not isinstance(minutes, bool)
+        and 0 <= minutes < 1440,
+        f"{boundary}: invalid observed scene clock",
+    )
+    return {"day": day, "minutes": minutes}
 
 
 def validate_launch(raw: Record, launch: Record, origin: str) -> None:
@@ -120,7 +137,7 @@ def verify(raw: Record, launch: Record, *, origin: str = NATIVE) -> Record:
     last_time, last_draw = -1, 0
     started_main, load_count = False, 0
     transitions: dict[int, Record] = {}
-    cottage_frames: set[int] = set()
+    cottage_frames: dict[int, Record] = {}
     for index, event in enumerate(events):
         kind, now = event["type"], event["us"]
         check(integer(now) and now >= last_time, "events have moved backwards in time")
@@ -238,7 +255,7 @@ def verify(raw: Record, launch: Record, *, origin: str = NATIVE) -> Record:
                 and event["draw_seq"] == seq
                 and transitions[seq]["us"] <= event["draw_us"] <= now
             ):
-                cottage_frames.add(seq)
+                cottage_frames.setdefault(seq, event)
             if seq < 2:
                 check(not usable(case, event), "target already appeared before its first input")
             if seq in (2, 4):
@@ -278,6 +295,24 @@ def verify(raw: Record, launch: Record, *, origin: str = NATIVE) -> Record:
     )
     check(events[-1]["type"] == "frame", "observation ends before a presented frame")
     check(raw["disk_save_sha256_after"] == launch["save_sha256"], "isolated save changed")
+    restored_clock = read_clock(cottage_frames[1], "first cottage frame after Continue")
+    check(
+        restored_clock["day"] == FIXTURE_CLOCK["day"]
+        and 0 <= restored_clock["minutes"] - FIXTURE_CLOCK["minutes"] <= CONTINUE_DRIFT_MINUTES,
+        "first cottage frame after Continue differs from the frozen save clock",
+    )
+    clock = {
+        "save": FIXTURE_CLOCK,
+        "continue": restored_clock,
+        "first": read_clock(first[2], "first usable frame"),
+        "repeat": read_clock(first[4], "repeat usable frame"),
+    }
+    check(
+        clock["first"]["day"] == clock["repeat"]["day"] == restored_clock["day"]
+        and restored_clock["minutes"] <= clock["first"]["minutes"] <= clock["repeat"]["minutes"]
+        and clock["repeat"]["minutes"] - FIXTURE_CLOCK["minutes"] <= ENTRY_DRIFT_MINUTES,
+        "incomparable first/repeat scene clock for the fixed afternoon fixture",
+    )
     host = launch["host_first_frame_receipt"]
     check(
         host["frame"] == first[2]["drawn"]
@@ -325,6 +360,7 @@ def verify(raw: Record, launch: Record, *, origin: str = NATIVE) -> Record:
             "input_to_frame_us": first[4]["us"] - actions[4]["us"],
         },
         "startup_preparation": work[0] + work[1],
+        "scene_clock": clock,
         "spawn_to_first_frame_receipt_us": (host["monotonic_ns"] - launch["host_spawn_ns"]) // 1000,
         "os_page_cache": "unmeasured",
     }
