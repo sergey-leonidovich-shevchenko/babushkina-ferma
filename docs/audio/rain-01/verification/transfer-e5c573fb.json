@@ -1,0 +1,11 @@
+{
+  "base": "e5c573fbe879ebfa764b018ca1a44246fa509a4e",
+  "branch": "codex/rain-01-weather-audio",
+  "staged_tree": "21e4679a0fda37f93e816d694751e8f0d32ef9fd",
+  "conflicts": 0,
+  "backup_stash_oid": "417b7ee59d4cb975ecbac2d211996b583102cd02",
+  "wavs_preserved": 20,
+  "audition_recordings_preserved": 5,
+  "listening": "pending",
+  "stash_retained": true
+}

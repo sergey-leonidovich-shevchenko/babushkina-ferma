@@ -37,6 +37,7 @@ python3 tools/run.py quality.tool_layout
 python3 tools/run.py quality.test_tool_layout
 python3 tools/run.py quality.test_quality
 python3 tools/run.py quality.test_index
+python3 tools/run.py assets.audio.test_rainfall
 python3 tools/run.py common.test_infrastructure
 python3 tools/run.py common.test_history
 python3 tools/run.py qa.art.test_current_paths

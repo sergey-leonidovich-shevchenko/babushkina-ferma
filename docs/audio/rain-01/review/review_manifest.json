@@ -1,0 +1,320 @@
+{
+  "task": "RAIN-01",
+  "base_commit": "0ccafadffd24f987577d9dd759830f1bd139f9e0",
+  "records": [
+    {
+      "path": "rain_open_light_three_joins.flac",
+      "sha256": "07878cf5723f2356d02a4c1252098f9d7c7672deb5f494ab7c1bd16b580ca2e5",
+      "bytes": 25334384,
+      "frames": 10368000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pcm_sha256": "d1a2d515d909d655ca871e76fce6befe40cc7b4e86185a0dadc96df0a7a06c44",
+      "lossless_roundtrip_verified": true,
+      "sample_peak_dbfs": -7.275474,
+      "rms_dbfs": -25.0,
+      "join_samples": [
+        2592000,
+        5184000,
+        7776000
+      ]
+    },
+    {
+      "path": "rain_open_heavy_three_joins.flac",
+      "sha256": "338e006893fe030dde6203d8d05a66c9b52530344bd93b6ef9a8a67d00e34ffe",
+      "bytes": 26858346,
+      "frames": 10368000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pcm_sha256": "f516b9bab86e66e1ad8f42ef939a550b25b39f3100be56020f477b6d61ab13b9",
+      "lossless_roundtrip_verified": true,
+      "sample_peak_dbfs": -6.97152,
+      "rms_dbfs": -23.5,
+      "join_samples": [
+        2592000,
+        5184000,
+        7776000
+      ]
+    },
+    {
+      "path": "rain_sheltered_three_joins.flac",
+      "sha256": "87fe244aa31eb71a6d5272d3f3c91db0d237a9f9724e1d74b6014bbe9a2d2f2e",
+      "bytes": 14811842,
+      "frames": 10368000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pcm_sha256": "b3be2b2208d9f20f5fab850a7598c1841fee13aea32b038f994dce961375df3f",
+      "lossless_roundtrip_verified": true,
+      "sample_peak_dbfs": -7.112243,
+      "rms_dbfs": -25.999999,
+      "join_samples": [
+        2592000,
+        5184000,
+        7776000
+      ]
+    },
+    {
+      "sha256": "fe13df003ab62f1a771daea326869182dbbc2a5e8f7acbb8412aa9253ef4dc51",
+      "bytes": 6912044,
+      "frames": 1728000,
+      "seconds": 36.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "sample_peak_dbfs": -16.713175,
+      "rms_dbfs": -30.309873,
+      "dc_absolute_max": 1.960719073260272e-06,
+      "clipped_samples": 0,
+      "maximum_adjacent_step": 0.044036865234375,
+      "boundary_step": 0.0,
+      "tail_100ms_rms_dbfs": -31.012433,
+      "loop_start_sample": null,
+      "loop_end_sample_exclusive": null,
+      "wav_smpl_end_inclusive": null,
+      "path": "preview.wav"
+    },
+    {
+      "path": "control_mix_10min.flac",
+      "sha256": "8baad8054f62691fa7ae8313feeba74000d0d5ebc742b8360fa04422bbdcf34c",
+      "bytes": 50710620,
+      "frames": 28800000,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits": 16,
+      "pcm_sha256": "a820daf2d0d8498945083756f348b1041f902c1706236b9e437ae3155e6d11b5",
+      "lossless_roundtrip_verified": true,
+      "sample_peak_dbfs": -16.239732,
+      "rms_dbfs": -30.493391
+    }
+  ],
+  "ffmpeg": "ffmpeg version 7.1 Copyright (c) 2000-2024 the FFmpeg developers",
+  "review_generator_sha256": "92527622fa2052d499f2c9e62c13c38ce08191e811ca8ede20b366fb386b9a5b",
+  "accepted_reference_sha256": {
+    "music/village": "a7a47b6eb8eaf3603de186a6bb052cf25ea61ea42c8ded54e2c8c66b3acfc64f",
+    "music/danger": "14fa56b7dec9380b32b4f0debfc75b141fb8770f8ef741ef418fbf2f51164559",
+    "sfx/hoe": "69489fd90a4f9bc2899b1ee16887b934331737ca9c4ffa5cec16abf3700f1dfc",
+    "sfx/plant": "ded5fb1eca911086efe1344fcc8ef78c2581dba914870506a810b064caf2b25b",
+    "sfx/water": "990217eda820553e79c8188623c0182efe1ab435a5df4c03daaf244753a34b9b",
+    "sfx/harvest": "0b80092bd57b78a6e335a6d8a8e3b062dcb1d1fb62a4946bd787e15b4fb624c0",
+    "sfx/door_open": "f5ce47d46e03ba871fa0697943aab28b0eb93b59e197f9ff94859796ae61e59e",
+    "sfx/ui_open": "8f12eb04864d84f1b9980c4e22ea5f0e4d8c9633092afa5d1ccdde9e4081720c",
+    "sfx/coin": "9efe76c97d2d5b47fc33c8e7878a4f69a7965c56724b23f7059946e5e76a0899",
+    "sfx/door_close": "b0eae049182f73258e57bd619a55d194a5ff7826811e3ba08f001a9799b00195",
+    "sfx/fish_cast": "967282b1bc08cd5f5902f51486c1d711a3fcc099475dddfce862b0c5bedd048e",
+    "sfx/fish_bite": "3ac1ebbe96688e0eb7c652a1d3e2a98740e1d3d500efa484b34fd87de870772b",
+    "sfx/fish_catch": "8fb5e4e62a9559b31f6b2486ede240f8bb2d444dd457fec3b69810dcc7ebecdf",
+    "sfx/attack": "32994e8f460d006974d348a0c232d0e1c02aa7a027c1bfe4129f7beaa60d9d88",
+    "sfx/hit": "90828794327fc324248a9a6d40fbc28608bc0ac272d1a66cdbb9844a64d632c4",
+    "sfx/defeat": "2b00a73de9d2cc1b97d619f91d1719db2ca38e2c31f9235fc70800b84fbb82b6",
+    "sfx/pickup": "b734bb3e86ba078eeb1825ed29574b4da2bbc196c79292d9122e1354a0eb455c",
+    "sfx/quest_complete": "4844f39b1eced0030c0bb17d437ddd18003f8055b8571a8adbb4bc7987fe473d"
+  },
+  "weather_segments": [
+    [
+      0,
+      90,
+      "rain_open_light"
+    ],
+    [
+      90,
+      130,
+      "rain_sheltered"
+    ],
+    [
+      130,
+      210,
+      "rain_open_heavy"
+    ],
+    [
+      210,
+      260,
+      "rain_open_light"
+    ],
+    [
+      260,
+      300,
+      "rain_sheltered"
+    ],
+    [
+      300,
+      420,
+      "rain_open_heavy"
+    ],
+    [
+      420,
+      475,
+      "rain_open_light"
+    ],
+    [
+      475,
+      520,
+      "rain_sheltered"
+    ],
+    [
+      520,
+      600,
+      "rain_open_light"
+    ]
+  ],
+  "action_events": [
+    [
+      12,
+      "hoe"
+    ],
+    [
+      24,
+      "plant"
+    ],
+    [
+      40,
+      "water"
+    ],
+    [
+      70,
+      "harvest"
+    ],
+    [
+      90,
+      "door_open"
+    ],
+    [
+      101,
+      "ui_open"
+    ],
+    [
+      105,
+      "coin"
+    ],
+    [
+      111,
+      "coin"
+    ],
+    [
+      130,
+      "door_close"
+    ],
+    [
+      220,
+      "fish_cast"
+    ],
+    [
+      230,
+      "fish_bite"
+    ],
+    [
+      240,
+      "fish_catch"
+    ],
+    [
+      260,
+      "door_open"
+    ],
+    [
+      300,
+      "door_close"
+    ],
+    [
+      314,
+      "attack"
+    ],
+    [
+      315,
+      "hit"
+    ],
+    [
+      325,
+      "attack"
+    ],
+    [
+      326,
+      "defeat"
+    ],
+    [
+      390,
+      "water"
+    ],
+    [
+      440,
+      "pickup"
+    ],
+    [
+      475,
+      "door_open"
+    ],
+    [
+      490,
+      "coin"
+    ],
+    [
+      520,
+      "door_close"
+    ],
+    [
+      550,
+      "harvest"
+    ],
+    [
+      570,
+      "quest_complete"
+    ]
+  ],
+  "weather_events": [
+    [
+      154,
+      "thunder_far_01"
+    ],
+    [
+      179,
+      "thunder_far_02"
+    ],
+    [
+      204,
+      "thunder_far_03"
+    ],
+    [
+      342,
+      "thunder_far_02"
+    ],
+    [
+      381,
+      "thunder_far_03"
+    ],
+    [
+      405,
+      "thunder_far_01"
+    ],
+    [
+      91,
+      "rain_drip_01"
+    ],
+    [
+      118,
+      "rain_drip_02"
+    ],
+    [
+      272,
+      "rain_drip_03"
+    ],
+    [
+      485,
+      "rain_drip_04"
+    ]
+  ],
+  "levels": {
+    "music": "master=1 music=0.7 base=-6dB",
+    "actions": "master=1 sfx=0.9 base=-5dB; UI/doors=-3dB",
+    "rain_loops": "sfx=0.9 gain=-13dB",
+    "thunder": "sfx=0.9 gain=-12dB",
+    "drips": "sfx=0.9 gain=-5dB"
+  },
+  "listening": {
+    "status": "pending",
+    "listener": null,
+    "ten_minute_mix_completed": false,
+    "three_joins_per_loop_completed": false
+  },
+  "scope": "Offline audition only; levels are proposed, no runtime/pause/mute integration claim."
+}
