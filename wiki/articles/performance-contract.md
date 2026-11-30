@@ -47,7 +47,7 @@ Readback и CSV наблюдателя выполняются вне измер�
 
 [Аудит отклонённой серии JSON](../../docs/reports/visual-overhaul/vperf-001/partial-audit.json) · [Ранняя история JSON](../../docs/reports/visual-overhaul/vperf-001/attempt.json).
 
-VPERF-009 охватывает 30–60 минут смены карт/боя/шкафов/стройки, VRELEASE-004 — стоимость живого пилота. Эти ворота и [вся первая локация](visual-pilot.md) не объявляются выполненными из-за принятого измерителя. GPU timer остаётся недоступным, `release_fps_accepted=false`, `leak_plateau_accepted=false`.
+Для исходного измерителя VPERF-001 длительный маршрут VPERF-009 и стоимость живого пилота VRELEASE-004 оставались отдельными проверками. Эти ворота и [вся первая локация](visual-pilot.md) не объявляются выполненными из-за принятого измерителя. GPU timer остаётся недоступным, `release_fps_accepted=false`, `leak_plateau_accepted=false`.
 
 ## Бюджет эталона VPERF-002
 
@@ -79,3 +79,7 @@ VPERF-009 охватывает 30–60 минут смены карт/боя/ш�
 ## Загрузка в шкафу, сундуке и траве VPERF-007
 
 Холодная загрузка крупного превью и создание его текстуры перешли в обновление выбора. На тёплых кадрах травы при 100% и 120%, при входе в дом и при выходе не было новых чтений атласа и создания материалов. По пять проверенных наборов областей шкафа и сундука совпали. Парные данные трёх коротких и одного 600-секундного прогона зафиксированы на Mesa llvmpipe. p95 длинного маршрута изменился с 22,611 до 22,989 мс, измерения аппаратного GPU отсутствуют. [Карточка VPERF-007](#/development/tasks/visual--VPERF-007) · [Отчёт о приёмке](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/blob/ce75b54b4785c52ba0a973bcd71d9edb00fdda96/docs/reports/visual-overhaul/vperf-007/closeout/README.md) · [Сводка JSON](../../docs/reports/visual-overhaul/vperf-007/native-ci-01/summary.json) · [Архив и контрольные суммы](../../docs/reports/visual-overhaul/vperf-007/native-ci-01/archive.json) · [Принятый PR №107](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/107).
+
+## Длительная сессия VPERF-009
+
+На Linux/X11 с Godot 4.7.1 и llvmpipe пройдено 20 игровых кругов за 45 минут. Каждый круг включал переходы между картами, бой, шкаф и строительство. Зафиксировано 120 очисток на переходе и 89 по таймеру. После прогрева сдвиг RSS составил +4,625 МиБ у домашнего якоря и по пикам кругов. Наклоны +0,138 и +0,121 МиБ/мин уложились в пороги маршрута. Отдельный счётчик статической памяти Godot вырос на 0,84 МиБ. Вывод относится к этой конфигурации программного рендеринга. [Карточка VPERF-009](#/development/tasks/visual--VPERF-009) · [Сводка JSON](../../docs/reports/visual-overhaul/vperf-009/native-ci-01/summary.json) · [Архив и контрольные суммы](../../docs/reports/visual-overhaul/vperf-009/native-ci-01/archive.json) · [PR №106](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/106).

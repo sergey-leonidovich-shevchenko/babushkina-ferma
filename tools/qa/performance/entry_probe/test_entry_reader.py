@@ -261,6 +261,55 @@ class EntryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "accepted camera"):
             self.report(raw, launch)
 
+    def test_walking_after_first_cached_frame_keeps_the_same_measured_boundaries(self) -> None:
+        raw, launch = fixture("village")
+        baseline = self.report(raw, launch)
+        events = raw["events"]
+        index = next(
+            pos
+            for pos, event in enumerate(events)
+            if event.get("action_seq") == 2 and event.get("ground_mode") == "cached"
+        )
+        cached = events[index]
+        for event in events[index + 1 :]:
+            if event["type"] == "frame":
+                event["drawn"] += 1
+        events.insert(
+            index + 1,
+            cached
+            | {
+                "drawn": cached["drawn"] + 1,
+                "us": cached["us"] + 2,
+                "draw_us": cached["us"] + 1,
+                "camera": [0, 371],
+                "player": [360, 641],
+            },
+        )
+        actual = self.report(raw, launch)
+        self.assertEqual(actual["first"], baseline["first"])
+        self.assertEqual(actual["repeat"]["frame"], baseline["repeat"]["frame"] + 1)
+        self.assertEqual(
+            actual["repeat"]["input_to_frame_us"], baseline["repeat"]["input_to_frame_us"]
+        )
+
+    def test_each_first_boundary_rejects_a_pose_mismatch(self) -> None:
+        for case, key, members in (
+            ("village", "ground_mode", ("direct", "cached")),
+            ("cabinet", "detail_role", ("thumbnail", "preview")),
+        ):
+            for sequence in (2, 4):
+                for member in members:
+                    with self.subTest(case=case, sequence=sequence, member=member):
+                        raw, launch = fixture(case)
+                        frame = next(
+                            event
+                            for event in raw["events"]
+                            if event.get("action_seq") == sequence and event.get(key) == member
+                        )
+                        frame["camera"] = [launch["expected_camera"][0] + 1, 0]
+                        with self.assertRaisesRegex(ValueError, "accepted camera or player pose"):
+                            self.report(raw, launch)
+
     def test_launch_receipt_and_initial_save_belong_to_first_frame(self) -> None:
         raw, launch = fixture("cabinet")
         launch["host_first_frame_receipt"]["frame"] += 1

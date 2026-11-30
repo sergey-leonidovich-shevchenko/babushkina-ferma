@@ -272,12 +272,6 @@ def verify(raw: Record, launch: Record, *, origin: str = NATIVE) -> Record:
                     and actions[seq]["us"] <= transitions[seq]["us"] <= event["draw_us"] <= now,
                     "eligible draw preceded its input or transition",
                 )
-                check(
-                    camera_matches(event["camera"], launch["expected_camera"])
-                    and abs(event["zoom"] - launch["expected_zoom"]) <= 1e-6
-                    and camera_matches(event["player"], launch["expected_player"]),
-                    "eligible frame moved from the accepted camera or player pose",
-                )
                 first.setdefault(seq, event)
                 if case == "cabinet" and event["detail_role"] == "preview":
                     full.setdefault(seq, event)
@@ -293,6 +287,17 @@ def verify(raw: Record, launch: Record, *, origin: str = NATIVE) -> Record:
         and set(first) == {2, 4},
         "incomplete first/repeat session",
     )
+    # The first eligible and first steady frames are fixed observations. The
+    # subsequent walk to the cottage is still part of the raw trace.
+    for boundary, picked in (("usable", first), ("large preview", full), ("cached", cached)):
+        for seq, frame in picked.items():
+            check(
+                camera_matches(frame["camera"], launch["expected_camera"])
+                and abs(frame["zoom"] - launch["expected_zoom"]) <= 1e-6
+                and camera_matches(frame["player"], launch["expected_player"]),
+                f"first {boundary} frame {frame['drawn']} of action {seq} "
+                "moved from the accepted camera or player pose",
+            )
     check(events[-1]["type"] == "frame", "observation ends before a presented frame")
     check(raw["disk_save_sha256_after"] == launch["save_sha256"], "isolated save changed")
     restored_clock = read_clock(cottage_frames[1], "first cottage frame after Continue")
