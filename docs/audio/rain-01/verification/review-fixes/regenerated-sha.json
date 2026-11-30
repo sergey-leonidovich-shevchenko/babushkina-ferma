@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "path": "masters/rain_open_light.wav",
+      "sha256": "c8c925b7ce729f65281688798b7ad0260311a386e4f8d296bfd95d00aa15b6c3",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_open_light.wav",
+      "sha256": "ea275b58db2dd3a6c3cee793487185b8466dd6ee45df77001f7fb73c35b48d6b",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/rain_open_heavy.wav",
+      "sha256": "d6179c049f62adcca4188501f9774f419df7ae226398a5f4bb4282e6346e4d9f",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_open_heavy.wav",
+      "sha256": "08f829affe629b48ebb6ffeb8a9f54e4de93de8906c0c5c786d4e3b3e73d8662",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/rain_sheltered.wav",
+      "sha256": "56da8243ecebb3dd5e5f62a6a97e62b9f8cf3078d5047108b0d4f53cfd01fd46",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_sheltered.wav",
+      "sha256": "2c9b0e9d0bf93af3fd852192d11af86111e7e06d16658fbbeb0703949c437b01",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/rain_drip_01.wav",
+      "sha256": "d102cbec86628a8b20a674963e680fee404e5b2e13ba64d0bd8abff5acb8ce11",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_drip_01.wav",
+      "sha256": "ce0026a0abb9bbf17761ba44f5c3cdefc5a312fc28e50857697fb8a5cc68a3c3",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/rain_drip_02.wav",
+      "sha256": "dbb3e5c955a71039746c38dff325d59747e90cda0c8454c88634c459655f73ec",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_drip_02.wav",
+      "sha256": "f1ba0c7689e04c87eb0293b7ccad9c5c5bb634684f346416799c386141a6fa07",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/rain_drip_03.wav",
+      "sha256": "167f81c0a8d1c819c014c7b43f54598e2f4a56a10942bd30b41a51bb1da0c495",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_drip_03.wav",
+      "sha256": "13c8008f74f92ea4eba4519ee9a06a1247aae4ac2a4937951377ab64fd8fe010",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/rain_drip_04.wav",
+      "sha256": "fcbba5ccb7a212ecd18d8f4bf59f8e0a0f1c816cf3d47cb07a535b93abf2999a",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/rain_drip_04.wav",
+      "sha256": "d33b42083ced6a62c39684a7f7cbc3a203f845304f45a924a896eda190ded1e0",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/thunder_far_01.wav",
+      "sha256": "8e4a88c1fc9a0d6b94e88a17fe29c9cf4ca9e4bc54a45db1cd1ea944f3cdba21",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/thunder_far_01.wav",
+      "sha256": "48456bba1cc64cd27904163389a4b17b4bbc3e036dad45084c360c7fb10d4800",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/thunder_far_02.wav",
+      "sha256": "ef6583d894055c5ebbe163b83ffaff597587eea579f21de11cc8e26dcf2d0921",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/thunder_far_02.wav",
+      "sha256": "1b20e76455361135ed6fdfcdd40af87d41581fef111c089f8fad22aad7b77699",
+      "matches_delivered": true
+    },
+    {
+      "path": "masters/thunder_far_03.wav",
+      "sha256": "56d4f46ecf567e17756026d883e4dcb8cc31d9da4599a2aba01c248f97e3230b",
+      "matches_delivered": true
+    },
+    {
+      "path": "integration/thunder_far_03.wav",
+      "sha256": "63b57fc7b5bce887a3920d27494bde8be89d9e4cd1fbb611a7a043b461583c91",
+      "matches_delivered": true
+    }
+  ],
+  "matches": 20,
+  "original_audio_manifests_unchanged": true
+}

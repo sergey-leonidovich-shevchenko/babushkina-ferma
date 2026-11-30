@@ -13,6 +13,7 @@ import numpy as np
 
 from tools.assets.audio.rainfall import build, write_json
 from tools.assets.audio.rainfall_pcm import measure, read_pcm, write_pcm
+from tools.assets.audio.rainfall_review import controls
 from tools.assets.audio.rainfall_verify import verify
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -24,7 +25,59 @@ class RainfallTests(unittest.TestCase):
 
     def test_delivered_packet(self) -> None:
         """Проверяет все реальные мастера, производные, встроенные маркеры и паспорта."""
-        self.assertEqual(verify(PACKAGE)["files_checked"], 20)
+        result = verify(PACKAGE, require_review=True)
+        self.assertEqual(result["files_checked"], 20)
+        self.assertEqual(result["audition"]["recordings_checked"], 5)
+
+    def test_swapped_ids_are_rejected_before_review_output(self) -> None:
+        """Тихая петля не может выбирать сильный дождь по подменённому id в паспорте."""
+        with tempfile.TemporaryDirectory() as temporary:
+            copy = Path(temporary) / "packet"
+            shutil.copytree(PACKAGE, copy, ignore=shutil.ignore_patterns("review", "verification"))
+            manifest = json.loads((copy / "manifest.json").read_text())
+            swapped = {"rain_open_light": "rain_open_heavy", "rain_open_heavy": "rain_open_light"}
+            for entry in manifest["files"]:
+                entry["id"] = swapped.get(entry["id"], entry["id"])
+            write_json(copy / "manifest.json", manifest)
+            with self.assertRaisesRegex(ValueError, "Canonical id/kind"):
+                verify(copy)
+            output = Path(temporary) / "review"
+            with self.assertRaisesRegex(ValueError, "Canonical id/kind"):
+                controls(copy, output, ROOT, Path("/missing/ffmpeg"))
+            self.assertFalse(output.exists())
+
+    def test_nonzero_one_shot_edges_are_not_hidden_by_tail_rms(self) -> None:
+        """Переподписанный одиночный отсчёт отклоняется на обоих краях и во втором канале."""
+        for name, frame, channel in (
+            ("rain_drip_01", 0, 0),
+            ("rain_drip_01", -1, 0),
+            ("thunder_far_01", -1, 1),
+        ):
+            with (
+                self.subTest(name=name, frame=frame, channel=channel),
+                tempfile.TemporaryDirectory() as temporary,
+            ):
+                copy = Path(temporary) / "packet"
+                shutil.copytree(
+                    PACKAGE, copy, ignore=shutil.ignore_patterns("review", "verification")
+                )
+                manifest = json.loads((copy / "manifest.json").read_text())
+                master = copy / "masters" / f"{name}.wav"
+                samples, _, _ = read_pcm(master)
+                samples[frame, channel] = 0.05
+                master.unlink()
+                write_pcm(master, samples, 24)
+                samples, _, _ = read_pcm(master)
+                derived = copy / "integration" / f"{name}.wav"
+                derived.unlink()
+                write_pcm(derived, samples, 16)
+                for entry in manifest["files"]:
+                    if entry["id"] == name:
+                        entry.update(measure(copy / entry["path"], False))
+                        self.assertLess(entry["tail_100ms_rms_dbfs"], -60)
+                write_json(copy / "manifest.json", manifest)
+                with self.assertRaisesRegex(ValueError, "Nonzero one-shot edge"):
+                    verify(copy)
 
     def test_export_rejects_overwrite_clipping_and_invalid_data(self) -> None:
         """Сохраняет прежний файл после повторного экспорта и отклоняет опасные отсчёты."""

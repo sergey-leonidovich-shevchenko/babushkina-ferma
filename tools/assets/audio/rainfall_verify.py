@@ -10,7 +10,8 @@ from typing import Any
 
 import numpy as np
 
-from tools.assets.audio.rainfall import NAMES
+from tools.assets.audio.rainfall import NAMES, SOUND_KINDS
+from tools.assets.audio.rainfall_audition import verify_audition
 from tools.assets.audio.rainfall_pcm import measure, read_pcm
 
 
@@ -34,7 +35,9 @@ def wave_loop(path: Path) -> tuple[int, int] | None:
     return None
 
 
-def verify(package: Path) -> dict[str, Any]:
+def verify(
+    package: Path, *, require_review: bool = False, ffmpeg: Path | None = None
+) -> dict[str, Any]:
     """Сверяет инвентарь, хеши, формат, уровень, края, петли и квантование настоящих файлов."""
     manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
     expected = {f"{folder}/{name}.wav" for folder in ("masters", "integration") for name in NAMES}
@@ -61,7 +64,11 @@ def verify(package: Path) -> dict[str, Any]:
         if not path.is_file() or path.is_symlink():
             errors.append(f"Missing or linked file: {relative}")
             continue
-        loop = entry["kind"] == "loop"
+        name = relative.stem
+        kind = SOUND_KINDS[name]
+        if entry.get("id") != name or entry.get("kind") != kind:
+            errors.append(f"Canonical id/kind differs from path: {relative}")
+        loop = kind == "loop"
         measurement = measure(path, loop)
         for key, value in measurement.items():
             if entry.get(key) != value:
@@ -74,6 +81,8 @@ def verify(package: Path) -> dict[str, Any]:
         if measurement["dc_absolute_max"] > 2e-5:
             errors.append(f"DC offset: {relative}")
         seconds = measurement["seconds"]
+        if measurement["channels"] != (1 if name.startswith("rain_drip") else 2):
+            errors.append(f"Wrong canonical channels: {relative}")
         if loop:
             if not 45 <= seconds <= 60 or measurement["channels"] != 2:
                 errors.append(f"Wrong loop shape: {relative}")
@@ -84,12 +93,15 @@ def verify(package: Path) -> dict[str, Any]:
             if measurement["boundary_step"] > measurement["maximum_adjacent_step"] * 1.1:
                 errors.append(f"Boundary exceeds ordinary adjacent steps: {relative}")
         else:
-            is_drip = entry["id"].startswith("rain_drip")
+            is_drip = name.startswith("rain_drip")
             low, high = (0.2, 0.8) if is_drip else (4, 8)
             if not low <= seconds <= high or (is_drip and measurement["channels"] != 1):
                 errors.append(f"Wrong one-shot shape: {relative}")
             if wave_loop(path) is not None or measurement["tail_100ms_rms_dbfs"] > -60:
                 errors.append(f"Looped or abruptly cut one-shot: {relative}")
+            samples, _, _ = read_pcm(path)
+            if np.any(samples[[0, -1]] != 0):
+                errors.append(f"Nonzero one-shot edge: {relative}")
     for name in NAMES:
         master, _, _ = read_pcm(package / "masters" / f"{name}.wav")
         derived, _, _ = read_pcm(package / "integration" / f"{name}.wav")
@@ -106,6 +118,8 @@ def verify(package: Path) -> dict[str, Any]:
     }
     if errors:
         raise ValueError(json.dumps(result, ensure_ascii=False, indent=2))
+    if require_review or (package / "review").exists():
+        result["audition"] = verify_audition(package, ffmpeg)
     return result
 
 
@@ -113,8 +127,16 @@ def main() -> None:
     """Запускает проверку без исправления файлов или пересохранения их паспортов."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
+    parser.add_argument("--require-review", action="store_true")
+    parser.add_argument("--ffmpeg", type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.package), ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            verify(args.package, require_review=args.require_review, ffmpeg=args.ffmpeg),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

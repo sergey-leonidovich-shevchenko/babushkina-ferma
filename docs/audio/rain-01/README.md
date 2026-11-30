@@ -37,8 +37,10 @@
 ```sh
 python3 tools/run.py assets.audio.rainfall --output /tmp/новый-rain-01
 python3 tools/run.py assets.audio.rainfall_verify /tmp/новый-rain-01
-python3 tools/run.py assets.audio.rainfall_verify docs/audio/rain-01
+python3 tools/run.py assets.audio.rainfall_verify docs/audio/rain-01 --require-review
 python3 tools/run.py assets.audio.test_rainfall
+python3 tools/run.py assets.audio.test_rainfall_audition
+python3 tools/run.py assets.audio.rainfall_audition docs/audio/rain-01
 python3 tools/run.py assets.audio.rainfall_review --package /tmp/новый-rain-01 --output /tmp/новый-rain-review --root /абсолютный/checkout --ffmpeg /абсолютный/ffmpeg
 ```
 
@@ -47,4 +49,10 @@ python3 tools/run.py assets.audio.rainfall_review --package /tmp/новый-rain
 Пакет находится за `.gdignore`, отдельно от `assets/game`. Снег, новая музыка, существующий дефект `locked`, переключение звука в игре и код RAIN-02 в этот выпуск не входят.
 
 
-[Фактические проверки и границы](verification/checks.json) · [Независимое декодирование двадцати WAV](verification/independent_decode.json) · [Интервалы локальных процессов](verification/process_intervals.json). Сырые логи сохранены в gzip без изменения байтов; первые локальные отказы Wiki не скрыты. Проверка quality прошла для 350 файлов, Wiki export/typecheck/build и 168 тестов выполнены раздельно. Это историческая проверка исходной базы 0ccafadf. Team Lead передал полное окно для штатного hook и свежей Wiki на e5c573fb; новые результаты будут приложены отдельно, без изменения прежних логов. [Квитанция переноса](verification/transfer-e5c573fb.json).
+[Фактические проверки и границы](verification/checks.json) · [Независимое декодирование двадцати WAV](verification/independent_decode.json) · [Интервалы локальных процессов](verification/process_intervals.json). Сырые логи сохранены в gzip без изменения байтов; первые локальные отказы Wiki не скрыты. Проверка quality прошла для 350 файлов, Wiki export/typecheck/build и 168 тестов выполнены раздельно. Это историческая проверка исходной базы 0ccafadf. Новые результаты e5c573fb сохранены отдельно ниже, без изменения прежних логов. [Квитанция переноса](verification/transfer-e5c573fb.json).
+
+## Проверки после переноса и draft PR
+
+На принятой main `e5c573fb` выполнены полный штатный commit hook и свежая post-commit `pnpm --dir wiki check` для первого head `e69f99279b7fdbce98167130c46115744fd24da5`: quality 374 файла / 0 failed, architecture PASS, Game 54148/0, normal 90/0 и F10 90/0, Wiki export/TypeScript/build и 185/185 тестов. Реальный startup probe подтвердил отдельный userdata; engine-only v2 ограничивал только дочерний Godot. Фазовые снимки файлов и метаданных обычных каталогов дали нулевую дельту, собственный override удалён. [Квитанция](verification/window-01.json) · [Архив сырых логов и снимков](verification/window-01.logs.tar.gz) · [SHA и полный инвентарь архива](verification/window-01-artifacts.json). Follow-up с URL и исправлениями трёх замечаний проверяется теми же штатными gates отдельно; его точный SHA и фактические результаты передаются в [draft PR №112](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/112). Слуховая приёмка остаётся pending.
+
+[Исправления предварительного ревью, старые/новые контроли и подлинное декодирование 600 с](verification/review-fixes/README.md). Полная проверка опубликованного комплекта использует `--require-review`: пять записей обязательны. Для первичного producer без review проверка WAV остаётся отдельным этапом. FLAC проверяется настоящим FFmpeg из закреплённого imageio-ffmpeg либо указанным `--ffmpeg`; ресэмплинг и downmix не выполняются.

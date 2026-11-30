@@ -20,6 +20,7 @@ NAMES = (
     + tuple(f"rain_drip_{i:02d}" for i in range(1, 5))
     + tuple(f"thunder_far_{i:02d}" for i in range(1, 4))
 )
+SOUND_KINDS = {name: "loop" if name in NAMES[:3] else "one_shot" for name in NAMES}
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -60,7 +61,7 @@ def build(output: Path) -> dict[str, Any]:
         "files": [],
     }
     for name in NAMES:
-        loop = name.startswith("rain_open") or name == "rain_sheltered"
+        loop = SOUND_KINDS[name] == "loop"
         if loop:
             data = dsp.rain(
                 name.removeprefix("rain_open_") if name != "rain_sheltered" else "sheltered"

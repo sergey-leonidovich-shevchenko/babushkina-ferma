@@ -1,0 +1,28 @@
+{
+  "file_sha256": "8baad8054f62691fa7ae8313feeba74000d0d5ebc742b8360fa04422bbdcf34c",
+  "decoded_bytes": 115200000,
+  "actual_frames": 28800000,
+  "seconds": 600.0,
+  "pcm_sha256": "a820daf2d0d8498945083756f348b1041f902c1706236b9e437ae3155e6d11b5",
+  "channels": 2,
+  "bits": 16,
+  "sample_rate": 48000,
+  "listening": "pending",
+  "command": [
+    "/Users/sergeyshevchenko/.codex/worktrees/refactor-03-isolated-qa/my farm/tmp/refactor07-quality-venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-macos-x86_64-v7.1",
+    "-v",
+    "error",
+    "-nostdin",
+    "-xerror",
+    "-i",
+    "/Users/sergeyshevchenko/.codex/worktrees/rain-01-weather-audio/my farm/docs/audio/rain-01/review/control_mix_10min.flac",
+    "-map",
+    "0:a:0",
+    "-c:a",
+    "pcm_s16le",
+    "-f",
+    "s16le",
+    "-"
+  ],
+  "manifest_matches_actual_decoded_pcm": true
+}

@@ -14,6 +14,7 @@ import numpy as np
 from tools.assets.audio.rainfall import BASE, write_json
 from tools.assets.audio.rainfall_dsp import RATE, Audio
 from tools.assets.audio.rainfall_pcm import db, read_pcm, write_pcm
+from tools.assets.audio.rainfall_verify import verify
 from tools.common.history import read_git_blob
 
 AUDIT_SHA = "cf3b7d6bcb3dfc843b23e9c55139e95c0b17c74dc4c331f147721f848e8b3bf5"
@@ -109,6 +110,8 @@ def controls(package: Path, output: Path, root: Path, ffmpeg: Path) -> None:
         raise ValueError("Review output must be outside the source checkout")
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
+    # Паспорт не может переназначить тихому дождю чужой WAV через подмену id.
+    verify(package, ffmpeg=ffmpeg)
     output.mkdir(parents=True)
     manifest = json.loads((package / "manifest.json").read_text())
     entries = {x["id"]: x for x in manifest["files"] if x["path"].startswith("integration/")}

@@ -1,0 +1,137 @@
+{
+  "task": "RAIN-01",
+  "started_utc": "2026-11-30T06:19:16.743515+00:00",
+  "base": "e5c573fbe879ebfa764b018ca1a44246fa509a4e",
+  "head_before": "e5c573fbe879ebfa764b018ca1a44246fa509a4e",
+  "phases": {
+    "profile": {
+      "started_utc": "2026-11-30T06:19:20.725832+00:00",
+      "command": [
+        "/Users/sergeyshevchenko/.codex/visualizations/2026/10/14/01a13b7b-c034-7241-a4bc-51cdb4277d60/rain-01-engine-guard-v2/logged-godot",
+        "--headless",
+        "--path",
+        "/Users/sergeyshevchenko/.codex/worktrees/rain-01-weather-audio/my farm",
+        "--script",
+        "res://tmp/rain-01/profile_probe.gd",
+        "--",
+        "Codex-RAIN-01-AUDIT-rain-01-window-01"
+      ],
+      "entry_delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T06:19:22.143999+00:00",
+      "seconds": 1.4175553139939439,
+      "delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "normal_unchanged": true,
+      "log_sha256": "880e3be5b338af4afc81d46dccea19d822f074ca40b86d22de0bff7e49d0d9d8"
+    },
+    "import": {
+      "started_utc": "2026-11-30T06:19:22.153421+00:00",
+      "command": [
+        "/Users/sergeyshevchenko/.codex/visualizations/2026/10/14/01a13b7b-c034-7241-a4bc-51cdb4277d60/rain-01-engine-guard-v2/logged-godot",
+        "--headless",
+        "--path",
+        "/Users/sergeyshevchenko/.codex/worktrees/rain-01-weather-audio/my farm",
+        "--editor",
+        "--quit"
+      ],
+      "entry_delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T06:19:38.006197+00:00",
+      "seconds": 15.851946750015486,
+      "delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "normal_unchanged": true,
+      "log_sha256": "081cc5b1c2a2b351217bae0141956fa1616379f5033dee5632f0349cbad7f5f5"
+    },
+    "hook": {
+      "started_utc": "2026-11-30T06:19:38.015974+00:00",
+      "command": [
+        "/usr/bin/git",
+        "commit",
+        "-m",
+        "RAIN-01: add standalone rain audio package and review recordings"
+      ],
+      "entry_delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T07:36:34.525064+00:00",
+      "seconds": 4616.388818000007,
+      "delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "normal_unchanged": true,
+      "log_sha256": "674c41ef01c240253f025dc6a6be533fb62f3a6adeff9d1f84e48f8b2d4430ad"
+    },
+    "wiki": {
+      "started_utc": "2026-11-30T07:36:34.590405+00:00",
+      "command": [
+        "/Users/sergeyshevchenko/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/private/tmp/ovw-00-pnpm-11.19/node_modules/pnpm/bin/pnpm.cjs",
+        "--dir",
+        "wiki",
+        "check"
+      ],
+      "entry_delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T07:37:28.951412+00:00",
+      "seconds": 54.35920116401394,
+      "delta": {
+        "added": [],
+        "removed": [],
+        "modified": []
+      },
+      "normal_unchanged": true,
+      "log_sha256": "a0f042acaa3eb136b3b5a4f0a5610ff51e74bbaad0f5a7cdfe4959543e1f7e06"
+    }
+  },
+  "status": "local-gates-passed",
+  "listening": "pending",
+  "engine_wrapper": "/Users/sergeyshevchenko/.codex/visualizations/2026/10/14/01a13b7b-c034-7241-a4bc-51cdb4277d60/rain-01-engine-guard-v2/logged-godot",
+  "real_godot": "/Users/sergeyshevchenko/my farm/tools/Godot.app/Contents/MacOS/Godot",
+  "wrapper_sha256": "faf71f383c69012c32c25f27f1fa3b280a4dbee0c7c81f230b17e96fe8ea33c8",
+  "python": "Python 3.11.17",
+  "node": "v24.22.3",
+  "process_check_1": [],
+  "process_check_2": [],
+  "protected_roots": [
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма",
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма- Тайна Лунной долины",
+    "/Users/sergeyshevchenko/Library/Application Support/Бабушкина ферма"
+  ],
+  "startup_profile": "Codex-RAIN-01-AUDIT-rain-01-window-01",
+  "head": "e69f99279b7fdbce98167130c46115744fd24da5",
+  "tree": "ef273baca4ecc911e57194a3c6b5ac3ce62003d1",
+  "override_removed": true,
+  "finished_utc": "2026-11-30T07:37:28.962012+00:00",
+  "final_delta": {
+    "added": [],
+    "removed": [],
+    "modified": []
+  },
+  "final_processes": [],
+  "normal_unchanged": true
+}
