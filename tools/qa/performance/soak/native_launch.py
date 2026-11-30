@@ -46,6 +46,23 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def accepted_stock_blob(reference: str, head: str, path: str, update: JsonObject) -> str:
+    """Bind an allowed source change to its accepted ancestor and exact bytes."""
+    revision = update.get("head")
+    blob = update.get("blob")
+    if (
+        not isinstance(revision, str)
+        or not re.fullmatch(r"[0-9a-f]{40}", revision)
+        or not isinstance(blob, str)
+        or not re.fullmatch(r"[0-9a-f]{40}", blob)
+        or git("merge-base", reference, revision).decode().strip() != reference
+        or git("merge-base", revision, head).decode().strip() != revision
+        or git("rev-parse", f"{revision}:{path}").decode().strip() != blob
+    ):
+        raise ValueError(f"accepted stock source binding differs: {path}")
+    return blob
+
+
 def checked_revision(head: str) -> str:
     if not re.fullmatch(r"[0-9a-f]{40}", head) or git("rev-parse", "HEAD").decode().strip() != head:
         raise ValueError("run the collector from the exact requested Git checkout")
@@ -57,6 +74,9 @@ def checked_revision(head: str) -> str:
         raise ValueError("driver checkout doesn't contain its accepted reference")
     if git("rev-parse", f"{reference}^{{tree}}").decode().strip() != plan["reference_tree"]:
         raise ValueError("reference commit differs from the pinned Git tree")
+    updates = plan.get("accepted_source_updates", {})
+    if "project.godot" in updates or not updates.keys() <= plan["reference_source_blobs"].keys():
+        raise ValueError("accepted source updates must target pinned scripts")
     for path, blob in plan["reference_source_blobs"].items():
         if git("rev-parse", f"{reference}:{path}").decode().strip() != blob:
             raise ValueError(f"reference source binding differs: {path}")
@@ -68,8 +88,14 @@ def checked_revision(head: str) -> str:
                 line for line in after if not line.startswith(ad_hoc)
             ]:
                 raise ValueError("project settings differ beyond the version")
-        elif git("rev-parse", f"{head}:{path}").decode().strip() != blob:
-            raise ValueError(f"stock route input changed: {path}")
+        else:
+            expected = (
+                accepted_stock_blob(reference, head, path, updates[path])
+                if path in updates
+                else blob
+            )
+            if git("rev-parse", f"{head}:{path}").decode().strip() != expected:
+                raise ValueError(f"stock route input changed: {path}")
     return git("rev-parse", f"{head}^{{tree}}").decode().strip()
 
 

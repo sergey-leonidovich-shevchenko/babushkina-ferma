@@ -46,6 +46,12 @@
     "delta_mib": 16,
     "slope_mib_per_minute": 0.3
   },
+  "accepted_source_updates": {
+    "scripts/game_core.gd": {
+      "head": "9398f7305b9b945dc1e5deac740f895fde2323f1",
+      "blob": "0de0c836641e372cf44ec817a28fd14b0135ba9a"
+    }
+  },
   "reference_source_blobs": {
     "project.godot": "c3dc84580b67b024ecdbdf13b6d078608024459d",
     "scripts/core/game_input_router.gd": "068097ec880b88bf424173e78d4326114eb2385d",

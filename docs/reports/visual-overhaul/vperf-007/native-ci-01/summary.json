@@ -1,0 +1,2265 @@
+{
+  "archive_sha256": "9abec3f7ab8bc7d04c7c5abe1b51a0b03ba9d95b24e9cdc03b8dd66438c55e6b",
+  "bytes": 19960487,
+  "foliage": {
+    "native_configuration": {
+      "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "engine": "4.7.1-stable (official)",
+      "engine_build": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+      "renderer": "gl_compatibility"
+    },
+    "origin": "godot-x11-foliage-hot-path",
+    "phases": [
+      {
+        "counts_after": {
+          "atlas_reads": 1,
+          "builds": 1,
+          "materials": 2
+        },
+        "counts_before": {
+          "atlas_reads": 0,
+          "builds": 0,
+          "materials": 0
+        },
+        "delta": {
+          "atlas_reads": 1,
+          "builds": 1,
+          "materials": 2
+        },
+        "end_us": 6538365,
+        "frame_range": [
+          1,
+          12
+        ],
+        "name": "cold-100",
+        "observed_atlas": "-9223372008283175476",
+        "owner": "544873647014",
+        "owner_scale": 1,
+        "start_us": 6179253
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 1,
+          "builds": 1,
+          "materials": 2
+        },
+        "counts_before": {
+          "atlas_reads": 1,
+          "builds": 1,
+          "materials": 2
+        },
+        "delta": {
+          "atlas_reads": 0,
+          "builds": 0,
+          "materials": 0
+        },
+        "end_us": 8945999,
+        "frame_range": [
+          13,
+          132
+        ],
+        "name": "warm-100",
+        "observed_atlas": "-9223372008283175476",
+        "owner": "544873647014",
+        "owner_scale": 1,
+        "start_us": 6538441
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "counts_before": {
+          "atlas_reads": 1,
+          "builds": 1,
+          "materials": 2
+        },
+        "delta": {
+          "atlas_reads": 0,
+          "builds": 1,
+          "materials": 2
+        },
+        "end_us": 9192049,
+        "frame_range": [
+          133,
+          144
+        ],
+        "name": "scale-120",
+        "observed_atlas": "-9223372008283175476",
+        "owner": "544873647014",
+        "owner_scale": 2,
+        "start_us": 8946122
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "counts_before": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "delta": {
+          "atlas_reads": 0,
+          "builds": 0,
+          "materials": 0
+        },
+        "end_us": 11650468,
+        "frame_range": [
+          145,
+          264
+        ],
+        "name": "warm-120",
+        "observed_atlas": "-9223372008283175476",
+        "owner": "544873647014",
+        "owner_scale": 2,
+        "start_us": 9192239
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "counts_before": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "delta": {
+          "atlas_reads": 0,
+          "builds": 0,
+          "materials": 0
+        },
+        "end_us": 12031666,
+        "frame_range": [
+          265,
+          276
+        ],
+        "name": "enter-house",
+        "observed_atlas": "-9223372008283175476",
+        "owner": "544873647014",
+        "owner_scale": 2,
+        "start_us": 11650575
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "counts_before": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "delta": {
+          "atlas_reads": 0,
+          "builds": 0,
+          "materials": 0
+        },
+        "end_us": 12344764,
+        "frame_range": [
+          277,
+          288
+        ],
+        "name": "leave-house",
+        "observed_atlas": "-9223372008283175476",
+        "owner": "544873647014",
+        "owner_scale": 2,
+        "start_us": 12031833
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 2,
+          "builds": 3,
+          "materials": 6
+        },
+        "counts_before": {
+          "atlas_reads": 1,
+          "builds": 2,
+          "materials": 4
+        },
+        "delta": {
+          "atlas_reads": 1,
+          "builds": 1,
+          "materials": 2
+        },
+        "end_us": 12518695,
+        "frame_range": [
+          289,
+          296
+        ],
+        "name": "replacement-cold",
+        "observed_atlas": "-9223371577679149610",
+        "owner": "544873647014",
+        "owner_scale": 2,
+        "start_us": 12344917
+      },
+      {
+        "counts_after": {
+          "atlas_reads": 2,
+          "builds": 4,
+          "materials": 8
+        },
+        "counts_before": {
+          "atlas_reads": 2,
+          "builds": 3,
+          "materials": 6
+        },
+        "delta": {
+          "atlas_reads": 0,
+          "builds": 1,
+          "materials": 2
+        },
+        "end_us": 12687727,
+        "frame_range": [
+          297,
+          304
+        ],
+        "name": "replacement-warm",
+        "observed_atlas": "-9223371577679149610",
+        "owner": "544873647014",
+        "owner_scale": 2,
+        "start_us": 12518872
+      }
+    ],
+    "processed_frames": 304,
+    "profile": "Codex-VPERF-007-foliage-vperf-007-foliage.aE582F",
+    "source": "70b28a7443171c5439e26c432c1322fef6ab3047"
+  },
+  "git_basis": {
+    "base": "ec0911a379805adf096840d6206f5161e8390393",
+    "head": "70b28a7443171c5439e26c432c1322fef6ab3047",
+    "tree": "b47d5de98030e27c8f6bc559817bf37f6327abda"
+  },
+  "route": {
+    "gpu_time_ms": null,
+    "presentation": [
+      "X11",
+      "opengl3",
+      "llvmpipe (LLVM 20.1.2, 256 bits)",
+      null,
+      0
+    ],
+    "reference_minus_candidate": {
+      "long-cycle": {
+        "draw_calls_p50": 0.0,
+        "frame_interval_ms": {
+          "max": -3.830999999999989,
+          "p50": -0.3150000000000013,
+          "p95": -0.3780000000000001,
+          "p99": -0.4407999999999923
+        },
+        "gpu_time_ms": null,
+        "mean_cpu_cores": 0.018532453065290166,
+        "rss_peak_bytes": 21090304
+      },
+      "repeat-1": {
+        "draw_calls_p50": 0.0,
+        "frame_interval_ms": {
+          "max": 1.475999999999999,
+          "p50": -0.006999999999997897,
+          "p95": -0.14639999999999986,
+          "p99": 0.03752000000000422
+        },
+        "gpu_time_ms": null,
+        "mean_cpu_cores": -0.005610557414208017,
+        "rss_peak_bytes": -1851392
+      },
+      "repeat-2": {
+        "draw_calls_p50": 0.0,
+        "frame_interval_ms": {
+          "max": -2.1950000000000074,
+          "p50": 0.009000000000000341,
+          "p95": -0.14750000000000085,
+          "p99": -0.16201999999999828
+        },
+        "gpu_time_ms": null,
+        "mean_cpu_cores": 0.0025775304644883867,
+        "rss_peak_bytes": -2318336
+      },
+      "repeat-3": {
+        "draw_calls_p50": 0.0,
+        "frame_interval_ms": {
+          "max": -1.8840000000000003,
+          "p50": 0.07049999999999912,
+          "p95": 0.09379999999999811,
+          "p99": 0.07086999999999932
+        },
+        "gpu_time_ms": null,
+        "mean_cpu_cores": -0.009494084598302699,
+        "rss_peak_bytes": -2433024
+      }
+    },
+    "runs": {
+      "long-cycle": {
+        "candidate": {
+          "draw_calls": {
+            "max": 497.0,
+            "p50": 177.0,
+            "p95": 240.0,
+            "p99": 243.0
+          },
+          "engine_physics_ms": {
+            "max": 4.133,
+            "p50": 3.112,
+            "p95": 3.507,
+            "p99": 3.854
+          },
+          "engine_process_ms": {
+            "max": 263.396,
+            "p50": 18.845,
+            "p95": 20.935,
+            "p99": 21.884
+          },
+          "engine_static_bytes_max": 147002872.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 78.963,
+            "p50": 20.082,
+            "p95": 22.989,
+            "p99": 23.833839999999995
+          },
+          "gpu_time_ms": null,
+          "interval_count": 29280,
+          "intervals_over_33_4_ms": 2,
+          "late_fraction": 6.830601092896175e-05,
+          "loops": 39,
+          "maintenance_cycles": 19,
+          "observer_buffer_bytes": 22176000,
+          "process": {
+            "mean_cpu_cores": 2.4859925021429032,
+            "rss_bytes": {
+              "first": 1067462656,
+              "last": 1065754624,
+              "max": 1067462656
+            },
+            "sample_count": 120,
+            "sampled_wall_s": 595.062132619,
+            "system_cpu_s": 17.78,
+            "user_cpu_s": 1461.54
+          },
+          "sample_wall_s": 599.998164,
+          "simulation": {
+            "final_weather": "wind",
+            "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b"
+          }
+        },
+        "reference": {
+          "draw_calls": {
+            "max": 497.0,
+            "p50": 177.0,
+            "p95": 240.0,
+            "p99": 243.0
+          },
+          "engine_physics_ms": {
+            "max": 8.704,
+            "p50": 3.098,
+            "p95": 3.52,
+            "p99": 4.046
+          },
+          "engine_process_ms": {
+            "max": 263.121,
+            "p50": 18.468,
+            "p95": 20.301,
+            "p99": 21.993
+          },
+          "engine_static_bytes_max": 146929624.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 75.132,
+            "p50": 19.767,
+            "p95": 22.611,
+            "p99": 23.393040000000003
+          },
+          "gpu_time_ms": null,
+          "interval_count": 29799,
+          "intervals_over_33_4_ms": 2,
+          "late_fraction": 6.711634618611363e-05,
+          "loops": 39,
+          "maintenance_cycles": 19,
+          "observer_buffer_bytes": 22176000,
+          "process": {
+            "mean_cpu_cores": 2.5045249552081934,
+            "rss_bytes": {
+              "first": 1085407232,
+              "last": 1088552960,
+              "max": 1088552960
+            },
+            "sample_count": 120,
+            "sampled_wall_s": 595.062946728,
+            "system_cpu_s": 15.82,
+            "user_cpu_s": 1474.53
+          },
+          "sample_wall_s": 600.004732,
+          "simulation": {
+            "final_weather": "wind",
+            "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b"
+          }
+        }
+      },
+      "repeat-1": {
+        "candidate": {
+          "draw_calls": {
+            "max": 250.0,
+            "p50": 183.0,
+            "p95": 244.0,
+            "p99": 247.0
+          },
+          "engine_physics_ms": {
+            "max": 5.278,
+            "p50": 3.097,
+            "p95": 4.337,
+            "p99": 5.278
+          },
+          "engine_process_ms": {
+            "max": 263.334,
+            "p50": 19.139,
+            "p95": 74.178,
+            "p99": 263.334
+          },
+          "engine_static_bytes_max": 144715974.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 76.92,
+            "p50": 20.205,
+            "p95": 23.1926,
+            "p99": 24.00116
+          },
+          "gpu_time_ms": null,
+          "interval_count": 1453,
+          "intervals_over_33_4_ms": 1,
+          "late_fraction": 0.0006882312456985547,
+          "loops": 1,
+          "maintenance_cycles": 0,
+          "observer_buffer_bytes": 20260800,
+          "process": {
+            "mean_cpu_cores": 2.52627386668262,
+            "rss_bytes": {
+              "first": 1067810816,
+              "last": 1067810816,
+              "max": 1067810816
+            },
+            "sample_count": 6,
+            "sampled_wall_s": 25.001248215,
+            "system_cpu_s": 0.67,
+            "user_cpu_s": 62.49
+          },
+          "sample_wall_s": 30.0122,
+          "simulation": {
+            "final_weather": "clear",
+            "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+          }
+        },
+        "reference": {
+          "draw_calls": {
+            "max": 250.0,
+            "p50": 183.0,
+            "p95": 245.0,
+            "p99": 247.0
+          },
+          "engine_physics_ms": {
+            "max": 4.42,
+            "p50": 3.108,
+            "p95": 4.294,
+            "p99": 4.42
+          },
+          "engine_process_ms": {
+            "max": 262.997,
+            "p50": 19.418,
+            "p95": 73.347,
+            "p99": 262.997
+          },
+          "engine_static_bytes_max": 144642726.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 78.396,
+            "p50": 20.198,
+            "p95": 23.0462,
+            "p99": 24.038680000000003
+          },
+          "gpu_time_ms": null,
+          "interval_count": 1453,
+          "intervals_over_33_4_ms": 1,
+          "late_fraction": 0.0006882312456985547,
+          "loops": 1,
+          "maintenance_cycles": 0,
+          "observer_buffer_bytes": 20260800,
+          "process": {
+            "mean_cpu_cores": 2.520663309268412,
+            "rss_bytes": {
+              "first": 1065959424,
+              "last": 1065959424,
+              "max": 1065959424
+            },
+            "sample_count": 6,
+            "sampled_wall_s": 25.001355702,
+            "system_cpu_s": 0.59,
+            "user_cpu_s": 62.43
+          },
+          "sample_wall_s": 30.016921,
+          "simulation": {
+            "final_weather": "clear",
+            "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+          }
+        }
+      },
+      "repeat-2": {
+        "candidate": {
+          "draw_calls": {
+            "max": 250.0,
+            "p50": 183.0,
+            "p95": 244.0,
+            "p99": 247.0
+          },
+          "engine_physics_ms": {
+            "max": 4.441,
+            "p50": 3.059,
+            "p95": 4.303,
+            "p99": 4.441
+          },
+          "engine_process_ms": {
+            "max": 263.784,
+            "p50": 19.06,
+            "p95": 75.134,
+            "p99": 263.784
+          },
+          "engine_static_bytes_max": 144715974.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 77.87,
+            "p50": 20.154,
+            "p95": 23.1036,
+            "p99": 23.88202
+          },
+          "gpu_time_ms": null,
+          "interval_count": 1455,
+          "intervals_over_33_4_ms": 1,
+          "late_fraction": 0.0006872852233676976,
+          "loops": 1,
+          "maintenance_cycles": 0,
+          "observer_buffer_bytes": 20260800,
+          "process": {
+            "mean_cpu_cores": 2.5297638009338543,
+            "rss_bytes": {
+              "first": 1067302912,
+              "last": 1067433984,
+              "max": 1067433984
+            },
+            "sample_count": 6,
+            "sampled_wall_s": 25.006287139,
+            "system_cpu_s": 0.58,
+            "user_cpu_s": 62.68
+          },
+          "sample_wall_s": 30.014775,
+          "simulation": {
+            "final_weather": "clear",
+            "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+          }
+        },
+        "reference": {
+          "draw_calls": {
+            "max": 250.0,
+            "p50": 183.0,
+            "p95": 244.0,
+            "p99": 247.0
+          },
+          "engine_physics_ms": {
+            "max": 4.59,
+            "p50": 3.069,
+            "p95": 4.126,
+            "p99": 4.59
+          },
+          "engine_process_ms": {
+            "max": 262.94,
+            "p50": 18.878,
+            "p95": 73.073,
+            "p99": 262.94
+          },
+          "engine_static_bytes_max": 144642726.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 75.675,
+            "p50": 20.163,
+            "p95": 22.9561,
+            "p99": 23.720000000000002
+          },
+          "gpu_time_ms": null,
+          "interval_count": 1459,
+          "intervals_over_33_4_ms": 1,
+          "late_fraction": 0.0006854009595613434,
+          "loops": 1,
+          "maintenance_cycles": 0,
+          "observer_buffer_bytes": 20260800,
+          "process": {
+            "mean_cpu_cores": 2.5323413313983427,
+            "rss_bytes": {
+              "first": 1064984576,
+              "last": 1065115648,
+              "max": 1065115648
+            },
+            "sample_count": 6,
+            "sampled_wall_s": 25.004528108,
+            "system_cpu_s": 0.72,
+            "user_cpu_s": 62.6
+          },
+          "sample_wall_s": 30.008717,
+          "simulation": {
+            "final_weather": "clear",
+            "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+          }
+        }
+      },
+      "repeat-3": {
+        "candidate": {
+          "draw_calls": {
+            "max": 250.0,
+            "p50": 183.0,
+            "p95": 244.04999999999995,
+            "p99": 247.0
+          },
+          "engine_physics_ms": {
+            "max": 4.632,
+            "p50": 3.121,
+            "p95": 3.985,
+            "p99": 4.632
+          },
+          "engine_process_ms": {
+            "max": 263.928,
+            "p50": 19.236,
+            "p95": 73.606,
+            "p99": 263.928
+          },
+          "engine_static_bytes_max": 144715974.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 78.878,
+            "p50": 20.110500000000002,
+            "p95": 22.9303,
+            "p99": 23.66448
+          },
+          "gpu_time_ms": null,
+          "interval_count": 1460,
+          "intervals_over_33_4_ms": 1,
+          "late_fraction": 0.0006849315068493151,
+          "loops": 1,
+          "maintenance_cycles": 0,
+          "observer_buffer_bytes": 20260800,
+          "process": {
+            "mean_cpu_cores": 2.5338716318333243,
+            "rss_bytes": {
+              "first": 1067892736,
+              "last": 1067892736,
+              "max": 1067892736
+            },
+            "sample_count": 6,
+            "sampled_wall_s": 25.001266522,
+            "system_cpu_s": 0.61,
+            "user_cpu_s": 62.74
+          },
+          "sample_wall_s": 29.998773,
+          "simulation": {
+            "final_weather": "clear",
+            "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+          }
+        },
+        "reference": {
+          "draw_calls": {
+            "max": 250.0,
+            "p50": 183.0,
+            "p95": 245.0,
+            "p99": 247.0
+          },
+          "engine_physics_ms": {
+            "max": 5.504,
+            "p50": 3.089,
+            "p95": 4.62,
+            "p99": 5.504
+          },
+          "engine_process_ms": {
+            "max": 263.125,
+            "p50": 18.604999999999997,
+            "p95": 74.112,
+            "p99": 263.125
+          },
+          "engine_static_bytes_max": 144642726.0,
+          "engine_texture_bytes_max": 634028110.0,
+          "frame_interval_ms": {
+            "max": 76.994,
+            "p50": 20.181,
+            "p95": 23.024099999999997,
+            "p99": 23.73535
+          },
+          "gpu_time_ms": null,
+          "interval_count": 1454,
+          "intervals_over_33_4_ms": 1,
+          "late_fraction": 0.000687757909215956,
+          "loops": 1,
+          "maintenance_cycles": 0,
+          "observer_buffer_bytes": 20260800,
+          "process": {
+            "mean_cpu_cores": 2.5243775472350216,
+            "rss_bytes": {
+              "first": 1065459712,
+              "last": 1065459712,
+              "max": 1065459712
+            },
+            "sample_count": 6,
+            "sampled_wall_s": 25.004183732,
+            "system_cpu_s": 0.66,
+            "user_cpu_s": 62.46
+          },
+          "sample_wall_s": 29.992915,
+          "simulation": {
+            "final_weather": "clear",
+            "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+            "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+            "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+          }
+        }
+      }
+    },
+    "short_median_p95_delta_ms": -0.14639999999999986,
+    "source": {
+      "commands_sha256": "7b3027e7fd0172ac33914873d74e7eb7358cf3cc9d44bd2d33f506eab5e279ca",
+      "complete": true,
+      "engine_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+      "engine_version": "4.7.1.stable.official.a13da4feb",
+      "export_paths": [
+        "project.godot",
+        "VERSION",
+        "main.tscn",
+        "assets",
+        "scripts",
+        "tools/qa",
+        "docs/.gdignore",
+        "docs/reports/visual-overhaul/vbase-003/camera-points.json",
+        "docs/reports/visual-overhaul/vbase-001/native/run-1/native.json"
+      ],
+      "host": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "logical_cpu_count": 4,
+        "machine": "x86_64",
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "ram_bytes": 16464277504
+      },
+      "mode": "all-passes-enabled",
+      "producer_sha256": "ae32c1ec4fcbda99566848b4a35a80b9cec612c30156a13db53ab4fda7ca419d",
+      "receipts": {
+        "candidate/import.txt": "caf2d1b27ad4ea7a6051ce662527bb72432a5d13c32af3f33381824e4d58bad0",
+        "long-cycle/candidate/identity.json": "6a3354988c05df406a1d8a859af69d875899a6f239c2febbe0c3cb47dde69904",
+        "long-cycle/reference/identity.json": "dfab32beabe5a51e11617441e9414e609dd0e1199dd7182f799b2f53edc1effc",
+        "reference/import.txt": "56f147f0d049d833603502c403cc5f660eff65598bdbfef86607dc0f1163f7a2",
+        "repeat-1/candidate/identity.json": "7df0103105b4ad5e570a01555b03fb327ccf0b5ca297eeca26f509ae1543c8aa",
+        "repeat-1/reference/identity.json": "95ebbea95e94a072fb7138a98e095e8de1dacfc0f489486aa5eef99862599640",
+        "repeat-2/candidate/identity.json": "748d48fb5d7af0fb51805c74c3be65aa44122b64172ca62f91e146c3530e2dca",
+        "repeat-2/reference/identity.json": "eeed718fe72b7377fe19294d4f5fe5a4be4502300c3e447781d512470da23d50",
+        "repeat-3/candidate/identity.json": "30243e38a69fdf77a7fa28806594b8c7313a0462f9000c0b637a19631d322dbb",
+        "repeat-3/reference/identity.json": "e5ddeda1e48b311ab13f572ceffc6fb62522900a9734e1c0d9abda0af23ee7f8"
+      },
+      "revisions": {
+        "candidate": {
+          "head": "70b28a7443171c5439e26c432c1322fef6ab3047",
+          "tree": "b47d5de98030e27c8f6bc559817bf37f6327abda"
+        },
+        "reference": {
+          "head": "ec0911a379805adf096840d6206f5161e8390393",
+          "tree": "b3eab5b1a23a6633e9bdc38feda2d613cc99d04d"
+        }
+      },
+      "route_sha256": "c5b7bcce7d7ac9c284ab5b902e3c8447fd54b1a100af3cad565b8a75002a0727",
+      "runner": [
+        "46290240658",
+        "1"
+      ],
+      "schedule": [
+        [
+          "repeat-1",
+          "reference",
+          30
+        ],
+        [
+          "repeat-1",
+          "candidate",
+          30
+        ],
+        [
+          "repeat-2",
+          "candidate",
+          30
+        ],
+        [
+          "repeat-2",
+          "reference",
+          30
+        ],
+        [
+          "repeat-3",
+          "reference",
+          30
+        ],
+        [
+          "repeat-3",
+          "candidate",
+          30
+        ],
+        [
+          "long-cycle",
+          "candidate",
+          600
+        ],
+        [
+          "long-cycle",
+          "reference",
+          600
+        ]
+      ]
+    }
+  },
+  "run_id": 46290240658,
+  "storage": {
+    "launches": {
+      "baseline/cabinet": {
+        "diagnostic": {
+          "codec_internal_calls": null,
+          "phases": {
+            "back-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "burst-a": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "next-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-draw/canvas_texture": 1,
+                "detail-draw/preview_load": 1
+              },
+              "events": 2
+            },
+            "open-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-draw/canvas_texture": 1,
+                "detail-draw/preview_load": 1,
+                "slot-draw/atlas_page_load": 1,
+                "slot-draw/atlas_region": 41,
+                "slot-draw/canvas_texture": 1
+              },
+              "events": 45
+            },
+            "reopen-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            }
+          },
+          "pixels": {
+            "back-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-15.png",
+              "frame": 15,
+              "item": "pirate_cutlass",
+              "operation": 3,
+              "window": 1
+            },
+            "burst-a": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-20.png",
+              "frame": 20,
+              "item": "pirate_cutlass",
+              "operation": 5,
+              "window": 1
+            },
+            "next-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  732,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  724,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-10.png",
+              "frame": 10,
+              "item": "crystal_ring",
+              "operation": 2,
+              "window": 1
+            },
+            "open-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-5.png",
+              "frame": 5,
+              "item": "pirate_cutlass",
+              "operation": 1,
+              "window": 1
+            },
+            "reopen-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-25.png",
+              "frame": 25,
+              "item": "pirate_cutlass",
+              "operation": 7,
+              "window": 2
+            }
+          },
+          "presentation": {
+            "reduced_motion": true,
+            "transition_ratio": 0.0,
+            "verified_frames": 25
+          }
+        },
+        "environment": {
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "camera": [
+            0.0,
+            6.0
+          ],
+          "engine": "4.7.1-stable (official)",
+          "engine_build": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+          "renderer": "gl_compatibility",
+          "window_size": [
+            1152,
+            648
+          ]
+        },
+        "mode": "baseline",
+        "profile": "Codex-VPERF-007-17f2c0b0019f47759a48885d61909f3e",
+        "results": [
+          {
+            "item": "pirate_cutlass",
+            "label": "open-cold",
+            "seq": 1,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "crystal_ring",
+            "label": "next-cold",
+            "seq": 2,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "pirate_cutlass",
+            "label": "back-warm",
+            "seq": 3,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "crystal_ring",
+            "label": "burst-b",
+            "seq": 4,
+            "status": "superseded",
+            "window": 1
+          },
+          {
+            "item": "pirate_cutlass",
+            "label": "burst-a",
+            "seq": 5,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "",
+            "label": "close",
+            "seq": 6,
+            "status": "closed",
+            "window": 1
+          },
+          {
+            "item": "pirate_cutlass",
+            "label": "reopen-warm",
+            "seq": 7,
+            "status": "measured",
+            "window": 2
+          }
+        ],
+        "revision": "ec0911a379805adf096840d6206f5161e8390393",
+        "run_id": "17f2c0b0019f47759a48885d61909f3e",
+        "storage": "cabinet",
+        "tree": "b3eab5b1a23a6633e9bdc38feda2d613cc99d04d"
+      },
+      "baseline/chest": {
+        "diagnostic": {
+          "codec_internal_calls": null,
+          "phases": {
+            "back-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "burst-a": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "next-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-draw/canvas_texture": 1,
+                "detail-draw/preview_load": 1
+              },
+              "events": 2
+            },
+            "open-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-draw/canvas_texture": 1,
+                "detail-draw/preview_load": 1,
+                "slot-draw/atlas_page_load": 1,
+                "slot-draw/atlas_region": 8,
+                "slot-draw/canvas_texture": 1
+              },
+              "events": 12
+            },
+            "reopen-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            }
+          },
+          "pixels": {
+            "back-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-15.png",
+              "frame": 15,
+              "item": "seeds",
+              "operation": 3,
+              "window": 1
+            },
+            "burst-a": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-20.png",
+              "frame": 20,
+              "item": "seeds",
+              "operation": 5,
+              "window": 1
+            },
+            "next-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  112,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  104,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-10.png",
+              "frame": 10,
+              "item": "pickaxe",
+              "operation": 2,
+              "window": 1
+            },
+            "open-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-5.png",
+              "frame": 5,
+              "item": "seeds",
+              "operation": 1,
+              "window": 1
+            },
+            "reopen-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-25.png",
+              "frame": 25,
+              "item": "seeds",
+              "operation": 7,
+              "window": 2
+            }
+          },
+          "presentation": {
+            "reduced_motion": true,
+            "transition_ratio": 0.0,
+            "verified_frames": 25
+          }
+        },
+        "environment": {
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "camera": [
+            0.0,
+            6.0
+          ],
+          "engine": "4.7.1-stable (official)",
+          "engine_build": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+          "renderer": "gl_compatibility",
+          "window_size": [
+            1152,
+            648
+          ]
+        },
+        "mode": "baseline",
+        "profile": "Codex-VPERF-007-3f2ff61528554cc69cfd364e6e389274",
+        "results": [
+          {
+            "item": "seeds",
+            "label": "open-cold",
+            "seq": 1,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "pickaxe",
+            "label": "next-cold",
+            "seq": 2,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "seeds",
+            "label": "back-warm",
+            "seq": 3,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "pickaxe",
+            "label": "burst-b",
+            "seq": 4,
+            "status": "superseded",
+            "window": 1
+          },
+          {
+            "item": "seeds",
+            "label": "burst-a",
+            "seq": 5,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "",
+            "label": "close",
+            "seq": 6,
+            "status": "closed",
+            "window": 1
+          },
+          {
+            "item": "seeds",
+            "label": "reopen-warm",
+            "seq": 7,
+            "status": "measured",
+            "window": 2
+          }
+        ],
+        "revision": "ec0911a379805adf096840d6206f5161e8390393",
+        "run_id": "3f2ff61528554cc69cfd364e6e389274",
+        "storage": "chest",
+        "tree": "b3eab5b1a23a6633e9bdc38feda2d613cc99d04d"
+      },
+      "candidate/cabinet": {
+        "diagnostic": {
+          "codec_internal_calls": null,
+          "phases": {
+            "back-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "burst-a": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "next-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-update/canvas_texture": 1,
+                "detail-update/preview_load": 1
+              },
+              "events": 2
+            },
+            "open-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-update/canvas_texture": 1,
+                "detail-update/preview_load": 1,
+                "slot-draw/atlas_page_load": 1,
+                "slot-draw/atlas_region": 41,
+                "slot-draw/canvas_texture": 1
+              },
+              "events": 45
+            },
+            "reopen-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            }
+          },
+          "pixels": {
+            "back-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-15.png",
+              "frame": 15,
+              "item": "pirate_cutlass",
+              "operation": 3,
+              "window": 1
+            },
+            "burst-a": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-20.png",
+              "frame": 20,
+              "item": "pirate_cutlass",
+              "operation": 5,
+              "window": 1
+            },
+            "next-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  732,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  724,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-10.png",
+              "frame": 10,
+              "item": "crystal_ring",
+              "operation": 2,
+              "window": 1
+            },
+            "open-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-5.png",
+              "frame": 5,
+              "item": "pirate_cutlass",
+              "operation": 1,
+              "window": 1
+            },
+            "reopen-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  670,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  662,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-25.png",
+              "frame": 25,
+              "item": "pirate_cutlass",
+              "operation": 7,
+              "window": 2
+            }
+          },
+          "presentation": {
+            "reduced_motion": true,
+            "transition_ratio": 0.0,
+            "verified_frames": 25
+          }
+        },
+        "environment": {
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "camera": [
+            0.0,
+            6.0
+          ],
+          "engine": "4.7.1-stable (official)",
+          "engine_build": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+          "renderer": "gl_compatibility",
+          "window_size": [
+            1152,
+            648
+          ]
+        },
+        "mode": "candidate",
+        "profile": "Codex-VPERF-007-7b7386d54b1a4733a617565a6e4936d6",
+        "results": [
+          {
+            "item": "pirate_cutlass",
+            "label": "open-cold",
+            "seq": 1,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "crystal_ring",
+            "label": "next-cold",
+            "seq": 2,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "pirate_cutlass",
+            "label": "back-warm",
+            "seq": 3,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "crystal_ring",
+            "label": "burst-b",
+            "seq": 4,
+            "status": "superseded",
+            "window": 1
+          },
+          {
+            "item": "pirate_cutlass",
+            "label": "burst-a",
+            "seq": 5,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "",
+            "label": "close",
+            "seq": 6,
+            "status": "closed",
+            "window": 1
+          },
+          {
+            "item": "pirate_cutlass",
+            "label": "reopen-warm",
+            "seq": 7,
+            "status": "measured",
+            "window": 2
+          }
+        ],
+        "revision": "70b28a7443171c5439e26c432c1322fef6ab3047",
+        "run_id": "7b7386d54b1a4733a617565a6e4936d6",
+        "storage": "cabinet",
+        "tree": "b47d5de98030e27c8f6bc559817bf37f6327abda"
+      },
+      "candidate/chest": {
+        "diagnostic": {
+          "codec_internal_calls": null,
+          "phases": {
+            "back-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "burst-a": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            },
+            "next-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-update/canvas_texture": 1,
+                "detail-update/preview_load": 1
+              },
+              "events": 2
+            },
+            "open-cold": {
+              "cache": "cold",
+              "calls": {
+                "detail-update/canvas_texture": 1,
+                "detail-update/preview_load": 1,
+                "slot-draw/atlas_page_load": 1,
+                "slot-draw/atlas_region": 8,
+                "slot-draw/canvas_texture": 1
+              },
+              "events": 12
+            },
+            "reopen-warm": {
+              "cache": "warm",
+              "calls": {},
+              "events": 0
+            }
+          },
+          "pixels": {
+            "back-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-15.png",
+              "frame": 15,
+              "item": "seeds",
+              "operation": 3,
+              "window": 1
+            },
+            "burst-a": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-20.png",
+              "frame": 20,
+              "item": "seeds",
+              "operation": 5,
+              "window": 1
+            },
+            "next-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  112,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  104,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-10.png",
+              "frame": 10,
+              "item": "pickaxe",
+              "operation": 2,
+              "window": 1
+            },
+            "open-cold": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-5.png",
+              "frame": 5,
+              "item": "seeds",
+              "operation": 1,
+              "window": 1
+            },
+            "reopen-warm": {
+              "boxes": {
+                "card-details": [
+                  394,
+                  374,
+                  224,
+                  94
+                ],
+                "card-title": [
+                  394,
+                  208,
+                  224,
+                  48
+                ],
+                "large-preview": [
+                  446,
+                  262,
+                  120,
+                  104
+                ],
+                "slot": [
+                  52,
+                  227,
+                  40,
+                  40
+                ],
+                "slot-focus": [
+                  44,
+                  237,
+                  2,
+                  12
+                ]
+              },
+              "file": "frame-25.png",
+              "frame": 25,
+              "item": "seeds",
+              "operation": 7,
+              "window": 2
+            }
+          },
+          "presentation": {
+            "reduced_motion": true,
+            "transition_ratio": 0.0,
+            "verified_frames": 25
+          }
+        },
+        "environment": {
+          "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+          "camera": [
+            0.0,
+            6.0
+          ],
+          "engine": "4.7.1-stable (official)",
+          "engine_build": "a13da4feb8d8aefc283c3763d33a2f170a18d541",
+          "renderer": "gl_compatibility",
+          "window_size": [
+            1152,
+            648
+          ]
+        },
+        "mode": "candidate",
+        "profile": "Codex-VPERF-007-ef65e249c6b14b3ba7e9cf5a612a62cf",
+        "results": [
+          {
+            "item": "seeds",
+            "label": "open-cold",
+            "seq": 1,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "pickaxe",
+            "label": "next-cold",
+            "seq": 2,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "seeds",
+            "label": "back-warm",
+            "seq": 3,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "pickaxe",
+            "label": "burst-b",
+            "seq": 4,
+            "status": "superseded",
+            "window": 1
+          },
+          {
+            "item": "seeds",
+            "label": "burst-a",
+            "seq": 5,
+            "status": "measured",
+            "window": 1
+          },
+          {
+            "item": "",
+            "label": "close",
+            "seq": 6,
+            "status": "closed",
+            "window": 1
+          },
+          {
+            "item": "seeds",
+            "label": "reopen-warm",
+            "seq": 7,
+            "status": "measured",
+            "window": 2
+          }
+        ],
+        "revision": "70b28a7443171c5439e26c432c1322fef6ab3047",
+        "run_id": "ef65e249c6b14b3ba7e9cf5a612a62cf",
+        "storage": "chest",
+        "tree": "b47d5de98030e27c8f6bc559817bf37f6327abda"
+      }
+    },
+    "matched_pixel_crops": {
+      "cabinet": {
+        "back-warm": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "burst-a": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "next-cold": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "open-cold": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "reopen-warm": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ]
+      },
+      "chest": {
+        "back-warm": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "burst-a": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "next-cold": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "open-cold": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ],
+        "reopen-warm": [
+          "slot",
+          "slot-focus",
+          "card-title",
+          "card-details",
+          "large-preview"
+        ]
+      }
+    },
+    "origin": "godot-x11-probe"
+  },
+  "storage_input_to_presentation_us": {
+    "baseline/cabinet": {
+      "back-warm": {
+        "detail_preview": 20513,
+        "slot_thumbnail": 20513
+      },
+      "burst-a": {
+        "detail_preview": 21016,
+        "slot_thumbnail": 21016
+      },
+      "next-cold": {
+        "detail_preview": 21549,
+        "slot_thumbnail": 21549
+      },
+      "open-cold": {
+        "detail_preview": 60826,
+        "slot_thumbnail": 60826
+      },
+      "reopen-warm": {
+        "detail_preview": 21161,
+        "slot_thumbnail": 21161
+      }
+    },
+    "baseline/chest": {
+      "back-warm": {
+        "detail_preview": 18315,
+        "slot_thumbnail": 18315
+      },
+      "burst-a": {
+        "detail_preview": 18175,
+        "slot_thumbnail": 18175
+      },
+      "next-cold": {
+        "detail_preview": 20804,
+        "slot_thumbnail": 20804
+      },
+      "open-cold": {
+        "detail_preview": 50547,
+        "slot_thumbnail": 50547
+      },
+      "reopen-warm": {
+        "detail_preview": 17892,
+        "slot_thumbnail": 17892
+      }
+    },
+    "candidate/cabinet": {
+      "back-warm": {
+        "detail_preview": 20742,
+        "slot_thumbnail": 20742
+      },
+      "burst-a": {
+        "detail_preview": 20518,
+        "slot_thumbnail": 20518
+      },
+      "next-cold": {
+        "detail_preview": 21695,
+        "slot_thumbnail": 21695
+      },
+      "open-cold": {
+        "detail_preview": 59838,
+        "slot_thumbnail": 59838
+      },
+      "reopen-warm": {
+        "detail_preview": 20718,
+        "slot_thumbnail": 20718
+      }
+    },
+    "candidate/chest": {
+      "back-warm": {
+        "detail_preview": 18917,
+        "slot_thumbnail": 18917
+      },
+      "burst-a": {
+        "detail_preview": 19177,
+        "slot_thumbnail": 19177
+      },
+      "next-cold": {
+        "detail_preview": 20001,
+        "slot_thumbnail": 20001
+      },
+      "open-cold": {
+        "detail_preview": 51949,
+        "slot_thumbnail": 51949
+      },
+      "reopen-warm": {
+        "detail_preview": 18211,
+        "slot_thumbnail": 18211
+      }
+    }
+  }
+}

@@ -15,8 +15,10 @@ from tools.qa.performance.soak.native_launch import (
     GODOT_SHA256,
     GODOT_VERSION,
     PATCH,
+    PLAN,
     PROFILE,
     SLOT_NAMES,
+    checked_revision,
     git,
     sha256,
 )
@@ -32,6 +34,73 @@ PATHS = {"first-overworld": [[576.0, 500.0]], "home-return": [[576.0, 500.0]]}
 
 def write(path: Path, value: JsonObject) -> None:
     path.write_text(json.dumps(value), encoding="utf-8")
+
+
+class StockSourceBindingTests(TestCase):
+    def test_source_update_requires_accepted_ancestry_and_exact_blob(self) -> None:
+        with (
+            TemporaryDirectory() as folder,
+            patch("tools.qa.performance.soak.native_launch.ROOT", Path(folder)),
+        ):
+            root = Path(folder)
+            source = "scripts/game_core.gd"
+            other = "scripts/route_input.gd"
+            (root / "scripts").mkdir()
+            (root / source).write_text("original source\n", encoding="utf-8")
+            (root / other).write_text("original input\n", encoding="utf-8")
+            (root / PLAN).parent.mkdir(parents=True)
+            git("init", "-q")
+            git("config", "user.name", "QA Fixture")
+            git("config", "user.email", "qa@example.invalid")
+
+            def commit(label: str) -> str:
+                git("add", "--", ".")
+                git("commit", "-qm", label)
+                return git("rev-parse", "HEAD").decode().strip()
+
+            reference = commit("Reference")
+            plan = {
+                "reference_head": reference,
+                "reference_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
+                "reference_source_blobs": {
+                    path: git("rev-parse", f"{reference}:{path}").decode().strip()
+                    for path in (source, other)
+                },
+            }
+            (root / source).write_text("accepted source\n", encoding="utf-8")
+            accepted = commit("Accepted stock change")
+            plan["accepted_source_updates"] = {
+                source: {
+                    "head": accepted,
+                    "blob": git("rev-parse", f"{accepted}:{source}").decode().strip(),
+                }
+            }
+            write(root / PLAN, plan)
+            candidate = commit("Bound new source")
+            self.assertEqual(
+                checked_revision(candidate),
+                git("rev-parse", "HEAD^{tree}").decode().strip(),
+            )
+
+            (root / other).write_text("unaccepted input\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                ValueError, "stock route input changed: scripts/route_input.gd"
+            ):
+                checked_revision(commit("Changed unrelated route input"))
+
+            git("switch", "--quiet", "--detach", candidate)
+            (root / source).write_text("unaccepted source\n", encoding="utf-8")
+            with self.assertRaisesRegex(
+                ValueError, "stock route input changed: scripts/game_core.gd"
+            ):
+                checked_revision(commit("Changed source after acceptance"))
+
+            git("switch", "--quiet", "--detach", reference)
+            (root / source).write_text("accepted source\n", encoding="utf-8")
+            (root / PLAN).parent.mkdir(parents=True, exist_ok=True)
+            write(root / PLAN, plan)
+            with self.assertRaisesRegex(ValueError, "accepted stock source binding differs"):
+                checked_revision(commit("Copied source without accepted ancestry"))
 
 
 def source_receipt(root: Path, folder: Path) -> JsonObject:
