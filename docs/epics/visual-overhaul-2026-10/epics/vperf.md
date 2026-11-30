@@ -246,7 +246,7 @@ MultiMesh применяется только после сравнения; г�
 
 ## VPERF-007 — Убрать загрузки с горячего пути
 
-Статус: `in_progress` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 Ни get_image, ни декодирование, ни создание материала не происходят для каждой иконки или травинки в draw
 
@@ -280,7 +280,7 @@ MultiMesh применяется только после сравнения; г�
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: docs/reports/visual-overhaul/vperf-007/PLAN.md.
+Доказательства: docs/reports/visual-overhaul/vperf-007/PLAN.md, docs/reports/visual-overhaul/vperf-007/closeout/README.md, docs/reports/visual-overhaul/vperf-007/native-ci-01/summary.json, docs/reports/visual-overhaul/vperf-007/native-ci-01/archive.json.
 
 <a id="vperf-008"></a>
 

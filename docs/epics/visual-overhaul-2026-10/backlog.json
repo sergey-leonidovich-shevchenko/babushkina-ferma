@@ -7487,7 +7487,7 @@
       "id": "VPERF-007",
       "epic": "VPERF",
       "title": "Убрать загрузки с горячего пути",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7524,9 +7524,12 @@
       },
       "branch": "codex/vperf-007-visual-task",
       "evidence": [
-        "docs/reports/visual-overhaul/vperf-007/PLAN.md"
+        "docs/reports/visual-overhaul/vperf-007/PLAN.md",
+        "docs/reports/visual-overhaul/vperf-007/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-007/native-ci-01/summary.json",
+        "docs/reports/visual-overhaul/vperf-007/native-ci-01/archive.json"
       ],
-      "result": "Крупное превью шкафа и сундука готовится вне отрисовки. Подготовлены диагностика ресурсов и парный X11-маршрут. Нативные замеры и независимое ревью ожидаются."
+      "result": "Крупное превью шкафа и сундука готовится при обновлении игры. На тёплых кадрах травы при 100% и 120%, входе в дом и выходе нет новых чтений атласа и материалов. На принятом Linux/X11 `70b28a74` совпали проверяемые области изображений шкафа и сундука. На llvmpipe p95 длинного маршрута составил 22,611 → 22,989 мс. Сохранены сырые данные трёх повторов и 600-секундного цикла для обеих ревизий. Принято после независимого ревью и 10 проверок GitHub. [Принятый PR №107](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/107)."
     },
     {
       "id": "VPERF-008",
