@@ -286,7 +286,7 @@ MultiMesh применяется только после сравнения; г�
 
 ## VPERF-008 — Проверить тёплый и холодный вход
 
-Статус: `in_progress` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 Первый вход в локацию и повторный показ шкафа измеряются отдельно; предварительный прогрев не скрывает цену старта
 
@@ -320,7 +320,7 @@ MultiMesh применяется только после сравнения; г�
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: docs/reports/visual-overhaul/vperf-008/PLAN.md.
+Доказательства: docs/reports/visual-overhaul/vperf-008/PLAN.md, docs/reports/visual-overhaul/vperf-008/closeout/README.md, docs/reports/visual-overhaul/vperf-008/native-ci-01/archive.json, docs/reports/visual-overhaul/vperf-008/native-ci-01/entry-summary.json, docs/reports/visual-overhaul/vperf-008/native-ci-01/route-summary.json.
 
 <a id="vperf-009"></a>
 

@@ -1,0 +1,48 @@
+{
+  "acceptance": {
+    "merge": "688313f0d5b19603345e79ded927b564611b12f0",
+    "merged_at_utc": "2026-11-30T18:25:43Z",
+    "review": 6117994095,
+    "verified_checks": 10
+  },
+  "artifacts": {
+    "entry": {
+      "artifact_id": 15405213258,
+      "entry_count": 84,
+      "sha256": "dd3a10ad7757f0237a3db901c2f838fdf77023a09f20c74940f7683b8f09f0e8",
+      "size_bytes": 2840614,
+      "summary": "entry-summary.json",
+      "summary_sha256": "043099e82c842f062abd34a0956dfdee1f660caf8e725fdfc2ade49cfd74c70d",
+      "zip": "entry.zip"
+    },
+    "route": {
+      "artifact_id": 15406199999,
+      "entry_count": 51,
+      "sha256": "443458242b937dca5619124b48cda9d5c398b8ae7e00076817d4421f74755f6f",
+      "size_bytes": 8243824,
+      "summary": "route-summary.json",
+      "summary_sha256": "1420c413a0bf13c3bc3e74bb56fd92d1f043a02a37df22a1042f5c62a42ba7f4",
+      "zip": "route.zip"
+    }
+  },
+  "hardware_gpu_measured": false,
+  "producer": {
+    "base": "a349fb4341a93de30028fd2e977a42cec401658f",
+    "head": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+    "job_id": 142050719227,
+    "pr": 111,
+    "run_id": 46476143523,
+    "tree": "0e6044453bbdaadef134cc5491e2b28959574da8",
+    "version": "0.0.530"
+  },
+  "report_checks": [
+    "GitHub artifact SHA-256",
+    "CRC",
+    "exact head and tree",
+    "byte-exact replay for both archives",
+    "entry replay agrees between archives",
+    "four original PNG witnesses"
+  ],
+  "status": "accepted_implementation",
+  "task": "VPERF-008"
+}

@@ -1,0 +1,629 @@
+{
+  "origin": "godot-x11-entry",
+  "head": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+  "tree": "0e6044453bbdaadef134cc5491e2b28959574da8",
+  "fixture_base": "b65a63a07c364a36284b1632f787270300e05abd",
+  "environment": [
+    [
+      "46476143523",
+      "1"
+    ],
+    "4.7.1.stable.official.a13da4feb",
+    "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+    "X11",
+    "gl_compatibility",
+    "llvmpipe (LLVM 20.1.2, 256 bits)",
+    0
+  ],
+  "entry_vsync": {
+    "requested": 1,
+    "godot_readback": 0
+  },
+  "cases": {
+    "village": {
+      "timed": [
+        {
+          "slot": "timed-1",
+          "profile": "Codex-VPERF-008-d7dde5b2de094d5c82295cc9c0e61e18",
+          "pid": 3604,
+          "report": {
+            "mode": "timed",
+            "entry_vsync": {
+              "requested": 1,
+              "godot_readback": 0
+            },
+            "origin": "godot-x11-entry",
+            "case": "village",
+            "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+            "first": {
+              "frame": 4,
+              "input_to_frame_us": 275321,
+              "first_ground_mode": "direct",
+              "input_to_cached_world_us": 320246
+            },
+            "repeat": {
+              "frame": 9,
+              "input_to_frame_us": 91673,
+              "first_ground_mode": "direct",
+              "input_to_cached_world_us": 125951
+            },
+            "startup_preparation": [
+              {
+                "launch_id": "d7dde5b2de094d5c82295cc9c0e61e18",
+                "pid": 3604,
+                "site": "minimap-build",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 8329157
+              },
+              {
+                "launch_id": "d7dde5b2de094d5c82295cc9c0e61e18",
+                "pid": 3604,
+                "site": "terrain-request",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 8765054
+              }
+            ],
+            "scene_clock": {
+              "save": {
+                "day": 6,
+                "minutes": 845.0
+              },
+              "continue": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "first": {
+                "day": 6,
+                "minutes": 845.266666666666
+              },
+              "repeat": {
+                "day": 6,
+                "minutes": 845.533333333333
+              }
+            },
+            "spawn_to_first_frame_receipt_us": 11942630,
+            "os_page_cache": "unmeasured",
+            "separate_startup": {
+              "spawn_to_arm_receipt_us": 4234066,
+              "spawn_to_language_receipt_us": 10826747,
+              "spawn_to_title_receipt_us": 11069957,
+              "title_to_continue_us": 465,
+              "cottage_to_entry_us": 940
+            },
+            "host_lifetime": {
+              "pid": 3604,
+              "launch_id": "d7dde5b2de094d5c82295cc9c0e61e18",
+              "host_exit_ns": 242518817725,
+              "host_spawn_ns": 229943503247,
+              "last_marker_ns": 242108317349
+            }
+          }
+        },
+        {
+          "slot": "timed-2",
+          "profile": "Codex-VPERF-008-738124273942411eaf8c6127cd40fd28",
+          "pid": 3708,
+          "report": {
+            "mode": "timed",
+            "entry_vsync": {
+              "requested": 1,
+              "godot_readback": 0
+            },
+            "origin": "godot-x11-entry",
+            "case": "village",
+            "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+            "first": {
+              "frame": 4,
+              "input_to_frame_us": 267041,
+              "first_ground_mode": "direct",
+              "input_to_cached_world_us": 312128
+            },
+            "repeat": {
+              "frame": 9,
+              "input_to_frame_us": 88086,
+              "first_ground_mode": "direct",
+              "input_to_cached_world_us": 121781
+            },
+            "startup_preparation": [
+              {
+                "launch_id": "738124273942411eaf8c6127cd40fd28",
+                "pid": 3708,
+                "site": "minimap-build",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 4710063
+              },
+              {
+                "launch_id": "738124273942411eaf8c6127cd40fd28",
+                "pid": 3708,
+                "site": "terrain-request",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 5145885
+              }
+            ],
+            "scene_clock": {
+              "save": {
+                "day": 6,
+                "minutes": 845.0
+              },
+              "continue": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "first": {
+                "day": 6,
+                "minutes": 845.266666666666
+              },
+              "repeat": {
+                "day": 6,
+                "minutes": 845.533333333333
+              }
+            },
+            "spawn_to_first_frame_receipt_us": 8308997,
+            "os_page_cache": "unmeasured",
+            "separate_startup": {
+              "spawn_to_arm_receipt_us": 616061,
+              "spawn_to_language_receipt_us": 7196421,
+              "spawn_to_title_receipt_us": 7429323,
+              "title_to_continue_us": 596,
+              "cottage_to_entry_us": 1065
+            },
+            "host_lifetime": {
+              "pid": 3708,
+              "launch_id": "738124273942411eaf8c6127cd40fd28",
+              "host_exit_ns": 295095454110,
+              "host_spawn_ns": 286283448770,
+              "last_marker_ns": 294812745649
+            }
+          }
+        },
+        {
+          "slot": "timed-3",
+          "profile": "Codex-VPERF-008-34713526c20a42d284ab436f50d61c32",
+          "pid": 3847,
+          "report": {
+            "mode": "timed",
+            "entry_vsync": {
+              "requested": 1,
+              "godot_readback": 0
+            },
+            "origin": "godot-x11-entry",
+            "case": "village",
+            "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+            "first": {
+              "frame": 4,
+              "input_to_frame_us": 274633,
+              "first_ground_mode": "direct",
+              "input_to_cached_world_us": 319429
+            },
+            "repeat": {
+              "frame": 10,
+              "input_to_frame_us": 92820,
+              "first_ground_mode": "direct",
+              "input_to_cached_world_us": 130514
+            },
+            "startup_preparation": [
+              {
+                "launch_id": "34713526c20a42d284ab436f50d61c32",
+                "pid": 3847,
+                "site": "minimap-build",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 4707009
+              },
+              {
+                "launch_id": "34713526c20a42d284ab436f50d61c32",
+                "pid": 3847,
+                "site": "terrain-request",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 5136915
+              }
+            ],
+            "scene_clock": {
+              "save": {
+                "day": 6,
+                "minutes": 845.0
+              },
+              "continue": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "first": {
+                "day": 6,
+                "minutes": 845.266666666666
+              },
+              "repeat": {
+                "day": 6,
+                "minutes": 845.549999999999
+              }
+            },
+            "spawn_to_first_frame_receipt_us": 8289400,
+            "os_page_cache": "unmeasured",
+            "separate_startup": {
+              "spawn_to_arm_receipt_us": 620132,
+              "spawn_to_language_receipt_us": 7170890,
+              "spawn_to_title_receipt_us": 7405586,
+              "title_to_continue_us": 457,
+              "cottage_to_entry_us": 1015
+            },
+            "host_lifetime": {
+              "pid": 3847,
+              "launch_id": "34713526c20a42d284ab436f50d61c32",
+              "host_exit_ns": 347532612886,
+              "host_spawn_ns": 338719722692,
+              "last_marker_ns": 347260043614
+            }
+          }
+        }
+      ],
+      "witness": {
+        "slot": "witness",
+        "profile": "Codex-VPERF-008-b70b16ed96b64e3f93f059d1d1c6511c",
+        "pid": 3953,
+        "report": {
+          "mode": "witness",
+          "case": "village",
+          "origin": "godot-x11-entry",
+          "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+          "frames": {
+            "first-usable": {
+              "frame": 4,
+              "sha256": "05e9fa7c2840bf7ac896da4874c4562a5931cf48b1993e6795ae9781dad03d60",
+              "readback_rgba_sha256": "f4cfed7746e5102b3c4bc956c876da2aa3fc0b21b4efc199c4dcd4279bb760b8"
+            },
+            "repeat-usable": {
+              "frame": 9,
+              "sha256": "e8806985aed764178607d7fbea2e610c85918cc1347296cdeeba48abbcd65217",
+              "readback_rgba_sha256": "016190cc103624cfffab7b5d5d07a0e81158db7413bd4e354f0cdaa765fca3c2"
+            }
+          },
+          "scene_clock": {
+            "save": {
+              "day": 6,
+              "minutes": 845.0
+            },
+            "continue": {
+              "day": 6,
+              "minutes": 845.133333333333
+            },
+            "first": {
+              "day": 6,
+              "minutes": 845.266666666666
+            },
+            "repeat": {
+              "day": 6,
+              "minutes": 845.533333333333
+            }
+          },
+          "entry_vsync": {
+            "requested": 1,
+            "godot_readback": 0
+          },
+          "host_lifetime": {
+            "pid": 3953,
+            "launch_id": "b70b16ed96b64e3f93f059d1d1c6511c",
+            "host_exit_ns": 400848517915,
+            "host_spawn_ns": 391277656413,
+            "last_marker_ns": 400523873005
+          }
+        }
+      },
+      "median_input_to_frame_us": {
+        "first": 274633,
+        "repeat": 91673
+      }
+    },
+    "cabinet": {
+      "timed": [
+        {
+          "slot": "timed-1",
+          "profile": "Codex-VPERF-008-1563f707cd464da6aca8cd7527f68bd6",
+          "pid": 4068,
+          "report": {
+            "mode": "timed",
+            "entry_vsync": {
+              "requested": 1,
+              "godot_readback": 0
+            },
+            "origin": "godot-x11-entry",
+            "case": "cabinet",
+            "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+            "first": {
+              "frame": 4,
+              "input_to_frame_us": 71828,
+              "input_to_large_preview_us": 71828
+            },
+            "repeat": {
+              "frame": 6,
+              "input_to_frame_us": 28021,
+              "input_to_large_preview_us": 28021
+            },
+            "startup_preparation": [
+              {
+                "launch_id": "1563f707cd464da6aca8cd7527f68bd6",
+                "pid": 4068,
+                "site": "minimap-build",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 4692058
+              },
+              {
+                "launch_id": "1563f707cd464da6aca8cd7527f68bd6",
+                "pid": 4068,
+                "site": "terrain-request",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 5121620
+              }
+            ],
+            "scene_clock": {
+              "save": {
+                "day": 6,
+                "minutes": 845.0
+              },
+              "continue": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "first": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "repeat": {
+                "day": 6,
+                "minutes": 845.216666666666
+              }
+            },
+            "spawn_to_first_frame_receipt_us": 8063764,
+            "os_page_cache": "unmeasured",
+            "selected_item": "pirate_cutlass",
+            "separate_startup": {
+              "spawn_to_arm_receipt_us": 622235,
+              "spawn_to_language_receipt_us": 7150725,
+              "spawn_to_title_receipt_us": 7378093,
+              "title_to_continue_us": 456,
+              "cottage_to_entry_us": 1003
+            },
+            "host_lifetime": {
+              "pid": 4068,
+              "launch_id": "1563f707cd464da6aca8cd7527f68bd6",
+              "host_exit_ns": 453116179319,
+              "host_spawn_ns": 444749734721,
+              "last_marker_ns": 452874191173
+            }
+          }
+        },
+        {
+          "slot": "timed-2",
+          "profile": "Codex-VPERF-008-ad0fd9881409419cbdab9a8d87e5e815",
+          "pid": 4176,
+          "report": {
+            "mode": "timed",
+            "entry_vsync": {
+              "requested": 1,
+              "godot_readback": 0
+            },
+            "origin": "godot-x11-entry",
+            "case": "cabinet",
+            "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+            "first": {
+              "frame": 4,
+              "input_to_frame_us": 70890,
+              "input_to_large_preview_us": 70890
+            },
+            "repeat": {
+              "frame": 6,
+              "input_to_frame_us": 29318,
+              "input_to_large_preview_us": 29318
+            },
+            "startup_preparation": [
+              {
+                "launch_id": "ad0fd9881409419cbdab9a8d87e5e815",
+                "pid": 4176,
+                "site": "minimap-build",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 4698952
+              },
+              {
+                "launch_id": "ad0fd9881409419cbdab9a8d87e5e815",
+                "pid": 4176,
+                "site": "terrain-request",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 5137105
+              }
+            ],
+            "scene_clock": {
+              "save": {
+                "day": 6,
+                "minutes": 845.0
+              },
+              "continue": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "first": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "repeat": {
+                "day": 6,
+                "minutes": 845.216666666666
+              }
+            },
+            "spawn_to_first_frame_receipt_us": 8071489,
+            "os_page_cache": "unmeasured",
+            "selected_item": "pirate_cutlass",
+            "separate_startup": {
+              "spawn_to_arm_receipt_us": 607518,
+              "spawn_to_language_receipt_us": 7167260,
+              "spawn_to_title_receipt_us": 7405233,
+              "title_to_continue_us": 502,
+              "cottage_to_entry_us": 1017
+            },
+            "host_lifetime": {
+              "pid": 4176,
+              "launch_id": "ad0fd9881409419cbdab9a8d87e5e815",
+              "host_exit_ns": 505282838041,
+              "host_spawn_ns": 496930783914,
+              "last_marker_ns": 505064456183
+            }
+          }
+        },
+        {
+          "slot": "timed-3",
+          "profile": "Codex-VPERF-008-9bc35b6edae641f580e887147f1cde7f",
+          "pid": 4281,
+          "report": {
+            "mode": "timed",
+            "entry_vsync": {
+              "requested": 1,
+              "godot_readback": 0
+            },
+            "origin": "godot-x11-entry",
+            "case": "cabinet",
+            "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+            "first": {
+              "frame": 4,
+              "input_to_frame_us": 71341,
+              "input_to_large_preview_us": 71341
+            },
+            "repeat": {
+              "frame": 6,
+              "input_to_frame_us": 28084,
+              "input_to_large_preview_us": 28084
+            },
+            "startup_preparation": [
+              {
+                "launch_id": "9bc35b6edae641f580e887147f1cde7f",
+                "pid": 4281,
+                "site": "minimap-build",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 4698791
+              },
+              {
+                "launch_id": "9bc35b6edae641f580e887147f1cde7f",
+                "pid": 4281,
+                "site": "terrain-request",
+                "source": "background-ready",
+                "target": "overworld",
+                "type": "work",
+                "us": 5141229
+              }
+            ],
+            "scene_clock": {
+              "save": {
+                "day": 6,
+                "minutes": 845.0
+              },
+              "continue": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "first": {
+                "day": 6,
+                "minutes": 845.133333333333
+              },
+              "repeat": {
+                "day": 6,
+                "minutes": 845.2
+              }
+            },
+            "spawn_to_first_frame_receipt_us": 8076295,
+            "os_page_cache": "unmeasured",
+            "selected_item": "pirate_cutlass",
+            "separate_startup": {
+              "spawn_to_arm_receipt_us": 614128,
+              "spawn_to_language_receipt_us": 7166504,
+              "spawn_to_title_receipt_us": 7397830,
+              "title_to_continue_us": 491,
+              "cottage_to_entry_us": 1010
+            },
+            "host_lifetime": {
+              "pid": 4281,
+              "launch_id": "9bc35b6edae641f580e887147f1cde7f",
+              "host_exit_ns": 557428700447,
+              "host_spawn_ns": 549003896834,
+              "last_marker_ns": 557139107877
+            }
+          }
+        }
+      ],
+      "witness": {
+        "slot": "witness",
+        "profile": "Codex-VPERF-008-a355423f5c2945ccb3399a16b8d64662",
+        "pid": 4383,
+        "report": {
+          "mode": "witness",
+          "case": "cabinet",
+          "origin": "godot-x11-entry",
+          "revision": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+          "frames": {
+            "first-usable": {
+              "frame": 4,
+              "sha256": "a1e738c5e303253b004719cc2af46d4b51062291d121bebeea8a64d1995da788",
+              "readback_rgba_sha256": "25679b7f067168fcaa45e8635e0158ea09b568a7a938b4da5d03273a55d9fb43"
+            },
+            "repeat-usable": {
+              "frame": 6,
+              "sha256": "6eeb438edaf469ae2956a6e0482cd1a738f3febc4de6e31a2bb2fe0890cb965c",
+              "readback_rgba_sha256": "041e67795564de1efc8076aa17c2484a1fb52bb2eec46eb4d950afb0e0f20dbb"
+            }
+          },
+          "scene_clock": {
+            "save": {
+              "day": 6,
+              "minutes": 845.0
+            },
+            "continue": {
+              "day": 6,
+              "minutes": 845.133333333333
+            },
+            "first": {
+              "day": 6,
+              "minutes": 845.133333333333
+            },
+            "repeat": {
+              "day": 6,
+              "minutes": 845.266666666666
+            }
+          },
+          "entry_vsync": {
+            "requested": 1,
+            "godot_readback": 0
+          },
+          "selected_item": "pirate_cutlass",
+          "host_lifetime": {
+            "pid": 4383,
+            "launch_id": "a355423f5c2945ccb3399a16b8d64662",
+            "host_exit_ns": 609974764592,
+            "host_spawn_ns": 601229166942,
+            "last_marker_ns": 609728366621
+          }
+        }
+      },
+      "selected_item": "pirate_cutlass",
+      "median_input_to_frame_us": {
+        "first": 71341,
+        "repeat": 28084
+      }
+    }
+  }
+}
