@@ -7585,7 +7585,7 @@
       "id": "VPERF-009",
       "epic": "VPERF",
       "title": "Провести длительный цикл",
-      "status": "backlog",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7621,7 +7621,13 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-009-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-009/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-009/native-ci-01/summary.json",
+        "docs/reports/visual-overhaul/vperf-009/native-ci-01/archive.json",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/106"
+      ],
+      "result": "Принято 30 ноября 2026 на e82e9e1d после независимого ревью и 11 проверок GitHub. На Linux/X11 с llvmpipe пройдено 20 кругов за 2703,314 с, подтверждены 120 переходных и 89 периодических очисток. После прогрева оба ряда RSS выросли на 4,625 МиБ, наклоны у домашнего якоря и по пикам +0,138 и +0,121 МиБ/мин. Результаты уложились в пороги данного маршрута. Статический счётчик Godot отдельно вырос на 0,84 МиБ. [PR №106](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/106)."
     },
     {
       "id": "VPERF-010",

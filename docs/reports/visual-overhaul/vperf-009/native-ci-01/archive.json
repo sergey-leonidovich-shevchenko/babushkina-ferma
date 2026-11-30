@@ -1,0 +1,43 @@
+{
+  "candidate": {
+    "head": "e82e9e1d816f364e43da68a5478104181cbc0b9a",
+    "tree": "38ece806ec9d3c6b1cd17b49d48e6deed1e39457",
+    "version": "0.0.528"
+  },
+  "review": {
+    "pr": 106,
+    "id": 6107573007,
+    "checked_head": "e82e9e1d816f364e43da68a5478104181cbc0b9a",
+    "checks_passed": 11
+  },
+  "event": {
+    "github_run_id": 46356375266,
+    "github_job_id": 141641308288,
+    "github_artifact_id": 15350702786,
+    "github_workflow_result": "success"
+  },
+  "archive": {
+    "path": "evidence.zip",
+    "bytes": 5469012,
+    "files": 44,
+    "sha256": "67767bc5061695a2d18e7e499b332a27ca3f511189ed063c6f8ca48a3b795bef"
+  },
+  "source": {
+    "path": "source.json",
+    "sha256": "27a98f7164898adcf1c21333100fcc7a8079011e8b1dbd55ed184819fbbe1a59"
+  },
+  "summary": {
+    "path": "summary.json",
+    "sha256": "8c2bf69caa7b551f5082cd03bb66c6d19b7861a2ad9d782be0065c65e0f70210"
+  },
+  "acceptance": {
+    "merge": "e5c573fbe879ebfa764b018ca1a44246fa509a4e",
+    "merge_tree": "70abffd0d56722ff843e696a1ea778e647a2093d",
+    "merge_parents": [
+      "17bf9d74eea52cba86ad9ff27354c527e284d6b9",
+      "e82e9e1d816f364e43da68a5478104181cbc0b9a"
+    ],
+    "commit_at": "2026-11-30T11:12:41+05:00",
+    "github_pr_merged_at": "2026-11-30T11:12:42+05:00"
+  }
+}
