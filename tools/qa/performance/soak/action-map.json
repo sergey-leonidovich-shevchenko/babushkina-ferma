@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "offline-draft",
+  "input": "standard keyboard preset",
+  "preflight": {
+    "action": "Confirm Continue with Enter once through the title menu",
+    "owner": "MenuSystem.activate_title -> SaveSystem.load_at",
+    "slot": {"wood": 84, "stone": 63, "healing_potion": 20, "min_start_energy": 6},
+    "station_kind": "workbench",
+    "empty_basement": true,
+    "story_slime_alive": true,
+    "active_companions": [],
+    "expected_frame": "cottage_interior"
+  },
+  "calibration": {
+    "footpaths": null,
+    "heal_waypoint_without_context": null,
+    "anchor_position_tolerance_px": null,
+    "settled_hold_timeout_ms": null,
+    "per_phase_timeout_ms": null,
+    "minimum_home_dwell_ms": null,
+    "present_to_marker_max_us": null,
+    "cabinet_focus_item_ids": null,
+    "validated_save_sha256": null,
+    "settings_sha256": null,
+    "full_loop_observed_seconds": null
+  },
+  "stations": {
+    "cell": [25, 20],
+    "direction": 0,
+    "approach": [756, 828],
+    "level": 1,
+    "duration": 5,
+    "energy": 5,
+    "reserve": {"wood": 8, "stone": 6},
+    "salvage": {"wood": 4, "stone": 3, "sawdust": 4, "slag": 3}
+  },
+  "phases": [
+    {"id": "home-start", "location": "cottage_interior", "input": "release all keys", "observation": "settled home anchor"},
+    {"id": "first-overworld", "location": "overworld", "input": "E", "context": "interior_exit", "from": "cottage_interior", "point": [576, 545], "owner": "BuildingSystem.leave"},
+    {"id": "combat-block", "location": "overworld", "input": "hold G, release after the first blocked impact", "point_candidate": [1740, 750], "owner": "GameCore.update_combat -> CombatSystem.damage_player"},
+    {"id": "heal-consumed", "location": "overworld", "input": "select potion hotbar digit and tap E away from the slime", "owner": "GameInputRouter._handle_keyboard -> GameCore.use_active_item -> PotionSystem.consume"},
+    {"id": "market-enter", "location": "village_market", "input": "E", "context": "village_passage:right", "from": "overworld", "point": [2232, 672], "owner": "VillageRegionSystem.travel"},
+    {"id": "market-exit", "location": "overworld", "input": "E", "context": "village_passage:left", "from": "village_market", "point": [120, 624], "owner": "VillageRegionSystem.travel"},
+    {"id": "cottage-enter", "location": "cottage_interior", "input": "E", "context": "building:cottage", "from": "overworld", "point": [360, 552], "owner": "BuildingSystem.enter"},
+    {"id": "cabinet-open", "location": "cottage_interior", "input": "E, then Right and Left on the stock side", "context": "interior_service:dev_cabinet", "point_candidate": [204, 402], "owner": "DevCabinetSystem.open -> StorageGridInput.keyboard"},
+    {"id": "cabinet-close", "location": "cottage_interior", "input": "Escape", "owner": "StorageGridInput.close -> DevCabinetSystem.close"},
+    {"id": "cellar-enter", "location": "cellar_workshop", "input": "E", "context": "interior_link:cellar_workshop", "from": "cottage_interior", "point": [816, 514], "owner": "BuildingSystem.travel_inside"},
+    {"id": "blueprint-open", "location": "cellar_workshop", "input": "E, Tab to build and select workbench", "context": "basement_board", "point": [528, 396], "owner": "BasementSystem.open -> BasementInputSystem._menu"},
+    {"id": "workbench-reserved", "location": "cellar_workshop", "input": "Enter, move placement arrows to [25,20], Enter", "owner": "BasementInputSystem._placing -> BasementConstructionSystem.build"},
+    {"id": "workbench-ready", "location": "cellar_workshop", "input": "approach the pile, hold E until ready, release E", "owner": "BasementStationSystem.interact -> BasementConstructionSystem.update_hold"},
+    {"id": "workbench-dismantled", "location": "cellar_workshop", "input": "at board E, Tab to dismantle, select the same workbench ID, Enter, Escape", "owner": "BasementInputSystem.execute -> BasementConstructionSystem.dismantle"},
+    {"id": "cellar-exit", "location": "cottage_interior", "input": "walk north into the stair trigger", "activation": "automatic", "context": "interior_exit", "from": "cellar_workshop", "point": [240, 300], "owner": "LocationTransitionSystem.update -> BuildingSystem.leave"},
+    {"id": "home-checkpoint", "location": "cottage_interior", "input": "walk back to the home anchor, release all keys", "observation": "settled home anchor; wait here until the cycle closes"}
+  ]
+}

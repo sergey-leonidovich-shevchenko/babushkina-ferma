@@ -789,6 +789,13 @@ tools/qa/performance/hot_path/*/*
 tools/qa/performance/hot_path/*/probe/*
 !tools/qa/performance/hot_path/*/probe/*.gd.in
 
+!tools/qa/performance/soak/
+tools/qa/performance/soak/*
+!tools/qa/performance/soak/*.py
+!tools/qa/performance/soak/*.json
+!tools/qa/performance/soak/*.gd
+!tools/qa/performance/soak/*.gd.uid
+
 # REFACTOR-03: camera context preparation; source implementations have not moved.
 !tools/qa/camera/
 tools/qa/camera/*

@@ -1,0 +1,31 @@
+--- a/scripts/systems/runtime_maintenance_system.gd
++++ b/scripts/systems/runtime_maintenance_system.gd
+@@ -1,0 +2,2 @@
++
++const SoakTimeline := preload("res://tools/qa/performance/soak/cleanup_timeline.gd")
+@@ -42 +44,5 @@
+-	if not value.active: request(game,now)
++	var observed_id := int(value.cycles) + 1 if game.has_meta(SoakTimeline.META) else 0
++	if not value.active:
++		if observed_id > 0:
++			SoakTimeline.timer(game, true, observed_id, value, now_usec >= 0)
++		request(game,now)
+@@ -54,0 +61,2 @@
++	if observed_id > 0 and int(value.cycles) == observed_id:
++		SoakTimeline.timer(game, false, observed_id, value, now_usec >= 0)
+--- a/scripts/systems/action_lifecycle_system.gd
++++ b/scripts/systems/action_lifecycle_system.gd
+@@ -10,0 +11,2 @@
++
++const SoakTimeline := preload("res://tools/qa/performance/soak/cleanup_timeline.gd")
+@@ -32,4 +34,4 @@
+-	if (
+-		force
+-		or String(game.get_meta(LOCATION_META, game.current_location)) != game.current_location
+-	):
++	var destination: String = game.current_location
++	var origin := String(game.get_meta(LOCATION_META, destination))
++	if force or origin != destination:
++		var observed_id := SoakTimeline.transition_begin(game, origin, destination, force)
+@@ -36,0 +39 @@
++		SoakTimeline.transition_end(game, observed_id, origin, destination, force)
