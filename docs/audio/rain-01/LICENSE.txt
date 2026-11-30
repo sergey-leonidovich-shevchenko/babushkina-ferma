@@ -1,0 +1,12 @@
+RAIN-01 original procedural audio
+Author: Music Agent for Babushkina ferma, 2026.
+License identifier: CC0-1.0.
+License reference: https://creativecommons.org/publicdomain/zero/1.0/
+
+The original procedural audio in masters/ and integration/ is dedicated to
+the public domain under CC0 1.0 Universal, to the extent permitted by law.
+No external recordings, samples or third-party audio are used in those files.
+
+Review recordings additionally contain the project's existing accepted music
+and sound effects. Their source commit and original hashes are recorded in
+review/review_manifest.json; this dedication does not change their provenance.

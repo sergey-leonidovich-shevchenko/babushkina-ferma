@@ -1,0 +1,15 @@
+{
+  "tools/assets/audio/test_rainfall.py": "84a5abda98ed20d24fbc9736b3c0ad43d87b4f0e63aba624bdae1dbb6a0245b3",
+  "tools/assets/audio/rainfall_pcm.py": "bd00d6180edc146aaf29d78ee8b1eb93ca1a7747f176a80e3ca8515fdcd645f9",
+  "tools/assets/audio/audit_audio_assets.py": "b1a31e64fb5b9aa9ed5a3065899652a405d9852e608d3c39e8a988d53dc1742b",
+  "tools/assets/audio/test_rainfall_audition.py": "a3403e53c281982f29d0d8cf8470c079b85a9692baf0c8b437559227bb0e7364",
+  "tools/assets/audio/rainfall_dsp.py": "1147c55c6486b8b7446e84020b6a61f29e65be5dbb162ff0ae2f3c604b32cbe1",
+  "tools/assets/audio/rainfall.py": "57d5a6ecb2766cb147d2cf6116ed5323955b546187951ab83a867bde83843715",
+  "tools/assets/audio/__init__.py": "7d1ab928fb1807384ff49a9ceab08235eae3e7ade9ccce09a84b35e4387c288d",
+  "tools/assets/audio/rainfall_review.py": "6159a4d21876584dea832b22ee3f6a61a77f88e9b350ce499ebc0e26a3968c09",
+  "tools/assets/audio/generate_audio_assets.py": "e5e405e9136db38a662a3fb5a898a0c6b4261fed2bd185d82611e4ee80911673",
+  "tools/assets/audio/audio_composer.py": "b1d787d4b483cf8099945d7b16d9ecf68cacea06fd2a9e7f31d4ecfa28543f58",
+  "tools/assets/audio/rainfall_audition.py": "ec56dd629ec085c86d611a2617d95f53752e0d5535a4151c14d3c7a8698e9f92",
+  "tools/assets/audio/audio_sound_effects.py": "e55e28c030ea184b8a04b38731b220c29eca7111d897a5d152a9a3142a014c8c",
+  "tools/assets/audio/rainfall_verify.py": "88da12ccb65e94daa2649837aaf63335561dab1ffa045b3d4be10191a9938a63"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "case": "id-swap",
+    "new_rejected": true,
+    "reason": "{\n  \"schema\": 1,\n  \"task\": \"RAIN-01\",\n  \"files_checked\": 20,\n  \"errors\": [\n    \"Canonical id/kind differs from path: masters/rain_open_light.wav\",\n    \"Canonical id/kind differs from path: integration/rain_open_light.wav\",\n    \"Canonical id/kind differs from path: masters/rain_open_heavy.wav\",\n    \"Canonical id/kind differs from path: integration/rain_open_heavy.wav\"\n  ],\n  \"listening_performed\": false\n}"
+  },
+  {
+    "case": "last-sample",
+    "new_rejected": true,
+    "reason": "{\n  \"schema\": 1,\n  \"task\": \"RAIN-01\",\n  \"files_checked\": 20,\n  \"errors\": [\n    \"Nonzero one-shot edge: masters/rain_drip_01.wav\",\n    \"Nonzero one-shot edge: integration/rain_drip_01.wav\"\n  ],\n  \"listening_performed\": false\n}"
+  },
+  {
+    "case": "short-mix",
+    "new_rejected": true,
+    "reason": "Recording SHA/bytes differs: control_mix_10min.flac"
+  }
+]

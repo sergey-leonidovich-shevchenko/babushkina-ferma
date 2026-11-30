@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "task": "RAIN-01",
+  "files_checked": 20,
+  "errors": [],
+  "listening_performed": false,
+  "audition": {
+    "recordings_checked": 5,
+    "records": [
+      {
+        "path": "rain_open_light_three_joins.flac",
+        "actual_frames": 10368000,
+        "seconds": 216.0,
+        "pcm_sha256": "d1a2d515d909d655ca871e76fce6befe40cc7b4e86185a0dadc96df0a7a06c44",
+        "source_format": [
+          48000,
+          2,
+          16,
+          10368000
+        ]
+      },
+      {
+        "path": "rain_open_heavy_three_joins.flac",
+        "actual_frames": 10368000,
+        "seconds": 216.0,
+        "pcm_sha256": "f516b9bab86e66e1ad8f42ef939a550b25b39f3100be56020f477b6d61ab13b9",
+        "source_format": [
+          48000,
+          2,
+          16,
+          10368000
+        ]
+      },
+      {
+        "path": "rain_sheltered_three_joins.flac",
+        "actual_frames": 10368000,
+        "seconds": 216.0,
+        "pcm_sha256": "b3be2b2208d9f20f5fab850a7598c1841fee13aea32b038f994dce961375df3f",
+        "source_format": [
+          48000,
+          2,
+          16,
+          10368000
+        ]
+      },
+      {
+        "path": "preview.wav",
+        "actual_frames": 1728000,
+        "seconds": 36.0,
+        "pcm_sha256": "b8c89f5a4f83325487e2b286590a20a26da1aa747bab0ccd4a505e9ef45c319d",
+        "source_format": [
+          48000,
+          2,
+          16,
+          1728000
+        ]
+      },
+      {
+        "path": "control_mix_10min.flac",
+        "actual_frames": 28800000,
+        "seconds": 600.0,
+        "pcm_sha256": "a820daf2d0d8498945083756f348b1041f902c1706236b9e437ae3155e6d11b5",
+        "source_format": [
+          48000,
+          2,
+          16,
+          28800000
+        ]
+      }
+    ],
+    "listening_performed": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "task": "RAIN-01",
+  "observation_utc": "2026-11-30T02:36:18.756425+00:00",
+  "new_local_godot_deferred_until_expert_window_complete": true,
+  "runs": [
+    {
+      "log": "/private/tmp/rain-01-quality-check-01.log",
+      "status_at_observation": "completed",
+      "log_opened_utc": "2026-11-30T02:26:41.902304+00:00",
+      "last_log_write_utc": "2026-11-30T02:44:45.716790+00:00",
+      "start_method": "macOS log file birth time; not an engine-specific launch timestamp",
+      "exit_code": 0,
+      "completed_observed_utc": "2026-11-30T02:46:06.374810+00:00",
+      "quality_seconds": 1083.673,
+      "whole_files": 350,
+      "godot_invocations": 175
+    },
+    {
+      "log": "/private/tmp/rain-01-wiki-check-01.log",
+      "status_at_observation": "failed_native_binding",
+      "log_opened_utc": "2026-11-30T02:32:05.828525+00:00",
+      "last_log_write_utc": "2026-11-30T02:33:51.423185+00:00",
+      "start_method": "macOS log file birth time; not an engine-specific launch timestamp"
+    },
+    {
+      "log": "/private/tmp/rain-01-wiki-check-02.log",
+      "status_at_observation": "failed_node_library_team_id",
+      "log_opened_utc": "2026-11-30T02:35:25.439837+00:00",
+      "last_log_write_utc": "2026-11-30T02:36:29.609568+00:00",
+      "start_method": "macOS log file birth time; not an engine-specific launch timestamp",
+      "exit_code": 1
+    }
+  ],
+  "active_owned_godot_runs": 0,
+  "browser": {
+    "url": "http://127.0.0.1:8786/#/development/tasks/rainfall--RAIN-01",
+    "mode": "own static readonly server; vite proxy to unrelated live API was excluded",
+    "observed_status": "in_progress",
+    "observed_listening": "pending",
+    "console_errors_or_warnings": []
+  }
+}

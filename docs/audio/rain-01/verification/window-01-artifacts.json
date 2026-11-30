@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "task": "RAIN-01",
+  "head": "e69f99279b7fdbce98167130c46115744fd24da5",
+  "archive": "window-01.logs.tar.gz",
+  "sha256": "d2d7e2330afdacbd5768507b7ad11bd03aa77db64d51bed76eaeaf59107d4594",
+  "bytes": 363586,
+  "files": [
+    {
+      "path": "engine-only.sb",
+      "sha256": "e64cb142e5bd6d285501921a87591cf96454da0cfe290794896c119a53bf7904",
+      "bytes": 443
+    },
+    {
+      "path": "guard-v2/PLAN.md",
+      "sha256": "3bdd7baaa3cb11749cb09d23c8757fa17ad316fb92ea9ed3c12d51f481d4e188",
+      "bytes": 8068
+    },
+    {
+      "path": "guard-v2/logged-godot",
+      "sha256": "faf71f383c69012c32c25f27f1fa3b280a4dbee0c7c81f230b17e96fe8ea33c8",
+      "bytes": 774
+    },
+    {
+      "path": "guard-v2/offline-controls.json",
+      "sha256": "6a62a030694e7c503b9a59fbfe922735d5db49aaf733d06ce1bdb202fb9abe6d",
+      "bytes": 2817
+    },
+    {
+      "path": "guard-v2/offline-controls.log",
+      "sha256": "b7f8d25999dc2df00c506db57209735fb82389c479157f1ed98458c9f7b0b575",
+      "bytes": 103
+    },
+    {
+      "path": "guard-v2/preparation.json",
+      "sha256": "02f0dbc4d7f9f66b54075aad90d971fed2e9069122ce89101f777023810057a0",
+      "bytes": 2164
+    },
+    {
+      "path": "guard-v2/prepared-engine-only.sb",
+      "sha256": "e64cb142e5bd6d285501921a87591cf96454da0cfe290794896c119a53bf7904",
+      "bytes": 443
+    },
+    {
+      "path": "guard-v2/prepared-environment.json",
+      "sha256": "5ef47100f4a38366eaa5cef523f57e1c812b7422e3391c1e74c24938109cc655",
+      "bytes": 864
+    },
+    {
+      "path": "guard-v2/profile_audit.py",
+      "sha256": "e25e39e5c80e1ef2f36017d4de200454146c4e984b4e3840a2e30909c3661135",
+      "bytes": 6085
+    },
+    {
+      "path": "guard-v2/qa-policy-probe.txt",
+      "sha256": "d80038adfbae9df5705e4f7a8cd342d5a9e707dd4aa65266b7c7c75ede60d4a3",
+      "bytes": 31
+    },
+    {
+      "path": "guard-v2/reference-pins.json",
+      "sha256": "621d620715143619d5ad17cc7777c84e27c26509efb90bac31ca15215ee6133c",
+      "bytes": 553
+    },
+    {
+      "path": "guard-v2/reference/logged-godot.txt",
+      "sha256": "4611c9def64fd19915ec4535dbc9f760704e79dfda8fb66f8dd26612e1d79cdf",
+      "bytes": 428
+    },
+    {
+      "path": "guard-v2/reference/profile_audit.py.txt",
+      "sha256": "1d319b19295566bdc7ac3d7a98262c2064421b08702393c3b3aa56e786b37156",
+      "bytes": 4256
+    },
+    {
+      "path": "guard-v2/reference/run-audited-gate.py.txt",
+      "sha256": "aa0ed31b4a35a8da04436ad646a75977d4ac79463f706ab968b651719e7b1b71",
+      "bytes": 11529
+    },
+    {
+      "path": "guard-v2/test_offline.py",
+      "sha256": "a8ca132391b441318b5cfb8cdb3813ecf8399d8c2f0b4016d95b2fc5d1cfd546",
+      "bytes": 7938
+    },
+    {
+      "path": "guard-v2/v1-preservation-after.json",
+      "sha256": "1eb48e2e0657f68894bd9c7e817f463cb3291592508150959a91230c1f12227e",
+      "bytes": 564
+    },
+    {
+      "path": "guard-v2/v1-preservation-before.json",
+      "sha256": "8eb4bdb0fb3374204b4f57bba369be5b92f82fb727e86f60d186b5fc8621a523",
+      "bytes": 514
+    },
+    {
+      "path": "hook/engine.2dxHi9IB/godot.log",
+      "sha256": "7ed1b7db592608d94fabd9414f2e77839f201302561038ea0825310b7e66c91c",
+      "bytes": 11034
+    },
+    {
+      "path": "hook/engine.Jb2DNyNN/godot.log",
+      "sha256": "efb7ae78baa1e4d72f6cee6b7d76bb468b1da0340d5232e854ced7408b293bad",
+      "bytes": 5013
+    },
+    {
+      "path": "hook/engine.QEiTt7su/godot.log",
+      "sha256": "624331800c78537e83eeb9d1d130dc6ca5fad7948b9f8a9056661c86d0a2074f",
+      "bytes": 147
+    },
+    {
+      "path": "hook/engine.dxv7R6EN/godot.log",
+      "sha256": "6f571c9d6c5ed2c5f96112227215af716b56ee21d1457ebe7f06d3581c4f7278",
+      "bytes": 994
+    },
+    {
+      "path": "hook/engine.qBbpdDq6/godot.log",
+      "sha256": "d8581e6c07c79eebbd4b5b3c4770a9415cda69f05f8fc42582013f17a9e9d448",
+      "bytes": 11012
+    },
+    {
+      "path": "hook/engine.yspRSngL/godot.log",
+      "sha256": "20e2853ff6d4256fba9f9861dd67eaed1f8ee64249b07ed8a079116d5618638e",
+      "bytes": 3351474
+    },
+    {
+      "path": "hook/profile-after.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "hook/profile-before.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "hook/stdout.log",
+      "sha256": "674c41ef01c240253f025dc6a6be533fb62f3a6adeff9d1f84e48f8b2d4430ad",
+      "bytes": 453089
+    },
+    {
+      "path": "import/engine.zT7dr7is/godot.log",
+      "sha256": "33d86e1ede067b348cdeb77b0046cd34a56255407664efef55b16c0f367f8f87",
+      "bytes": 1527
+    },
+    {
+      "path": "import/profile-after.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "import/profile-before.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "import/stdout.log",
+      "sha256": "081cc5b1c2a2b351217bae0141956fa1616379f5033dee5632f0349cbad7f5f5",
+      "bytes": 2102
+    },
+    {
+      "path": "profile-final.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "profile-start.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "profile/engine.COD4f0P0/godot.log",
+      "sha256": "880e3be5b338af4afc81d46dccea19d822f074ca40b86d22de0bff7e49d0d9d8",
+      "bytes": 177
+    },
+    {
+      "path": "profile/profile-after.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "profile/profile-before.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "profile/stdout.log",
+      "sha256": "880e3be5b338af4afc81d46dccea19d822f074ca40b86d22de0bff7e49d0d9d8",
+      "bytes": 177
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "57a39048c954441cc6a8f9d36530aa6565c410ceed9bdadcd520dc4338d61bbb",
+      "bytes": 4647
+    },
+    {
+      "path": "redraw/f10/engine.txt",
+      "sha256": "7ed1b7db592608d94fabd9414f2e77839f201302561038ea0825310b7e66c91c",
+      "bytes": 11034
+    },
+    {
+      "path": "redraw/f10/summary.json",
+      "sha256": "95c8759aed5f088377bd289b21fa429ea105d88ebe2d240f29209578c298e368",
+      "bytes": 1743
+    },
+    {
+      "path": "redraw/normal/engine.txt",
+      "sha256": "d8581e6c07c79eebbd4b5b3c4770a9415cda69f05f8fc42582013f17a9e9d448",
+      "bytes": 11012
+    },
+    {
+      "path": "redraw/normal/summary.json",
+      "sha256": "c8e52b3c95d19c25fbd0d62bfa1fabb38db4f47a7c74521a2a719d8d0b08b335",
+      "bytes": 1746
+    },
+    {
+      "path": "run-window.py",
+      "sha256": "c1eb290937053d21223d4184db2938743e92f93024142ef718205193352b5b5b",
+      "bytes": 7931
+    },
+    {
+      "path": "wiki/engine.Qv1hFrBL/godot.log",
+      "sha256": "6f571c9d6c5ed2c5f96112227215af716b56ee21d1457ebe7f06d3581c4f7278",
+      "bytes": 994
+    },
+    {
+      "path": "wiki/engine.VS46abZ3/godot.log",
+      "sha256": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+      "bytes": 121
+    },
+    {
+      "path": "wiki/profile-after.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "wiki/profile-before.json",
+      "sha256": "1501893023418055c235bd6f34c92c2fdf6b0ac0452cfb934110db814983ffb3",
+      "bytes": 31657
+    },
+    {
+      "path": "wiki/stdout.log",
+      "sha256": "a0f042acaa3eb136b3b5a4f0a5610ff51e74bbaad0f5a7cdfe4959543e1f7e06",
+      "bytes": 17835
+    }
+  ],
+  "listening": "pending",
+  "scope": "Completed first hook and post-commit Wiki; later-head checks belong to the exact-head PR receipt."
+}

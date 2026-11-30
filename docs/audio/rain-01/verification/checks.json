@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "task": "RAIN-01",
+  "recorded_utc": "2026-11-30T02:47:05.654010+00:00",
+  "base_commit": "0ccafadffd24f987577d9dd759830f1bd139f9e0",
+  "generator_sources": {
+    "tools/assets/audio/rainfall.py": "f0fa437fa80eed8f2b9da15b30036b93f6739b0ce61b48d316d7f311bf6e3605",
+    "tools/assets/audio/rainfall_dsp.py": "1147c55c6486b8b7446e84020b6a61f29e65be5dbb162ff0ae2f3c604b32cbe1",
+    "tools/assets/audio/rainfall_pcm.py": "bd00d6180edc146aaf29d78ee8b1eb93ca1a7747f176a80e3ca8515fdcd645f9",
+    "tools/assets/audio/rainfall_review.py": "92527622fa2052d499f2c9e62c13c38ce08191e811ca8ede20b366fb386b9a5b",
+    "tools/assets/audio/rainfall_verify.py": "5e356825ba73f4266d87622bb98c8dee18350335ced64f3bcf24789ed25255a7",
+    "tools/assets/audio/test_rainfall.py": "7dd03ce6b306b42269fe2c6b40c682b0cbfc6929ad610e227d31baec3013d334"
+  },
+  "manifest_sha256": "e62ef3adffb0bb087ac07c324466252be9886950a9ec82cd7c198431de316fc1",
+  "review_manifest_sha256": "1cbed7fd2bb13797edc0c58110b547a3bfadc00e530f6b98614fec0b9eb39808",
+  "checks": {
+    "wave_verifier": {
+      "exit_code": 0,
+      "actual_wav_files": 20
+    },
+    "independent_ffmpeg_decoding": {
+      "actual_wav_files": 20,
+      "failures": 0,
+      "receipt": "independent_decode.json"
+    },
+    "negative_unit_tests": {
+      "tests": 5,
+      "failures": 0
+    },
+    "foreign_context": {
+      "actual_internal_output_cli_refused": true,
+      "poisoned_pythonpath_ignored": true,
+      "hostile_git_historical_reference_passed": true,
+      "foreign_index_preserved": true,
+      "all_packet_and_preview_wav_hashes_preserved": 21
+    },
+    "quality_check_staged": {
+      "exit_code": 0,
+      "whole_files": 350,
+      "godot_invocations": 175,
+      "failed_steps": 0,
+      "reported_seconds": 1083.673
+    },
+    "documentation_links": {
+      "exit_code": 0
+    },
+    "wiki": {
+      "export": {
+        "articles": 1206,
+        "sprite_resources": 704,
+        "exit_code": 0
+      },
+      "vue_tsc": {
+        "exit_code": 0
+      },
+      "vite_build": {
+        "exit_code": 0
+      },
+      "node_tests": {
+        "passed": 168,
+        "failed": 0
+      },
+      "combined_pnpm_check": "First two invocations failed at the local native Node binding. After selecting bundled Node, the already-exported catalog passed separate typecheck/build/test commands; no new Godot was launched."
+    },
+    "browser": {
+      "mode": "own readonly static server",
+      "observed_task_status": "in_progress",
+      "observed_listening": "pending",
+      "console_errors_or_warnings": []
+    },
+    "commit_hook_architecture_game": {
+      "status": "scheduled_by_Team_Lead",
+      "after_windows": [
+        "PR110",
+        "VPERF-009",
+        "VPERF-008"
+      ],
+      "fresh_wiki_required": true,
+      "current_main_must_be_rechecked": true,
+      "new_local_godot_started": false
+    },
+    "listening": {
+      "status": "pending",
+      "three_joins_each_loop_heard": false,
+      "ten_minute_mix_heard": false
+    }
+  },
+  "logs": {
+    "rain-01-quality-check-01.log": {
+      "path": "rain-01-quality-check-01.log.gz",
+      "raw_sha256": "1ace23732950126e8b3b82d95a816464539b166a9c669680e0d923055866264a",
+      "raw_bytes": 408523
+    },
+    "rain-01-wiki-check-01.log": {
+      "path": "rain-01-wiki-check-01.log.gz",
+      "raw_sha256": "be3c9828705d7678b95ac93d6ddb284d3a4037e52eeef4c998f947701c77a2d7",
+      "raw_bytes": 6022
+    },
+    "rain-01-wiki-check-02.log": {
+      "path": "rain-01-wiki-check-02.log.gz",
+      "raw_sha256": "123f556cb55f38a6cdea106051abfc242bd2b932b0ad5970e34e4d7fb7694941",
+      "raw_bytes": 5990
+    },
+    "rain-01-wiki-typecheck-01.log": {
+      "path": "rain-01-wiki-typecheck-01.log.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0
+    },
+    "rain-01-wiki-build-01.log": {
+      "path": "rain-01-wiki-build-01.log.gz",
+      "raw_sha256": "770a18c9243f216616c7602c1921eca12dc5d183b84ecb03f80f35a31e03f94b",
+      "raw_bytes": 772
+    },
+    "rain-01-wiki-tests-01.log": {
+      "path": "rain-01-wiki-tests-01.log.gz",
+      "raw_sha256": "0158e8c6bd009c2115006861931c00a607d976ef67c4401a1c3300692b6e0fee",
+      "raw_bytes": 15289
+    }
+  },
+  "scope": "Standalone package; no runtime integration, FPS, RAIN-02/03 or VMAP-003 acceptance."
+}

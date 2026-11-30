@@ -1,0 +1,38 @@
+{
+  "head": "e69f99279b7fdbce98167130c46115744fd24da5",
+  "source_sha256": {
+    "tools/assets/audio/test_rainfall.py": "7dd03ce6b306b42269fe2c6b40c682b0cbfc6929ad610e227d31baec3013d334",
+    "tools/assets/audio/rainfall_pcm.py": "bd00d6180edc146aaf29d78ee8b1eb93ca1a7747f176a80e3ca8515fdcd645f9",
+    "tools/assets/audio/audit_audio_assets.py": "b1a31e64fb5b9aa9ed5a3065899652a405d9852e608d3c39e8a988d53dc1742b",
+    "tools/assets/audio/rainfall_dsp.py": "1147c55c6486b8b7446e84020b6a61f29e65be5dbb162ff0ae2f3c604b32cbe1",
+    "tools/assets/audio/rainfall.py": "f0fa437fa80eed8f2b9da15b30036b93f6739b0ce61b48d316d7f311bf6e3605",
+    "tools/assets/audio/__init__.py": "7d1ab928fb1807384ff49a9ceab08235eae3e7ade9ccce09a84b35e4387c288d",
+    "tools/assets/audio/rainfall_review.py": "92527622fa2052d499f2c9e62c13c38ce08191e811ca8ede20b366fb386b9a5b",
+    "tools/assets/audio/generate_audio_assets.py": "e5e405e9136db38a662a3fb5a898a0c6b4261fed2bd185d82611e4ee80911673",
+    "tools/assets/audio/audio_composer.py": "b1d787d4b483cf8099945d7b16d9ecf68cacea06fd2a9e7f31d4ecfa28543f58",
+    "tools/assets/audio/audio_sound_effects.py": "e55e28c030ea184b8a04b38731b220c29eca7111d897a5d152a9a3142a014c8c",
+    "tools/assets/audio/rainfall_verify.py": "5e356825ba73f4266d87622bb98c8dee18350335ced64f3bcf24789ed25255a7"
+  },
+  "cases": [
+    {
+      "case": "swapped_light_heavy_ids",
+      "old_verifier_accepted": true,
+      "old_controls_light_path": "integration/rain_open_heavy.wav"
+    },
+    {
+      "case": "nonzero_last_sample_rehashed",
+      "old_verifier_accepted": true,
+      "tail_rms_dbfs": [
+        -62.83302,
+        -62.835133
+      ],
+      "last_actual_sample": 0.04999995231628418
+    },
+    {
+      "case": "216s_mix_with_unchanged_600s_manifest",
+      "old_verifier_accepted": true,
+      "replacement_file_sha256": "07878cf5723f2356d02a4c1252098f9d7c7672deb5f494ab7c1bd16b580ca2e5"
+    }
+  ],
+  "listening": "pending"
+}
