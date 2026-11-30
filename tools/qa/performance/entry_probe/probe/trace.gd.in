@@ -1,0 +1,18 @@
+# Kept independent of all game scripts and assets so the runner can arm before scene load.
+@warning_ignore_start("unsafe_method_access")
+extends RefCounted
+
+static var _sink: Node
+
+
+static func arm(sink: Node) -> void:
+	_sink = sink
+
+
+static func active() -> bool:
+	return _sink != null
+
+
+static func record(kind: String, details: Dictionary = {}) -> void:
+	if _sink != null:
+		_sink.observe(kind, details)

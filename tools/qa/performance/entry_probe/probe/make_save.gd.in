@@ -1,0 +1,80 @@
+# Dedicated fixture generator, never preloaded by the timing probe.
+@warning_ignore_start("unsafe_call_argument", "unsafe_method_access", "unsafe_property_access")
+extends SceneTree
+
+const Points := preload("res://tools/qa/camera/visual_camera_points.gd")
+const Shape := preload("res://tools/qa/performance/entry_probe/probe/shape.gd")
+
+
+func _initialize() -> void:
+	_write_fixture.call_deferred()
+
+
+func _write_fixture() -> void:
+	var args := Shape.arguments()
+	var case_id: String = args.get("case", "")
+	var marker: String = args.get("fixture", "")
+	var profile := "Codex-VPERF-008-save-" + marker
+	if (
+		DisplayServer.get_name() != "headless"
+		or not Shape.START.has(case_id)
+		or not Shape.has_hex(marker, 32)
+		or not Shape.has_hex(args.get("revision", ""), 40)
+		or not Shape.has_hex(args.get("tree", ""), 40)
+		or OS.get_user_data_dir().get_file() != profile
+		or not DirAccess.get_files_at("user://").is_empty()
+	):
+		push_error("Expected a distinct empty headless QA save profile")
+		quit(2)
+		return
+	var game: Node = Points.create_game()
+	root.add_child(game)
+	current_scene = game
+	var position: Vector2 = Shape.START[case_id]
+	(
+		Points
+		. configure(
+			game,
+			{
+				"id": case_id,
+				"location": "cottage_interior",
+				"player": Shape.pair(position),
+				"facing": [0, 1],
+				"day": 6,
+				"minutes": 845.0,
+			}
+		)
+	)
+	game.settings_state.reduced_motion = false
+	var action := "interior_exit" if case_id == "village" else "interior_service:dev_cabinet"
+	if (
+		game.nearest_interaction() != action
+		or not game.NavigationSystem.is_walkable(game, position)
+		or not game.SaveSystem.save_at(game, Shape.SAVE)
+		or not game.SettingsSystem.save(game, Shape.SETTINGS)
+	):
+		push_error("QA save setup, walkability or normal save API failed")
+		quit(3)
+		return
+	print(
+		(
+			JSON
+			. stringify(
+				{
+					"kind": "qa-save-draft",
+					"revision": args["revision"],
+					"tree": args["tree"],
+					"case": case_id,
+					"profile": profile,
+					"position": Shape.pair(position),
+					"camera": Shape.pair(game.camera_offset),
+					"save_sha256": FileAccess.get_sha256(Shape.SAVE),
+					"settings_sha256": FileAccess.get_sha256(Shape.SETTINGS),
+					"location": game.current_location,
+					"day": game.day,
+					"minutes": game.game_minutes,
+				}
+			)
+		)
+	)
+	quit(0)

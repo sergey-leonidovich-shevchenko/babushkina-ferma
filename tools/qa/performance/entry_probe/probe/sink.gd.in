@@ -1,0 +1,118 @@
+extends Node
+
+const REQUESTED_VSYNC := DisplayServer.VSYNC_ENABLED
+
+var events: Array[Dictionary] = []
+var pending: Dictionary = {}
+var action_seq := 0
+var transitions := 0
+var generation := 0
+var drew: Dictionary = {}
+var ground: Dictionary = {}
+var hud_seq := -1
+var slot: Dictionary = {}
+var detail: Dictionary = {}
+var launch_id := ""
+var pid := 0
+var primary_loaded := false
+var save_sha256 := ""
+var mounted := false
+var control_inputs: Array[Dictionary] = []
+
+
+func begin(identifier: String) -> void:
+	launch_id = identifier
+	pid = OS.get_process_id()
+
+
+func append_event(kind: String, fields: Dictionary = {}) -> Dictionary:
+	var event := {"type": kind, "us": Time.get_ticks_usec(), "launch_id": launch_id, "pid": pid}
+	event.merge(fields, true)
+	events.append(event)
+	return event
+
+
+func notify_host(name: String, frame: Dictionary, readback_sha: String = "") -> void:
+	var marker := {
+		"name": name,
+		"launch_id": launch_id,
+		"pid": pid,
+		"us": frame.us,
+		"drawn": int(frame.get("drawn", 0)),
+	}
+	if name == "title":
+		marker["vsync_requested"] = REQUESTED_VSYNC
+		marker["vsync"] = DisplayServer.window_get_vsync_mode()
+		marker["adapter"] = RenderingServer.get_video_adapter_name()
+	if not readback_sha.is_empty():
+		marker["readback_rgba_sha256"] = readback_sha
+	print("VPERF008 " + JSON.stringify(marker))
+
+
+func observe(kind: String, data: Dictionary) -> void:
+	match kind:
+		"key":
+			observe_key(data)
+		"transition":
+			if data.via == "continue_game":
+				if not primary_loaded:
+					return
+				data["loaded_save_sha256"] = save_sha256
+			if data.via == "interior_service:dev_cabinet":
+				generation += 1
+			transitions += 1
+			data["seq"] = action_seq
+			append_event("transition", data)
+		"primary":
+			primary_loaded = data.path == "user://farm-save.json"
+		"ground":
+			ground = {"seq": action_seq, "mode": data.mode}
+		"surface":
+			drew = data.merged({"seq": action_seq, "us": Time.get_ticks_usec()}, true)
+		"hud":
+			hud_seq = action_seq
+		"slot":
+			slot = data
+		"detail":
+			detail = data
+		"work":
+			data["source"] = work_source(data.target)
+			append_event("work", data)
+
+
+func work_source(target: String) -> String:
+	if target == "cabinet":
+		return "normal-cabinet"
+	if action_seq == 0:
+		return "game-bootstrap" if mounted else "background-ready"
+	return "save-sync" if action_seq == 1 else "normal-transition"
+
+
+func observe_key(data: Dictionary) -> void:
+	if pending.is_empty():
+		(
+			control_inputs
+			. append(
+				{
+					"key": data.key,
+					"pressed": data.pressed,
+					"us": Time.get_ticks_usec(),
+					"after_action": action_seq,
+				}
+			)
+		)
+		return
+	if not data.pressed or data.key != pending.code:
+		return
+	action_seq += 1
+	pending.erase("code")
+	pending["seq"] = action_seq
+	append_event("input", pending)
+	pending = {}
+
+
+func clear_draw_marks() -> void:
+	drew.clear()
+	slot.clear()
+	detail.clear()
+	hud_seq = -1

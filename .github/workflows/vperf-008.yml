@@ -1,0 +1,118 @@
+name: VPERF-008 cold and repeat entry
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vperf-008.yml'
+      - 'tools/qa/performance/entry_probe/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cold-and-repeat:
+    name: Isolated X11 entry matrix
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      FIXTURE_BASE: b65a63a07c364a36284b1632f787270300e05abd
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install X11 and reader dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation xvfb xauth openbox libgl1-mesa-dri libglx-mesa0
+          python -m pip install Pillow==11.3.0
+      - name: Pin Git exports and verify Godot 4.7.1
+        run: |
+          owner_dir="$RUNNER_TEMP/vperf-008"
+          mkdir "$owner_dir"
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          python tools/run.py qa.performance.entry_probe.run_matrix preflight \
+            --repo "$PWD" --fixture-base "$FIXTURE_BASE" --head "$HEAD_SHA" > "$owner_dir/inputs.json"
+          archive="$owner_dir/godot.zip"
+          curl -fsSL -o "$archive" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$archive" | sha256sum -c -
+          unzip -q "$archive" -d "$owner_dir"
+          engine="$owner_dir/Godot_v4.7.1-stable_linux.x86_64"
+          chmod +x "$engine"
+          printf 'FARM_GODOT_BIN=%s\n' "$engine" >> "$GITHUB_ENV"
+      - name: Collect timed runs and separate PNG witnesses
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' bash -eu -o pipefail -c '
+            owner_dir="$RUNNER_TEMP/vperf-008"
+            openbox --sm-disable > "$owner_dir/window-manager.log" 2>&1 &
+            wm=$!
+            trap '\''kill "$wm" 2>/dev/null || true'\'' EXIT
+            python tools/run.py qa.performance.entry_probe.run_matrix collect \
+              --repo "$PWD" --fixture-base "$FIXTURE_BASE" --head "$HEAD_SHA" \
+              --fixtures "$owner_dir/fixtures" --output "$owner_dir/evidence" \
+              --engine "$FARM_GODOT_BIN" 2>&1 | tee "$owner_dir/collection.log"
+          '
+      - name: Replay sources, process receipts and raw evidence
+        run: |
+          set -o pipefail
+          owner_dir="$RUNNER_TEMP/vperf-008"
+          python tools/run.py qa.performance.entry_probe.run_matrix verify \
+            --repo "$PWD" --fixture-base "$FIXTURE_BASE" --head "$HEAD_SHA" \
+            --fixtures "$owner_dir/fixtures" --output "$owner_dir/evidence" \
+            | tee "$owner_dir/replay.json"
+      - name: Preserve entry evidence and partial failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vperf-008-entry-matrix
+          path: |
+            ${{ runner.temp }}/vperf-008/inputs.json
+            ${{ runner.temp }}/vperf-008/collection.log
+            ${{ runner.temp }}/vperf-008/window-manager.log
+            ${{ runner.temp }}/vperf-008/replay.json
+            ${{ runner.temp }}/vperf-008/fixtures/
+            ${{ runner.temp }}/vperf-008/evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Collect the separate standard route
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' bash -eu -o pipefail -c '
+            owner_dir="$RUNNER_TEMP/vperf-008"
+            openbox --sm-disable > "$owner_dir/standard-route-wm.log" 2>&1 &
+            wm=$!
+            trap '\''kill "$wm" 2>/dev/null || true'\'' EXIT
+            python tools/run.py qa.performance.entry_probe.standard_route collect \
+              --head "$HEAD_SHA" --entry-replay "$owner_dir/replay.json" \
+              --output "$owner_dir/standard-route" --engine "$FARM_GODOT_BIN" \
+              2>&1 | tee "$owner_dir/standard-route-collection.log"
+          '
+      - name: Verify raw standard route series
+        run: |
+          set -o pipefail
+          owner_dir="$RUNNER_TEMP/vperf-008"
+          python tools/run.py qa.performance.entry_probe.standard_route verify \
+            --head "$HEAD_SHA" --entry-replay "$owner_dir/replay.json" \
+            --output "$owner_dir/standard-route" | tee "$owner_dir/standard-route-summary.json"
+      - name: Preserve separate standard-route evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vperf-008-standard-route
+          path: |
+            ${{ runner.temp }}/vperf-008/replay.json
+            ${{ runner.temp }}/vperf-008/standard-route/
+            ${{ runner.temp }}/vperf-008/standard-route-summary.json
+            ${{ runner.temp }}/vperf-008/standard-route-collection.log
+            ${{ runner.temp }}/vperf-008/standard-route-wm.log
+          if-no-files-found: warn
+          retention-days: 30

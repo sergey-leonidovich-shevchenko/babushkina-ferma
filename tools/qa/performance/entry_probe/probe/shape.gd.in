@@ -1,0 +1,43 @@
+extends RefCounted
+
+const SIZE := Vector2i(1152, 648)
+const TARGETS := {
+	"village": ["continue", "exit-cottage", "enter-cottage", "exit-cottage"],
+	"cabinet": ["continue", "open-cabinet", "close-cabinet", "open-cabinet"],
+}
+const ACTIONS := {
+	"continue": [KEY_ENTER, "Enter", "continue_game", "title"],
+	"exit-cottage": [KEY_E, "E", "interior_exit", "cottage_interior"],
+	"enter-cottage": [KEY_E, "E", "building:cottage", "overworld"],
+	"open-cabinet": [KEY_E, "E", "interior_service:dev_cabinet", "cottage_interior"],
+	"close-cabinet": [KEY_ESCAPE, "Escape", "cabinet_open", "cottage_interior"],
+}
+const START := {"village": Vector2(576, 500), "cabinet": Vector2(204, 456)}
+const SAVE := "user://farm-save.json"
+const SETTINGS := "user://farm-settings.cfg"
+
+
+static func arguments() -> Dictionary[String, String]:
+	var result: Dictionary[String, String] = {}
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--") and argument.contains("="):
+			var pair := argument.substr(2).split("=", false, 1)
+			if pair.size() == 2:
+				result[pair[0]] = pair[1]
+	return result
+
+
+static func has_hex(value: String, length: int) -> bool:
+	return RegEx.create_from_string("^[0-9a-f]{%d}$" % length).search(value) != null
+
+
+static func pair(value: Vector2) -> Array:
+	return [value.x, value.y]
+
+
+static func key_event(key: Key, pressed: bool) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.keycode = key
+	event.physical_keycode = key
+	event.pressed = pressed
+	return event
