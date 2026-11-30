@@ -1,0 +1,332 @@
+# Asset-independent recorder. Only _start loads the main scene, after recording its boundary.
+@warning_ignore_start("unsafe_call_argument", "unsafe_method_access", "unsafe_property_access")
+extends SceneTree
+
+const Shape := preload("res://tools/qa/performance/entry_probe/probe/shape.gd")
+const Trace := preload("res://tools/qa/performance/entry_probe/probe/trace.gd")
+const Sink := preload("res://tools/qa/performance/entry_probe/probe/sink.gd")
+const MAIN := "res://main.tscn"
+
+var args: Dictionary[String, String]
+var sink := Sink.new()
+var game: Node2D
+var last_frame: Dictionary = {}
+var first_markers: Dictionary = {}
+var frame_pngs: Dictionary = {}
+var serial := 0
+var deadline := 0
+var finished := false
+var started := false
+
+
+func _initialize() -> void:
+	args = Shape.arguments()
+	var profile := "Codex-VPERF-008-" + args.get("launch-id", "")
+	var output: String = args.get("output", "")
+	var files := DirAccess.get_files_at("user://")
+	if (
+		DisplayServer.get_name() != "X11"
+		or not Shape.TARGETS.has(args.get("case"))
+		or args.get("mode") not in ["timed", "witness"]
+		or not Shape.has_hex(args.get("launch-id", ""), 32)
+		or not Shape.has_hex(args.get("revision", ""), 40)
+		or not Shape.has_hex(args.get("tree", ""), 40)
+		or not Shape.has_hex(args.get("save-sha256", ""), 64)
+		or profile != OS.get_user_data_dir().get_file()
+		or files.size() != 2
+		or not files.has("farm-save.json")
+		or not files.has("farm-settings.cfg")
+		or not output.is_absolute_path()
+		or FileAccess.file_exists(output)
+		or ResourceLoader.has_cached(MAIN)
+		or ResourceLoader.has_cached("res://scripts/world_background.gd")
+		or Engine.get_frames_drawn() != 0
+	):
+		push_error("VPERF-008 needs an isolated fresh X11 launch before game load")
+		quit(2)
+		return
+	sink.begin(args["launch-id"])
+	sink.save_sha256 = args["save-sha256"]
+	started = true
+	var armed := (
+		sink
+		. append_event(
+			"armed",
+			{
+				"scope": "before-main-load",
+				"frames_drawn": Engine.get_frames_drawn(),
+				"main_unloaded": true,
+			}
+		)
+	)
+	sink.notify_host("armed", armed)
+	Trace.arm(sink)
+	deadline = Time.get_ticks_usec() + 45_000_000
+	_start.call_deferred()
+
+
+func _process(_delta: float) -> bool:
+	if not finished and deadline > 0 and Time.get_ticks_usec() > deadline:
+		_finish("timeout")
+		return true
+	return false
+
+
+func _start() -> void:
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.content_scale_size = Vector2i.ZERO
+	root.content_scale_factor = 1.0
+	root.mode = Window.MODE_WINDOWED
+	root.size = Shape.SIZE
+	root.show()
+	DisplayServer.window_set_vsync_mode(Sink.REQUESTED_VSYNC)
+	DisplayServer.window_move_to_foreground()
+	root.add_child(sink)
+	RenderingServer.frame_post_draw.connect(_presented)
+	sink.append_event("main-load")
+	var scene := load(MAIN) as PackedScene
+	if scene == null:
+		_finish("main-scene-unavailable")
+		return
+	game = scene.instantiate() as Node2D
+	game.set_meta("capture_windowed", true)
+	game.persist_locale_selection = false
+	root.add_child(game)
+	current_scene = game
+	sink.mounted = true
+
+	var case_id: String = args["case"]
+	var actions: Array = Shape.TARGETS[case_id]
+	var stable := "cached" if case_id == "village" else "preview"
+	if game.language_screen:
+		await _wait_for("language")
+		if finished:
+			return
+		var choose := Shape.key_event(KEY_ENTER, true)
+		game._input(choose)
+		game._unhandled_input(choose)
+		game._input(Shape.key_event(KEY_ENTER, false))
+	var surfaces := ["title", "cottage-world", stable, "cottage-world"]
+	for index in actions.size():
+		await _wait_for(surfaces[index])
+		if finished:
+			return
+		if index == 2 and case_id == "village" and not await _walk_to_door():
+			_finish("return-approach-failed")
+			return
+		if not _trigger(actions[index]):
+			_finish("input-refused:" + String(actions[index]))
+			return
+	await _wait_for(stable)
+	_finish("complete")
+
+
+func _wait_for(target: String) -> void:
+	var expected := sink.action_seq
+	while not finished:
+		if (
+			int(last_frame.get("action_seq", -1)) == expected
+			and int(last_frame.get("draw_seq", -1)) == expected
+			and _window_ready()
+			and (
+				last_frame.get("surface") == target
+				or (
+					target == "cached"
+					and _target_frame()
+					and last_frame.get("ground_mode") == target
+				)
+				or (
+					target == "preview"
+					and _target_frame()
+					and last_frame.get("detail_role") == target
+				)
+			)
+		):
+			return
+		await RenderingServer.frame_post_draw
+
+
+func _window_ready() -> bool:
+	return (
+		DisplayServer.window_is_focused()
+		and DisplayServer.window_get_size() == Shape.SIZE
+		and Vector2i(root.get_texture().get_size()) == Shape.SIZE
+		and root.mode == Window.MODE_WINDOWED
+	)
+
+
+func _trigger(action: String) -> bool:
+	if not _window_ready():
+		return false
+	var step: Array = Shape.ACTIONS[action]
+	var target := String(step[2])
+	var location: String = "title" if game.title_screen else game.current_location
+	if location != step[3]:
+		return false
+	var cabinet: Dictionary = game.get_meta("dev_supply_cabinet", {})
+	if action == "continue":
+		if game.language_screen or game.menu_state.title_selected != 0:
+			return false
+	elif action == "close-cabinet":
+		if not bool(cabinet.get("open", false)):
+			return false
+	elif game.nearest_interaction() != target:
+		return false
+	var previous := sink.action_seq
+	sink.pending = {
+		"action": action,
+		"key": step[1],
+		"code": step[0],
+		"target": target,
+		"from": location,
+		"focus": true,
+		"injection": "game-input-router",
+		"player": Shape.pair(game.player),
+		"catalog_present": game.has_meta("dev_supply_cabinet"),
+		"cabinet_open": bool(cabinet.get("open", false)),
+		"cached_preview_ids": game.VisualAssetSystem.PreparedIcons.cache_info().preview_ids,
+	}
+	game._input(Shape.key_event(step[0], true))
+	game._input(Shape.key_event(step[0], false))
+	return sink.action_seq == previous + 1 and sink.transitions == sink.action_seq
+
+
+func _walk_to_door() -> bool:
+	var door: Vector2 = game.BuildingSystem.BUILDINGS.cottage.door
+	game._input(Shape.key_event(KEY_UP, true))
+	for _frame in 45:
+		await RenderingServer.frame_post_draw
+		if finished or game.current_location != "overworld":
+			break
+		var distance := Vector2(game.player).distance_to(door)
+		if distance >= 40.0 and distance <= 80.0:
+			game._input(Shape.key_event(KEY_UP, false))
+			return game.nearest_interaction() == "building:cottage"
+	game._input(Shape.key_event(KEY_UP, false))
+	return false
+
+
+func _presented() -> void:
+	if finished or game == null:
+		return
+	serial += 1
+	var state: Dictionary = sink.drew
+	var surface: String = state.get("surface", "none")
+	var camera: Vector2 = state.get("camera", game.camera_offset)
+	var player: Vector2 = state.get("player", game.player)
+	var window := DisplayServer.window_get_size()
+	var buffer := Vector2i(root.get_texture().get_size())
+	var cabinet: Dictionary = game.get_meta("dev_supply_cabinet", {})
+	var ground_mode := ""
+	if sink.ground.get("seq") == sink.action_seq:
+		ground_mode = String(sink.ground.mode)
+	last_frame = (
+		sink
+		. append_event(
+			"frame",
+			{
+				"drawn": serial,
+				"engine_drawn": Engine.get_frames_drawn(),
+				"action_seq": sink.action_seq,
+				"draw_seq": state.get("seq", -1),
+				"draw_us": state.get("us", 0),
+				"surface": surface,
+				"location": game.current_location,
+				"camera": Shape.pair(camera),
+				"player": Shape.pair(player),
+				"zoom": state.get("zoom", game.CameraSystem.WorldProjection.zoom(game)),
+				"focus": DisplayServer.window_is_focused(),
+				"window": [window.x, window.y],
+				"framebuffer": [buffer.x, buffer.y],
+				"ground_mode": ground_mode,
+				"world_draw": surface == "village-world",
+				"hud_draw": sink.hud_seq == sink.action_seq,
+				"cabinet_open": bool(cabinet.get("open", false)),
+				"open_generation": sink.generation,
+				"item": sink.detail.get("kind", ""),
+				"slot_item": sink.slot.get("kind", ""),
+				"detail_item": sink.detail.get("kind", ""),
+				"slot_role": sink.slot.get("role", ""),
+				"detail_role": sink.detail.get("role", ""),
+				"day": game.day,
+				"minutes": game.game_minutes,
+			}
+		)
+	)
+	_mark_readiness()
+	sink.clear_draw_marks()
+
+
+func _target_frame() -> bool:
+	if last_frame.surface == "village-world":
+		return last_frame.hud_draw and last_frame.ground_mode in ["direct", "cached"]
+	return (
+		last_frame.surface == "cabinet-content"
+		and last_frame.cabinet_open
+		and not String(last_frame.item).is_empty()
+		and last_frame.item == last_frame.slot_item
+		and last_frame.slot_role == "thumbnail"
+		and last_frame.detail_role in ["thumbnail", "preview"]
+	)
+
+
+func _mark_readiness() -> void:
+	if not _window_ready() or last_frame.draw_seq != sink.action_seq:
+		return
+	if sink.action_seq == 0 and last_frame.surface in ["language", "title"]:
+		_marker(last_frame.surface)
+	elif sink.action_seq == 1 and last_frame.surface == "cottage-world":
+		_marker("initial-cottage")
+	elif sink.action_seq in [2, 4] and _target_frame():
+		_marker("first-usable" if sink.action_seq == 2 else "repeat-usable")
+
+
+func _marker(name: String) -> void:
+	if first_markers.has(name):
+		return
+	first_markers[name] = serial
+	sink.notify_host(name, last_frame)
+	if args["mode"] == "witness" and name in ["first-usable", "repeat-usable"]:
+		var output: String = args["output"]
+		var path := output.get_base_dir().path_join(name + ".png")
+		var image := root.get_texture().get_image()
+		if image.get_size() == Shape.SIZE and image.save_png(path) == OK:
+			frame_pngs[name] = {"frame": serial, "sha256": FileAccess.get_sha256(path)}
+
+
+func _finish(status: String) -> void:
+	if finished or not started:
+		return
+	finished = true
+	Trace.arm(null)
+	var data := {
+		"schema": 1,
+		"origin": "godot-x11-entry",
+		"status": status,
+		"case": args["case"],
+		"revision": args["revision"],
+		"tree": args["tree"],
+		"profile": OS.get_user_data_dir().get_file(),
+		"launch_id": sink.launch_id,
+		"pid": sink.pid,
+		"save_sha256": args["save-sha256"],
+		"engine": Engine.get_version_info().string,
+		"engine_build": Engine.get_version_info().hash,
+		"renderer": RenderingServer.get_current_rendering_method(),
+		"display": DisplayServer.get_name(),
+		"adapter": RenderingServer.get_video_adapter_name(),
+		"vsync_requested": Sink.REQUESTED_VSYNC,
+		"vsync": DisplayServer.window_get_vsync_mode(),
+		"disk_save_sha256_after": FileAccess.get_sha256(Shape.SAVE),
+		"events": sink.events,
+		"control_inputs": sink.control_inputs,
+		"mode": args["mode"],
+		"frame_pngs": frame_pngs,
+	}
+	var file := FileAccess.open(args["output"], FileAccess.WRITE)
+	if file == null:
+		quit(3)
+		return
+	file.store_string(JSON.stringify(data) + "\n")
+	file.close()
+	quit(0 if status == "complete" else 4)

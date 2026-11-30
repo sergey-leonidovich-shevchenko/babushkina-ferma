@@ -788,6 +788,13 @@ tools/qa/performance/hot_path/*/*
 !tools/qa/performance/hot_path/*/probe/
 tools/qa/performance/hot_path/*/probe/*
 !tools/qa/performance/hot_path/*/probe/*.gd.in
+!tools/qa/performance/entry_probe/
+tools/qa/performance/entry_probe/*
+!tools/qa/performance/entry_probe/*.py
+!tools/qa/performance/entry_probe/*.sh
+!tools/qa/performance/entry_probe/probe/
+tools/qa/performance/entry_probe/probe/*
+!tools/qa/performance/entry_probe/probe/*.gd.in
 
 # REFACTOR-03: camera context preparation; source implementations have not moved.
 !tools/qa/camera/
