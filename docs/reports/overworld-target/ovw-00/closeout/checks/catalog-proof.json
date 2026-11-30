@@ -1,0 +1,78 @@
+{
+  "accepted_base": "17bf9d74eea52cba86ad9ff27354c527e284d6b9",
+  "catalog_tasks": 2129,
+  "status_changes": [
+    {
+      "key": "overworld-target--OVW-00",
+      "before": "in_progress",
+      "after": "done"
+    },
+    {
+      "key": "idea-342--IDEA-342-00",
+      "before": "in_progress",
+      "after": "done"
+    }
+  ],
+  "content_changes": [
+    "idea-342--IDEA-342-00",
+    "overworld-target--OVW-00"
+  ],
+  "other_task_contents_unchanged": true,
+  "ids_and_dependency_order_unchanged": true,
+  "route_order_unchanged": true,
+  "route_before": {
+    "total": 231,
+    "done": 96,
+    "remaining": 135
+  },
+  "route_after": {
+    "total": 231,
+    "done": 97,
+    "remaining": 134,
+    "accepted": false,
+    "issues": []
+  },
+  "cards": [
+    {
+      "key": "overworld-target--OVW-00",
+      "status": "done",
+      "completion": {
+        "date": "2026-11-30",
+        "basis": "Явная дата в карточке",
+        "evidence": [
+          {
+            "label": "PR #110",
+            "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110"
+          },
+          {
+            "label": "PR #110",
+            "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110#pullrequestreview-6106810868"
+          }
+        ]
+      }
+    },
+    {
+      "key": "idea-342--IDEA-342-00",
+      "status": "done",
+      "completion": {
+        "date": "2026-11-30",
+        "basis": "Явная дата в карточке",
+        "evidence": [
+          {
+            "label": "PR #110",
+            "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110"
+          },
+          {
+            "label": "PR #110",
+            "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110#pullrequestreview-6106810868"
+          },
+          {
+            "label": "PR #108",
+            "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/108"
+          }
+        ]
+      }
+    }
+  ],
+  "runtime_acceptance": false
+}

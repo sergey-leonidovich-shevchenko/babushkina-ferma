@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "date": "2026-11-30",
+  "base": "17bf9d74eea52cba86ad9ff27354c527e284d6b9",
+  "phase": "offline preparation before own commit",
+  "node": {
+    "passed": 42,
+    "failed": 0,
+    "log": "checks/offline-node.log"
+  },
+  "python": {
+    "passed": 23,
+    "failed": 0,
+    "log": "checks/offline-python.log"
+  },
+  "documentation": "PASS",
+  "diff_check": "PASS",
+  "catalog_proof": "checks/catalog-proof.json",
+  "source_files_changed": [
+    "TESTING.md",
+    "docs/epics/ideas/idea-342/README.md",
+    "docs/epics/ideas/idea-342/TASKS.md",
+    "docs/epics/overworld-target/backlog.json",
+    "docs/reports/overworld-target/ovw-00/README.md",
+    "wiki/articles/IDEA-342.md"
+  ],
+  "other_2127_task_contents_unchanged": true,
+  "later_idea342_cards_byte_identical": true,
+  "all_retained_files_and_gzip_source_hashes_verified": 18,
+  "frozen_and_plan_sha256": {
+    "docs/reports/overworld-target/ovw-00/idea-342-source.json": "f39d472fead6c5a3864340e6a8fdf1716b1bca3010a3152978dd5c826e84aab5",
+    "docs/reports/overworld-target/ovw-00/publication.json": "c87f7bd5a6c1d9aa507ae05b3c61ed179290fcdff9331e784e795261bb538930",
+    "docs/reports/overworld-target/ovw-00/verification.json": "930f9c7279d64f82c8667d1a739915efeb4c66b841261a5802f025394483b6eb",
+    "docs/reports/overworld-target/ovw-00/review-fixes.json": "13c9fd485915d866c20d5298da787085d5b406198bee9f1cd522582c61963f9f",
+    "wiki/planning/state.json": "e9168e7e5f549c62ea60bbd8706117f06a32e44a467ae1f5fc884461a3bc0642",
+    "wiki/planning/sources.json": "164f79ab3a124595f85a78be0560ce3cad5d96d413137ccce0dee6d98df28b0f",
+    "wiki/planning/assessments.json": "e8f04ebd4f64e91814993e236d821d432baf378e33573d1c899c7b666b5acace",
+    "wiki/planning/overworld-target.json": "ccca83228dafcf4e50657e9facc9227ae00f62ac5aa2cf42fec6bb8f874e7f1b",
+    "docs/epics/visual-overhaul-2026-10/backlog.json": "e2696058aedde007bbc3cbcdc14d9f1829c4e28cd70d9ec9b591558fd7e3de76"
+  },
+  "task_complete_trailers_prepared": [
+    "OVW-00",
+    "IDEA-342-00"
+  ],
+  "runtime_changed": false,
+  "godot_started": false,
+  "pending": [
+    "assigned local window",
+    "ordinary hook and commit",
+    "fresh full Wiki and browser",
+    "publish separate accounting PR",
+    "new-head CI and independent review",
+    "Team Lead merge decision"
+  ],
+  "review_p3_attachment": {
+    "date": "2026-11-30",
+    "scope": "Offline P3 correction; no Godot or full Wiki build",
+    "producer": "renderGuides -> reportAttachment",
+    "article": "wiki/articles/IDEA-342.md",
+    "label": "Квитанция приёмки (JSON)",
+    "href": "generated/attachments/b9e243ff8dd9f3da05a13894b5d65452c7b5cae8078d1eeb90e7c588cfe0be6b.json",
+    "download": "completion.json",
+    "source_sha256": "b9e243ff8dd9f3da05a13894b5d65452c7b5cae8078d1eeb90e7c588cfe0be6b",
+    "source_bytes": 12227,
+    "generated_bytes_equal": true,
+    "search_readme_absent": true,
+    "serving": "Vite preview, temporary generated output, configFile=false to exclude shared API proxy",
+    "http_status": 200,
+    "content_type": "application/json",
+    "http_bytes_equal": true,
+    "temporary_output": "/private/tmp/ovw-00-accounting-link-80ELXy",
+    "server_closed_after_check": true,
+    "focused_tests": {
+      "command": "node --experimental-strip-types --test wiki/tests/ambient-yard.test.mjs wiki/tests/report-attachment.test.mjs",
+      "passed": 9,
+      "failed": 0
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "before": {
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма": {
+      "exists": true,
+      "files": {
+        "logs/godot.log": "b1371b0a62f3726284a95aeebd3232b5b8e4743e8bc9077270909da06987d468",
+        "logs/godot2026-08-02T11.27.53.log": "048a74bcfb9e63cabc09e0eb17afe605597fb286eea63400eb4119a0c1cc9dfb",
+        "logs/godot2026-08-02T11.28.24.log": "048a74bcfb9e63cabc09e0eb17afe605597fb286eea63400eb4119a0c1cc9dfb",
+        "logs/godot2026-08-02T11.33.23.log": "048a74bcfb9e63cabc09e0eb17afe605597fb286eea63400eb4119a0c1cc9dfb",
+        "logs/godot2026-08-02T11.34.16.log": "b1371b0a62f3726284a95aeebd3232b5b8e4743e8bc9077270909da06987d468"
+      }
+    },
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма- Тайна Лунной долины": {
+      "exists": true,
+      "files": {
+        "farm-save-2.json": "e40fac9f58db42e916485db948356d5a5289b224121d6f3b80debad47e55eed7",
+        "farm-save.json": "420f6975bfb16981ac9a8dcea1ec20365e2e2e74149b219c23e15404cc583d23",
+        "farm-save.json.bak": "7fd46e7dbc27a44ce316c680089499680896a1c25071b26dfe8608271cef1f57",
+        "farm-settings.cfg": "7904f9ba48d4db59acbc4f821a6e15201bece7ddf8ac6ef926e374dff591b74c",
+        "level_designs/overworld_custom.json": "c6ba5c5e9aef74e91c2824c3d76ae1500bc375c15ce30e6beb9b064910cf879c",
+        "logs/godot.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-22T14.46.04.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-28T18.24.30.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-28T21.02.52.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-29T21.29.43.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb"
+      }
+    },
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма: Тайна Лунной долины": {
+      "exists": false,
+      "files": {}
+    },
+    "/Users/sergeyshevchenko/Library/Application Support/Бабушкина ферма: Тайна Лунной долины": {
+      "exists": false,
+      "files": {}
+    }
+  },
+  "after": {
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма": {
+      "exists": true,
+      "files": {
+        "logs/godot.log": "b1371b0a62f3726284a95aeebd3232b5b8e4743e8bc9077270909da06987d468",
+        "logs/godot2026-08-02T11.27.53.log": "048a74bcfb9e63cabc09e0eb17afe605597fb286eea63400eb4119a0c1cc9dfb",
+        "logs/godot2026-08-02T11.28.24.log": "048a74bcfb9e63cabc09e0eb17afe605597fb286eea63400eb4119a0c1cc9dfb",
+        "logs/godot2026-08-02T11.33.23.log": "048a74bcfb9e63cabc09e0eb17afe605597fb286eea63400eb4119a0c1cc9dfb",
+        "logs/godot2026-08-02T11.34.16.log": "b1371b0a62f3726284a95aeebd3232b5b8e4743e8bc9077270909da06987d468"
+      }
+    },
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма- Тайна Лунной долины": {
+      "exists": true,
+      "files": {
+        "farm-save-2.json": "e40fac9f58db42e916485db948356d5a5289b224121d6f3b80debad47e55eed7",
+        "farm-save.json": "420f6975bfb16981ac9a8dcea1ec20365e2e2e74149b219c23e15404cc583d23",
+        "farm-save.json.bak": "7fd46e7dbc27a44ce316c680089499680896a1c25071b26dfe8608271cef1f57",
+        "farm-settings.cfg": "7904f9ba48d4db59acbc4f821a6e15201bece7ddf8ac6ef926e374dff591b74c",
+        "level_designs/overworld_custom.json": "c6ba5c5e9aef74e91c2824c3d76ae1500bc375c15ce30e6beb9b064910cf879c",
+        "logs/godot.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-28T21.02.52.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-29T21.29.43.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-30T07.33.02.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb",
+        "logs/godot2026-11-30T07.35.46.log": "288c067301c72f504068d0792e0643967fb505d7b696eff9cff3f66da7096adb"
+      }
+    },
+    "/Users/sergeyshevchenko/Library/Application Support/Godot/app_userdata/Бабушкина ферма: Тайна Лунной долины": {
+      "exists": false,
+      "files": {}
+    },
+    "/Users/sergeyshevchenko/Library/Application Support/Бабушкина ферма: Тайна Лунной долины": {
+      "exists": false,
+      "files": {}
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "scope": "Resource contention observation during the normal OVW hook; not a completed isolation receipt",
+  "timezone": "Asia/Almaty",
+  "team_observation_local": "2026-11-30 07:34",
+  "author_observation_utc": "2026-11-30 02:36:22 UTC",
+  "author_observation_local": "2026-11-30 07:36:22",
+  "ovw_runner_pid": 76673,
+  "ovw_stage": "architecture; camera and offline verification tests",
+  "foreign_runner": {
+    "pid": 91995,
+    "elapsed_at_observation": "09:43",
+    "command": "/private/tmp/rain-01-quality-env/bin/python tools/run.py quality.check --staged"
+  },
+  "foreign_godot": {
+    "pid": 12850,
+    "parent_pid": 91995,
+    "elapsed": "00:00",
+    "mode": "headless check-only",
+    "project": "/var/folders/ky/t3jq24z91jdgvtstvkrkz20h0000gn/T/farm quality Godot 1d1phnru",
+    "script": "res://tools/qa/world/lighting/comparison/scenarios.gd"
+  },
+  "other_observed_process": {
+    "pid": 12844,
+    "owner_worktree": "rain-01-weather-audio",
+    "command": "vue-tsc --noEmit"
+  },
+  "exact_start_and_end": "Foreign quality shell bounds confirmed; individual Godot child intervals remain unknown.",
+  "timeouts_or_failures_so_far": false,
+  "interpretation": "A fully exclusive local window is not claimed. The observed foreign engine was static check-only, not evidence of a native benchmark. Preserve sensitive-stage diagnostics and repeat any affected required gate when the conflicting work has finished.",
+  "team_interval_update": {
+    "timezone": "Asia/Almaty",
+    "quality_shell_opened": "2026-11-30 07:26:41",
+    "wiki_shell_intervals": [
+      {
+        "start": "2026-11-30 07:32:05",
+        "end": "2026-11-30 07:33:51",
+        "exit_code": 1
+      },
+      {
+        "start": "2026-11-30 07:35:25",
+        "end": "2026-11-30 07:36:29",
+        "exit_code": 1
+      }
+    ],
+    "wiki_failure": "Rolldown native binding after export steps",
+    "wiki_profile": "MoonValleyWikiExport",
+    "bounds_are_shell_logs_not_exact_godot_intervals": true,
+    "quality_completion": "not yet confirmed",
+    "further_rain_runs": "held by Team Lead until OVW window released"
+  },
+  "followup_observations": [
+    {
+      "utc": "2026-11-30 02:43:35 UTC",
+      "local": "2026-11-30 07:43:35",
+      "foreign_quality_pid": 91995,
+      "foreign_quality_elapsed": "16:57",
+      "foreign_check_only_pid": 20608,
+      "script": "res://tools/qa/world/water_surface_capture.gd",
+      "ovw_stage": "architecture",
+      "ovw_failures_so_far": false
+    }
+  ],
+  "team_confirmed_quality_completion": {
+    "shell_start_local": "2026-11-30 07:26:41.902304",
+    "shell_end_local": "2026-11-30 07:44:45.716790",
+    "timezone": "Asia/Almaty",
+    "log": "/private/tmp/rain-01-quality-check-01.log",
+    "result": "QUALITY: 0 failed steps; 1083.673s",
+    "exact_check_only_child_intervals": "not reconstructed",
+    "separate_native_benchmark": false
+  },
+  "pre_game_process_snapshot": {
+    "observed_at": "2026-11-30T08:16:17.633819+05:00",
+    "own_runner_pid": 76673,
+    "own_hook_pid": 76677,
+    "own_architecture_pid": 79142,
+    "other_matching_processes": [],
+    "note": "Filtered ps snapshot; no concurrent Godot or RAIN quality process observed at this instant."
+  }
+}
