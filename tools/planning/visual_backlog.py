@@ -37,7 +37,12 @@ def markdown_dependencies(path: Path, prefix: str) -> dict[str, dict]:
             section,
             re.IGNORECASE,
         )
-        blockers = re.search(r"\*\*Внутренние блокеры:\*\*([^\n]*)", section)
+        # Wiki читает всё поле, включая списки; следующее жирное поле завершает его.
+        blockers = re.search(
+            r"^\*\*Внутренние блокеры:\*\*\s*(.*?)(?=^\*\*[^*\n]+\*\*|\Z)",
+            section,
+            re.MULTILINE | re.DOTALL,
+        )
         if not identity or not status or not blockers:
             raise ValueError(prefix + " card requires ID, status and explicit blockers")
         tid = identity[1]
@@ -323,10 +328,13 @@ def browser_index(data: dict) -> str:
         + "</option>"
         for e in data["epics"]
     )
+    counts = f"{len(data['epics'])} эпиков · {len(data['tasks'])} задач"
     return (
         """<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Лунная долина · визуальный план</title>
 <style>body{margin:0;background:#f5f2e9;color:#292b2e;font:16px/1.5 system-ui}header,main{max-width:1200px;margin:auto;padding:24px}h1{font-size:30px;margin:0}a{color:#375968}label{display:block}input,select,button{font:inherit;padding:10px;border:1px solid #8b8e8c;border-radius:6px;background:white;color:#292b2e;max-width:100%;box-sizing:border-box}input{width:100%}.filters{display:grid;grid-template-columns:2fr 2fr 1fr;gap:16px;margin:24px 0}article{padding:18px 0;border-bottom:1px solid #cfcec7}h2{font-size:19px;margin:0}small{color:#555b61}p{margin:8px 0}.meta{font-size:13px;color:#555b61}button{margin:20px 0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #357eae} @media(max-width:650px){.filters{grid-template-columns:1fr}header,main{padding:16px}}</style>
-<header><p>Лунная долина · VIS-00 · 15 октября 2026</p><h1>Новый облик игры</h1><p>25 эпиков · 1037 задач: 200 системных и 837 карточек производства и переноса. Текущие статусы — в карточках.</p><p><a href="AUDIT.md">Аудит</a> · <a href="MVP.md">С чего начать</a> · <a href="TASKS.md">Полные карточки</a> · <a href="README.md">Правила работы</a></p>
+<header><p>Лунная долина · VIS-00 · исходный план 15 октября 2026</p><h1>Новый облик игры</h1><p>"""
+        + counts
+        + """. Текущие статусы — в карточках.</p><p><a href="AUDIT.md">Аудит</a> · <a href="MVP.md">С чего начать</a> · <a href="TASKS.md">Полные карточки</a> · <a href="README.md">Правила работы</a></p>
 <div class="filters"><label>Поиск по ID, названию и описанию<input id="query" type="search" placeholder="Например: скелет, вода, VART-001"></label><label>Эпик<select id="epic"><option value="">Все эпики</option>"""
         + options
         + """</select></label><label>Этап<select id="phase"><option value="">Все этапы</option><option value="foundation">Основание</option><option value="pilot">Эталонный участок</option><option value="content">Контент</option><option value="rollout">Перенос и приёмка</option></select></label></div><p id="count" aria-live="polite"></p></header><main><div id="results"></div><button id="more" type="button">Показать ещё 40</button></main>

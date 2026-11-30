@@ -1,0 +1,35 @@
+{
+  "acceptance": {
+    "accepted_at": "2026-11-29T23:09:45+05:00",
+    "merge": "9398f7305b9b945dc1e5deac740f895fde2323f1",
+    "pr": 107,
+    "required_checks_passed": 10,
+    "review_id": 6104122520
+  },
+  "archive": {
+    "bytes": 19960487,
+    "files": 156,
+    "path": "evidence.zip",
+    "sha256": "9abec3f7ab8bc7d04c7c5abe1b51a0b03ba9d95b24e9cdc03b8dd66438c55e6b"
+  },
+  "base": {
+    "head": "ec0911a379805adf096840d6206f5161e8390393",
+    "tree": "b3eab5b1a23a6633e9bdc38feda2d613cc99d04d"
+  },
+  "candidate": {
+    "head": "70b28a7443171c5439e26c432c1322fef6ab3047",
+    "tree": "b47d5de98030e27c8f6bc559817bf37f6327abda",
+    "version": "0.0.524"
+  },
+  "engine_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+  "event": {
+    "github_artifact_id": 15323315391,
+    "github_job_id": 141431972780,
+    "github_run_id": 46290240658,
+    "github_workflow_result": "success"
+  },
+  "summary": {
+    "path": "summary.json",
+    "sha256": "3abc495f4577a1f052fb6b440170a215fe758614253b0ee8f2e97d3ef7735368"
+  }
+}

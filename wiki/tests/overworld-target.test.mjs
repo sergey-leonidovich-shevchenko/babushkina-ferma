@@ -239,40 +239,53 @@ test('Python visual validation and Wiki read the same canonical FAIR dependencie
   }
 })
 
-test('uppercase FAIR-09 status stays active in both parsers and cannot skip unfinished FAIR-05…08', async () => {
-  const root = new URL('../../', import.meta.url)
-  const source = await readFile(new URL('docs/epics/fair-2026-10/TASKS.md', root), 'utf8')
-  const heading = source.indexOf('## FAIR-09 —')
-  const changed =
-    source.slice(0, heading) +
-    source.slice(heading).replace('**Статус:** backlog', '**Статус:** IN_PROGRESS')
-  const temporary = await mkdtemp(join(tmpdir(), 'fair-uppercase-'))
-  try {
-    await mkdir(join(temporary, 'docs/epics/fair-2026-10'), { recursive: true })
-    await writeFile(join(temporary, 'docs/epics/fair-2026-10/TASKS.md'), changed)
-    const wiki = markdownTasks(changed, { key: 'fair--FAIR' }, { id: 'fair' })
-    const script = [
-      'import json, sys',
-      'from pathlib import Path',
-      'from unittest.mock import patch',
-      'from tools.planning import visual_backlog as plan',
-      'parsed = plan.fair_dependencies(Path(sys.argv[1]))',
-      "with patch.object(plan, 'fair_dependencies', return_value=parsed):",
-      "    print(json.dumps({'tasks': parsed, 'errors': plan.validate(plan.load())}))",
-    ].join('\n')
-    const python = JSON.parse(
-      execFileSync('python3', ['-c', script, temporary], { cwd: root, encoding: 'utf8' })
-    )
-    assert.equal(wiki.find((task) => task.id === 'FAIR-09').status, 'in_progress')
-    assert.equal(python.tasks['FAIR-09'].status, 'in_progress')
-    for (const id of ['FAIR-05', 'FAIR-06', 'FAIR-07', 'FAIR-08']) {
-      assert.notEqual(wiki.find((task) => task.id === id).status, 'done')
-      assert.ok(python.errors.includes(`unfinished dependency: FAIR-09: ${id}`), id)
+for (const format of ['inline', 'multiline'])
+  test(`uppercase FAIR-09 with ${format} blockers cannot skip unfinished FAIR-05…08 in either parser`, async () => {
+    const root = new URL('../../', import.meta.url)
+    const source = await readFile(new URL('docs/epics/fair-2026-10/TASKS.md', root), 'utf8')
+    const heading = source.indexOf('## FAIR-09 —')
+    let changed =
+      source.slice(0, heading) +
+      source.slice(heading).replace('**Статус:** backlog', '**Статус:** IN_PROGRESS')
+    if (format === 'multiline')
+      changed =
+        changed.slice(0, heading) +
+        changed
+          .slice(heading)
+          .replace(
+            /\*\*Внутренние блокеры:\*\*[^\n]*/,
+            '**Внутренние блокеры:**\n\n- FAIR-05\n- `FAIR-06`\n- FAIR-07\n- FAIR-08'
+          )
+    const temporary = await mkdtemp(join(tmpdir(), 'fair-uppercase-'))
+    try {
+      await mkdir(join(temporary, 'docs/epics/fair-2026-10'), { recursive: true })
+      await writeFile(join(temporary, 'docs/epics/fair-2026-10/TASKS.md'), changed)
+      const wiki = markdownTasks(changed, { key: 'fair--FAIR' }, { id: 'fair' })
+      const script = [
+        'import json, sys',
+        'from pathlib import Path',
+        'from unittest.mock import patch',
+        'from tools.planning import visual_backlog as plan',
+        'parsed = plan.fair_dependencies(Path(sys.argv[1]))',
+        "with patch.object(plan, 'fair_dependencies', return_value=parsed):",
+        "    print(json.dumps({'tasks': parsed, 'errors': plan.validate(plan.load())}))",
+      ].join('\n')
+      const python = JSON.parse(
+        execFileSync('python3', ['-c', script, temporary], { cwd: root, encoding: 'utf8' })
+      )
+      assert.equal(wiki.find((task) => task.id === 'FAIR-09').status, 'in_progress')
+      assert.equal(python.tasks['FAIR-09'].status, 'in_progress')
+      const expected = ['FAIR-05', 'FAIR-06', 'FAIR-07', 'FAIR-08']
+      assert.deepEqual(wiki.find((task) => task.id === 'FAIR-09').dependencies, expected)
+      assert.deepEqual(python.tasks['FAIR-09'].dependencies, expected)
+      for (const id of ['FAIR-05', 'FAIR-06', 'FAIR-07', 'FAIR-08']) {
+        assert.notEqual(wiki.find((task) => task.id === id).status, 'done')
+        assert.ok(python.errors.includes(`unfinished dependency: FAIR-09: ${id}`), id)
+      }
+    } finally {
+      await rm(temporary, { recursive: true, force: true })
     }
-  } finally {
-    await rm(temporary, { recursive: true, force: true })
-  }
-})
+  })
 
 test('three yard accents gate overworld without pulling later wildlife; missing cards and cycles fail closed', () => {
   const view = overworldTarget(catalog.tasks, pilot.taskKeys)

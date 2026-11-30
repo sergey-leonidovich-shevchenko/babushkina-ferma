@@ -16,14 +16,22 @@ import IdeaBoard from '../components/IdeaBoard.vue'
 import TaskBoard from '../components/TaskBoard.vue'
 import DevelopmentSearch from '../components/DevelopmentSearch.vue'
 import FirstLocationBoard from '../components/FirstLocationBoard.vue'
+import { catalog } from '../lib/catalog.ts'
+import { firstLocationOverview } from '../lib/first-location.ts'
+import { queueIssue } from '../lib/task-queue.ts'
 
 const route = useRoute()
 const section = computed(() => String(route.params.section ?? 'epics'))
-const firstLocationAccepted = computed(() =>
-  planning.value?.catalog.tasks.some(
-    (task) => task.plan === 'visual' && task.id === 'VMAP-003' && task.status === 'done'
-  )
-)
+// Баннер использует ту же приёмку графа и пилота, что и страница первой локации.
+const firstLocationAccepted = computed(() => {
+  const current = planning.value?.catalog
+  if (!current) return false
+  const pilot = catalog.value?.rolloutQueues?.find((queue) => queue.id === 'village-pilot')
+  const issue = pilot
+    ? queueIssue(pilot, current.tasks)
+    : 'Очередь пилота недоступна. Пересоберите Wiki.'
+  return firstLocationOverview(current, pilot?.taskKeys ?? [], issue).accepted
+})
 const titles: Record<string, string> = {
   'first-location': 'Прогресс по локациям',
   search: 'Поиск по разработке',

@@ -2,6 +2,7 @@
 """Негативные проверки плана: структура не должна ложно обещать готовность или покрытие."""
 
 import copy
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -98,6 +99,46 @@ class VisualBacklogTests(unittest.TestCase):
         a["depends_on"] = [b["id"]]
         b["depends_on"] = [a["id"]]
         self.assertIn("cycle:", self.errors())
+
+    def test_multiline_fair_blockers_cannot_disappear(self) -> None:
+        """Список в настоящем FAIR-09 сохраняет все блокеры и границу следующего поля."""
+        source = plan.ROOT / "docs/epics/fair-2026-10/TASKS.md"
+        original = source.read_text()
+        prefix, section = original.split("## FAIR-09 —", 1)
+        section = section.replace("**Статус:** backlog", "**Статус:** IN_PROGRESS", 1)
+        section = re.sub(
+            r"\*\*Внутренние блокеры:\*\*[^\n]*",
+            "**Внутренние блокеры:**\n\n- FAIR-05\n- `FAIR-06`\n- FAIR-07\n- FAIR-08",
+            section,
+            count=1,
+        )
+        changed = prefix + "## FAIR-09 —" + section
+        read_text = Path.read_text
+
+        def read_fixture(path: Path, encoding: str | None = None, errors: str | None = None) -> str:
+            """Меняет только формат зависимостей в независимом снимке исходной карточки."""
+            if path == source:
+                return changed
+            return read_text(path, encoding=encoding, errors=errors)
+
+        with patch.object(Path, "read_text", read_fixture):
+            self.assertEqual(
+                plan.fair_dependencies()["FAIR-09"]["dependencies"],
+                ["FAIR-05", "FAIR-06", "FAIR-07", "FAIR-08"],
+            )
+            errors = self.errors()
+        for number in range(5, 9):
+            self.assertIn(f"unfinished dependency: FAIR-09: FAIR-{number:02}", errors)
+
+    def test_browser_header_counts_the_current_catalog(self) -> None:
+        """Числа в заголовке меняются вместе с реальным набором, как фильтр и JSON."""
+        for data in [
+            self.data,
+            {**self.data, "epics": self.data["epics"][:-1], "tasks": self.data["tasks"][:-1]},
+        ]:
+            expected = f"{len(data['epics'])} эпиков · {len(data['tasks'])} задач"
+            header = plan.browser_index(data).split('<div class="filters">', 1)[0]
+            self.assertIn(expected, header)
 
     def test_unknown_dependency(self) -> None:
         """Сценарий: опечатка номера не становится неявным внешним блокером."""

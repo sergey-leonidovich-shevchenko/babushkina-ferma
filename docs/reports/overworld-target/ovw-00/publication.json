@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "task": "OVW-00",
+  "date": "2026-11-30",
+  "pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110",
+  "published_head": "25327fbe92a1a320881563d992308f45438b7ae8",
+  "base": "9398f7305b9b945dc1e5deac740f895fde2323f1",
+  "version": "0.0.525",
+  "status": "published_waiting_review_and_ci",
+  "checks": {
+    "commit-25327fbe": {
+      "receipt": "checks/commit-25327fbe.json",
+      "receipt_sha256": "62ba5bb6eaddb5058c1106c95cb8a479ac235b866a282b9ad8a780231285075f",
+      "log": "checks/commit-25327fbe.log",
+      "log_sha256": "f5834037916865a5d6e5e6eda57b1eaf85e5bcd4e3347c0b4761cadbbbcc81fd",
+      "fingerprints_local": "/private/tmp/ovw-00-commit-3xhe4knr/fingerprints.json",
+      "fingerprints_sha256": "d2b19bd77063ad52e23af92d8b4301ecdb22216b2e5e14653b221864e2437833"
+    },
+    "wiki-25327fbe": {
+      "receipt": "checks/wiki-25327fbe.json",
+      "receipt_sha256": "7a7094d82c09c79c91f8aecdb31542021569794f5dee9cd5cf0dbaf0dfd081cf",
+      "log": "checks/wiki-25327fbe.log",
+      "log_sha256": "e135ef8a86d789dc0a17a312b4086c032b047a9d8461239e21d3f036c2e41433",
+      "fingerprints_local": "/private/tmp/ovw-00-wiki-5t536nqy/fingerprints.json",
+      "fingerprints_sha256": "d2b19bd77063ad52e23af92d8b4301ecdb22216b2e5e14653b221864e2437833"
+    }
+  },
+  "results": {
+    "full_hook_exit": 0,
+    "game_tests_passed": 54148,
+    "game_tests_failed": 0,
+    "redraw_normal_passed": 90,
+    "redraw_f10_passed": 90,
+    "wiki_tests_passed": 183,
+    "wiki_tests_failed": 0,
+    "wiki_fresh_export": true,
+    "typescript": "PASS",
+    "vite": "PASS",
+    "browser": {
+      "version": "0.0.525",
+      "total": 231,
+      "done": 95,
+      "remaining": 136,
+      "yard_subset": 6,
+      "console_errors": 0
+    }
+  },
+  "limits": [
+    "Results belong to published head 25327fbe, not a future metadata or review-fix commit.",
+    "Linux-only CLI control is intentionally skipped on macOS and requires CI.",
+    "No runtime implementation, hardware FPS acceptance, VMAP-003 acceptance or task completion is claimed."
+  ],
+  "historical_pre_commit_report": "verification.json",
+  "metadata_followup": {
+    "purpose": "Add actual joint PR URL and retain completed local gates; statuses and dependency graph unchanged.",
+    "pending": [
+      "normal hook for followup commit",
+      "fresh post-bump Wiki",
+      "CI and independent review of final head",
+      "Team Lead decision, merge and accounting"
+    ],
+    "creative_tasks_change": {
+      "path": "docs/epics/ideas/idea-342/TASKS.md",
+      "published_sha256": "a166c88f0a81770ddaef1b61d6328d3dbeba0611632c1a3af4919bcf7a9124e6",
+      "updated_sha256": "32cea8baed1b876e3ab39aad7510c485bb1db386fec489589bcd626a52e7bdb8",
+      "reason": "Joint branch/PR110 and actual completed checks; PR108 history and frozen manifest preserved."
+    }
+  }
+}
