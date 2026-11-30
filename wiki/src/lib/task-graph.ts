@@ -1,0 +1,37 @@
+import type { PlanTask } from './planning.ts'
+
+/** Разворачивает реальные зависимости. Пропуски, неоднозначные ID и циклы запрещают отметку готовности. */
+export function taskClosure(keys: readonly string[], tasks: PlanTask[]) {
+  const byKey = new Map(tasks.map((task) => [task.key, task]))
+  const byId = new Map<string, PlanTask[]>()
+  for (const task of tasks) byId.set(task.id, [...(byId.get(task.id) ?? []), task])
+  const visited = new Set<string>()
+  const visiting = new Set<string>()
+  const issues = new Set<string>()
+  const resolved: PlanTask[] = []
+  function visit(key: string) {
+    if (visiting.has(key)) {
+      issues.add(`Цикл зависимостей: ${key}`)
+      return
+    }
+    if (visited.has(key)) return
+    const task = byKey.get(key)
+    if (!task) {
+      issues.add(`Нет карточки: ${key}`)
+      return
+    }
+    visiting.add(key)
+    for (const id of task.dependencies) {
+      const local = byKey.get(`${task.plan}--${id}`)
+      const candidates = byId.get(id) ?? []
+      const dependency = local ?? (candidates.length === 1 ? candidates[0] : undefined)
+      if (dependency) visit(dependency.key)
+      else issues.add(`Не найдена однозначная зависимость ${id} для ${task.id}`)
+    }
+    visiting.delete(key)
+    visited.add(key)
+    resolved.push(task)
+  }
+  for (const key of keys) visit(key)
+  return { tasks: resolved, issues: [...issues] }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "created_at": "2026-11-29",
+  "generator": "built-in image_gen",
+  "status": "design_target_not_runtime_acceptance",
+  "source": "/Users/sergeyshevchenko/.codex/generated_images/01a1e232-fe24-78a3-a02c-782670e09550/exec-88b1cc4a-3d9e-4f80-b58f-c8c2b0524623.png",
+  "sha256": "f2b5e9f821882fcbffc05e84e06135d20834ff92f52d81402c6ca673ae6a5b27",
+  "pixels": [
+    1620,
+    971
+  ],
+  "world_size": [
+    2880,
+    1728
+  ],
+  "world_grid": 24,
+  "state": "developed_market",
+  "six_buildable_stalls": true,
+  "fisher_on_overworld": false,
+  "supersedes": "v1/concept.png",
+  "decision": "Прямые поручения владельца 29 ноября: приблизить игру к полному концепту; расширить площадь примерно в1,5 раза; показать прилавки; рыбака перенести к пирсу другой локации. Это художественная цель, не готовая игра."
+}

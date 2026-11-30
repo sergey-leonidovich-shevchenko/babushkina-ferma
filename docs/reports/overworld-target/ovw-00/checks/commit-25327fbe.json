@@ -1,0 +1,17 @@
+{
+  "phase": "commit",
+  "profile": "Codex-OVW-00-commit-b1c6b9f681ba47d3bdd6f610df69ae35",
+  "folder": "/private/tmp/ovw-00-commit-3xhe4knr",
+  "exit_code": 0,
+  "probe_exit": 0,
+  "command": [
+    "/usr/bin/git",
+    "commit",
+    "-F",
+    "/private/tmp/ovw-00-commit-message.txt"
+  ],
+  "override_removed": true,
+  "normal_userdata_unchanged": true,
+  "git_config_unchanged": true,
+  "head": "25327fbe92a1a320881563d992308f45438b7ae8"
+}

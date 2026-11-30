@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "task": "OVW-00",
+  "reviewed_head": "25327fbe92a1a320881563d992308f45438b7ae8",
+  "pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110",
+  "status": "local_fixes_waiting_shared_gate",
+  "findings": [
+    {
+      "priority": "P2",
+      "comment": 4733276637,
+      "change": "Read the complete Markdown blocker field through the next bold field; preserve inline/list parity and active status."
+    },
+    {
+      "priority": "P3",
+      "comment": 4733276642,
+      "change": "DevelopmentView uses firstLocationOverview and queueIssue exactly as FirstLocationBoard; real Vue SSR compares five acceptance cases."
+    },
+    {
+      "priority": "P3",
+      "comment": 4733276645,
+      "change": "HTML header uses actual epic/task lengths; regenerate the canonical output."
+    }
+  ],
+  "regressions": {
+    "before_python": "Both current regression cases fail on the exact historical Python module loaded from git show25327fbe, without editing the checkout.",
+    "before_banner": "Real Vue SSR on the unmodified25327fbe component fails only-VMAP-003-done. Initial sandbox also denied the unused Vite WebSocket; the assertion itself was reached. The final SSR runner disables both WebSocket and watching.",
+    "after_python": "23/23 PASS",
+    "after_node": "35/35 PASS including real API-refresh HTTP test; authorized local HTTP repeat after sandbox EPERM, no Godot.",
+    "after_banner": "1/1 PASS with five real Vue states and no socket access/errors.",
+    "other": "Ruff/format, mypy, TypeScript, documentation and diff check PASS."
+  },
+  "logs": {
+    "review-before-python": {
+      "path": "checks/review-before-python.log",
+      "sha256": "693770b3f98d6907b44779fe846afbb095e2a7a8329b3f97a0b70c2edb8323b7"
+    },
+    "review-before-banner": {
+      "path": "checks/review-before-banner.log.gz",
+      "sha256": "12cd1a470c583ea1d929b07bf8b2999570df3948103185bc20c56308e4f9a8fb",
+      "uncompressed_sha256": "cb61b5a76b2c825be3495085f9447458cb85d8c5a6f769d02d9177c79738cc47",
+      "encoding": "gzip; exact original bytes retained, including whitespace in Node assertion output"
+    },
+    "review-after-python": {
+      "path": "checks/review-after-python.log",
+      "sha256": "c9b8d4a08ad2c6b0f0ca80fe38e509498192da82d426e99ebfdd0eaf557b50aa"
+    },
+    "review-after-node": {
+      "path": "checks/review-after-node.log",
+      "sha256": "ce4bd46c9d32f98195c9773cf5faa69f7c2b2059a0710319e0cfd8c60338504e"
+    },
+    "review-after-banner": {
+      "path": "checks/review-after-banner.log",
+      "sha256": "5edeb773ccd1478d46c8185568eb351376dfcd190413a0cd2c33de2b0df7e694"
+    }
+  },
+  "preservation": "No task status, dependency, scope, game runtime or original source manifest changed in this followup. PR110 metadata points both editorial cards at the joint review; PR108 history remains.",
+  "pending": [
+    "Normal hook and fresh post-bump Wiki after assigned shared-machine window",
+    "New exact-head CI and independent review",
+    "Team Lead decision, merge and accounting"
+  ]
+}

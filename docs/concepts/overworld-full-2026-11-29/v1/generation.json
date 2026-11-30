@@ -1,0 +1,13 @@
+{
+  "status": "visual_concept_not_runtime",
+  "created_at": "2026-11-29",
+  "generator": "built-in image_gen",
+  "source": "/Users/sergeyshevchenko/.codex/generated_images/01a1e232-fe24-78a3-a02c-782670e09550/exec-6f74bfaf-98a7-4f31-8bc9-b815a5a10450.png",
+  "sha256": "bdc109c8ad61644a1c50e034ea4419f142e678bbfd4dada6e042afdc2af7d6cd",
+  "references": [
+    "docs/reports/visual-overhaul/vart-001/scene-a.png",
+    "docs/epics/visual-overhaul-2026-10/evidence/overworld-overview.png",
+    "docs/epics/visual-overhaul-2026-10/references/01_target_village_bank.jpg"
+  ],
+  "scope": "Полный художественный концепт первой overworld. Композиция предложена по прямому поручению пользователя; это не изменение игровой карты и не приёмка VMAP."
+}

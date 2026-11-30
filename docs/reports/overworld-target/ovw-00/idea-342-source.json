@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "task": "IDEA-342-00",
+  "source_pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/108",
+  "base": "ec0911a379805adf096840d6206f5161e8390393",
+  "previous_head": "07dcb66fad128f17d8079ee7e81e34269aa7f975",
+  "snapshot_tree": "204b4a11780538d20b1d6029aed093153ef298d5",
+  "status": "editorial snapshot for joint OVW-00; implementation not accepted",
+  "approved_scope": [
+    "IDEA-342-01",
+    "IDEA-342-02",
+    "IDEA-342-03",
+    "IDEA-342-04",
+    "IDEA-342-07"
+  ],
+  "later_scope": [
+    "IDEA-342-05",
+    "IDEA-342-06"
+  ],
+  "patch_sha256": "4da6a0b2e049da985dd67cce33948ca1229b525ccea590f93252cda3769f883c",
+  "followup_sha256": "4c3e847cf812e8d2ef95a8a301dcc31ec9204bd86ea5c6b2dab8ab322698cdcf",
+  "files": [
+    {
+      "path": "docs/backlog/README.md",
+      "bytes": 17443,
+      "sha256": "7febf72327584010bdf2466892f4912b60d0d75f92795189208aaca0941278ec",
+      "git_blob": "1b251b1e003f80b9553dd50b176c02ead16e9178"
+    },
+    {
+      "path": "docs/epics/ideas/README.md",
+      "bytes": 21126,
+      "sha256": "602fa4a7bece5c421861bd4a10260e33db39b7374bd722dcc70439685cd3e882",
+      "git_blob": "0ae3ec8b9cd73b33580beb89fa8879836aa20015"
+    },
+    {
+      "path": "docs/epics/ideas/idea-342/README.md",
+      "bytes": 8639,
+      "sha256": "472d2c78477cc5f36c43f50032628fc56c23c96747506a8d1a4297a7a0b65779",
+      "git_blob": "9fa3143f087aaaaae8240fc1770f04e315070a2b"
+    },
+    {
+      "path": "docs/epics/ideas/idea-342/TASKS.md",
+      "bytes": 27277,
+      "sha256": "9a008464799c848800c0d50e8876ecc40c3e11a56eb9b27fccb637edc06de9ba",
+      "git_blob": "7ae168f79e01e384766b74b9bc97ba5705e0c8cb"
+    },
+    {
+      "path": "wiki/articles/IDEA-342.md",
+      "bytes": 46124,
+      "sha256": "328bb7bdf03be905c6c67a1955902a7a196e4407e7ecc034d2a28fd3704264f5",
+      "git_blob": "a540dcbaebcb9237dbd4d2c38199a51e310e73b4"
+    },
+    {
+      "path": "wiki/articles/idea-feature-epics.md",
+      "bytes": 20813,
+      "sha256": "66d0c02d1f1cf41aed556a9c78264187dc0b3c6c894a02fcdee287f4e313dd20",
+      "git_blob": "a627f910a0670fbb18a33d15207817ba182117df"
+    },
+    {
+      "path": "wiki/articles/index.json",
+      "bytes": 115994,
+      "sha256": "7b0066e895f0ba358ab66bd92343c03ff33cf160fabe25218240dfab97cd6fc4",
+      "git_blob": "a8aadc6c44fa89d1caf39ee5c8d8e99af3696bff"
+    },
+    {
+      "path": "wiki/planning/assessments.json",
+      "bytes": 116351,
+      "sha256": "1414779b73929b388cfa6107e75ff81cdcb2265192f615154d2edeeba2498518",
+      "git_blob": "e960b8de4360ae0d5ab09a794388beafdcccd688"
+    },
+    {
+      "path": "wiki/planning/sources.json",
+      "bytes": 96253,
+      "sha256": "43b74cf66d1a892c115a60be3490b9a7630c435bc88c053b3203b539071f3008",
+      "git_blob": "dc3b245c65f4134af1bf60add2dfee53f307e8a8"
+    },
+    {
+      "path": "wiki/planning/state.json",
+      "bytes": 1185068,
+      "sha256": "32fb7fa051ebd829fa842927e35be64c61490ca7de40cbec5855e488d6742cab",
+      "git_blob": "2bc90799b0e54b4629c52dff047023907e564166"
+    },
+    {
+      "path": "wiki/scripts/prepare.mjs",
+      "bytes": 13126,
+      "sha256": "ad2c0e09d3a65e4c7447c91012c297e380c4bc07cffbb3640116d29bf82f8656",
+      "git_blob": "9d021027bb46cb6bcdb0a23e1ac25e4e2721b5f2"
+    },
+    {
+      "path": "wiki/tests/ambient-yard.test.mjs",
+      "bytes": 3236,
+      "sha256": "e474714ec3880973c00344e8846cf760974b9833ff03872714f33b0299f3d34d",
+      "git_blob": "7f1489ef50e99bbf3c2f6baff906d9fd1dce00ee"
+    }
+  ],
+  "integration": "Apply to the joint OVW-00 candidate with one owner per ID. Merge JSON records by ID, preserve both sets of sources/index entries and all other user decisions. Keep whole IDEA-342 proposed, its approved slice is explicit in notes. Formal external dependencies require actual VSCENE/VSTALL sources. PR108 remains draft until joint exact-head review."
+}

@@ -1,5 +1,7 @@
 import type { PlanTask } from './planning.ts'
 import { locationPortions } from './first-location.ts'
+import { taskClosure as roadmapClosure } from './task-graph.ts'
+export { taskClosure as roadmapClosure } from './task-graph.ts'
 
 export interface RoadmapCard {
   id: string
@@ -95,7 +97,7 @@ export function roadmapStages(tasks: PlanTask[], pilotKeys: readonly string[]): 
       title: '1. Живописная и плавная первая локация',
       marker: 'Первая локация принята',
       outcome:
-        'Довести эталон A до всей overworld: рисунок, движение, свет и измеренная плавность.',
+        'Повторить полный эталон 29 ноября: расширенная overworld, шесть прилавков, герои, свет и измеренная плавность.',
       cards: [
         card(
           'overworld',
@@ -243,42 +245,6 @@ export function roadmapStages(tasks: PlanTask[], pilotKeys: readonly string[]): 
       ],
     },
   ]
-}
-
-/** Разворачивает реальные зависимости. Пропуски, неоднозначные ID и циклы запрещают отметку готовности. */
-export function roadmapClosure(keys: readonly string[], tasks: PlanTask[]) {
-  const byKey = new Map(tasks.map((task) => [task.key, task]))
-  const byId = new Map<string, PlanTask[]>()
-  for (const task of tasks) byId.set(task.id, [...(byId.get(task.id) ?? []), task])
-  const visited = new Set<string>()
-  const visiting = new Set<string>()
-  const issues = new Set<string>()
-  const resolved: PlanTask[] = []
-  function visit(key: string) {
-    if (visiting.has(key)) {
-      issues.add(`Цикл зависимостей: ${key}`)
-      return
-    }
-    if (visited.has(key)) return
-    const task = byKey.get(key)
-    if (!task) {
-      issues.add(`Нет карточки: ${key}`)
-      return
-    }
-    visiting.add(key)
-    for (const id of task.dependencies) {
-      const local = byKey.get(`${task.plan}--${id}`)
-      const candidates = byId.get(id) ?? []
-      const dependency = local ?? (candidates.length === 1 ? candidates[0] : undefined)
-      if (dependency) visit(dependency.key)
-      else issues.add(`Не найдена однозначная зависимость ${id} для ${task.id}`)
-    }
-    visiting.delete(key)
-    visited.add(key)
-    resolved.push(task)
-  }
-  for (const key of keys) visit(key)
-  return { tasks: resolved, issues: [...issues] }
 }
 
 /** Счётчик шага уникален; общие задачи могут быть видны в нескольких карточках, но не умножают прогресс. */

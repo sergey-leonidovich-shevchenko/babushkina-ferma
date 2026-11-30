@@ -1,0 +1,43 @@
+✔ yard accents precede the map while wildlife keeps its later gate (37.551674ms)
+✔ yard guide renders direct epic and task destinations (143.565697ms)
+✔ development banner and location board share full graph and pilot acceptance (2667.236358ms)
+✔ location portions contain their mapped cards once and count only canonical done (39.84013ms)
+✔ next location statuses do not change first portion, and a missing card is flagged (85.258259ms)
+✔ history keeps the native bridge comparison alongside accepted proof (16.430721ms)
+✔ first location resolves all selected epics without changing the catalog (221.999276ms)
+✔ early FAIR and selected goods are first-location work, later expansion remains separate (67.945045ms)
+✔ map and release progress exclude other locations and later releases (56.229702ms)
+✔ live changes update active cards and per-epic counts (71.870296ms)
+✔ current technical work is visible without accepting or inflating the map (56.764781ms)
+✔ history uses canonical done, stable dates, and bounded route/support scopes (2.646485ms)
+✔ only the canonical final acceptance completes the first location (89.762594ms)
+✔ catalog-wide scopes and missing epic data remain explicit (14.565549ms)
+✔ API refresh keeps active work and completion history coherent (986.673132ms)
+✔ whole-map scope includes every visible production family once, and agrees with release totals (210.778189ms)
+✔ full target sequence keeps every dependency ahead and waits instead of skipping a blocked task (100.080797ms)
+✔ remaining tasks refresh from canonical statuses; final done alone never accepts the scene (123.198181ms)
+✔ missing production and cross-plan cycles disable recommendation and acceptance (75.160247ms)
+✔ absent or stale historical pilot never silently shrinks the complete task count (26.981782ms)
+✔ reference bytes and future shop/fisher ownership stay explicit (23.681063ms)
+✔ published target articles retain real images and navigable task/acceptance links (110.84788ms)
+✔ real stall trade and its nine item owners gate overworld; later construction stays outside (78.264614ms)
+✔ Python visual validation and Wiki read the same canonical FAIR dependencies (151.683454ms)
+✔ uppercase FAIR-09 with inline blockers cannot skip unfinished FAIR-05…08 in either parser (920.731829ms)
+✔ uppercase FAIR-09 with multiline blockers cannot skip unfinished FAIR-05…08 in either parser (744.705526ms)
+✔ three yard accents gate overworld without pulling later wildlife; missing cards and cycles fail closed (128.511118ms)
+✔ Python and Wiki agree on original multi-part IDEA-342 IDs and dependencies (107.945193ms)
+✔ release roadmap covers 10 demo maps and all 30 existing maps without losing canonical tasks (211.224247ms)
+✔ demo and full release gates require complete previous stages and refresh with canonical statuses (369.147537ms)
+✔ missing map or stale pilot never appears as a complete release (88.890212ms)
+✔ dependency traversal deduplicates and rejects cycles and ambiguous external IDs (0.454584ms)
+✔ hero guide is published and reachable from the release roadmap (67.547866ms)
+✔ demo requires both hero production and acceptance, including missing task failures (249.235735ms)
+✔ editorial workspace stays valid and rollout does not mutate decisions or canonical statuses (237.057405ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3722.074554

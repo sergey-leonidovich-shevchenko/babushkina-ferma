@@ -67,7 +67,7 @@ async function illustration(path, destination) {
 }
 
 /** Обогащает главы безопасным HTML и заменяет внутренние ссылки адресами wiki. */
-async function renderGuides(entries, destination, planning, queues) {
+export async function renderGuides(entries, destination, planning, queues) {
   const md = new MarkdownIt({ html: false, linkify: true, typographer: true })
   for (const entry of entries.filter((value) => value.markdown)) {
     const tokens = md.parse(entry.markdown, {})
