@@ -31,10 +31,13 @@
 
 Два исходных ZIP GitHub сохранены целиком. Входной архив содержит 84 файла и 2 840 614 байт. Штатный маршрут содержит 51 файл и 8 243 824 байта. Квитанция закрепляет источник, объёмы, SHA-256 архивов и сводок. [Квитанция](../native-ci-01/archive.json) · [Сводка входа](../native-ci-01/entry-summary.json) · [Сводка маршрута](../native-ci-01/route-summary.json)
 
-Используйте Python 3.11, Pillow и временную копию исходников с точным одобренным HEAD. `CLOSEOUT` указывает на абсолютный путь к каталогу этой инструкции в копии с отчётом. Команда повторно проверяет вход и штатный маршрут, сверяя исходные ZIP и обе сводки.
+Используйте Python 3.11 и Pillow. Задайте `SOURCE` абсолютным путём к чистой временной копии исходников с HEAD `0211ece0e28e60f8dba893ba363803c1dc7c647a` и доступной историей принятой реализации. Задайте `CLOSEOUT` абсолютным путём к каталогу этой инструкции в копии с отчётом. Читатель проверяет ревизию исходников и повторно сверяет вход, штатный маршрут, исходные ZIP и обе сводки.
 
 ```sh
-cd "$SOURCE"
-git checkout --detach 0211ece0e28e60f8dba893ba363803c1dc7c647a
-python3 "$CLOSEOUT/replay.py" --repo "$PWD"
+(
+  set -eu
+  : "${SOURCE:?Set SOURCE to the checked implementation directory}"
+  : "${CLOSEOUT:?Set CLOSEOUT to the closeout directory}"
+  python3 "$CLOSEOUT/replay.py" --repo "$SOURCE"
+)
 ```
