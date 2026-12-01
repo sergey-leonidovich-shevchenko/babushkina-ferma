@@ -7685,7 +7685,8 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-010-visual-task",
-      "evidence": []
+      "evidence": [],
+      "result": "Реализация открыта на ревью. Нативная серия и приёмка бюджета ожидаются. [PR №118](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/118)."
     },
     {
       "id": "VCOMPAT-001",

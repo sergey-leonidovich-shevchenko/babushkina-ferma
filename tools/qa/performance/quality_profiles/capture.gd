@@ -29,13 +29,10 @@ func _start() -> void:
 	await super._start()
 
 
-## Runs after the timestamp boundary and after the base class writes every raw input.
-func _write(name: String, content: String) -> void:
-	if name == "run.json" and error.is_empty():
-		var metadata: Dictionary = JSON.parse_string(content)
+## Добавляет доказательство происхождения после записи сырых данных.
+func _finalize_metadata(metadata: Dictionary) -> void:
+	if error.is_empty():
 		metadata["native_origin"] = Native.record(_origin, profile, output, RAW_FILES)
-		content = JSON.stringify(metadata) + "\n"
-	super._write(name, content)
 
 
 ## Apply after ordinary scene startup and before the inherited warmup.

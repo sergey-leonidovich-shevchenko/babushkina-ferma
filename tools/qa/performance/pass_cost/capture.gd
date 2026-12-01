@@ -441,9 +441,15 @@ func _finish() -> void:
 		"audio_enabled": game.audio_enabled,
 		"reduced_motion": game.settings_state.reduced_motion,
 	}
+	_finalize_metadata(metadata)
 	_write("run.json", JSON.stringify(metadata) + "\n")
 	print(_task_id(), " ", omitted, " ", ticks, " ticks / ", frame_count, " intervals ", error)
 	quit(0 if error.is_empty() else 2)
+
+
+## Привязывает метаданные к уже записанным файлам до сериализации.
+func _finalize_metadata(_metadata: Dictionary) -> void:
+	pass
 
 
 func _write_csv(name: String, fields: Array, buffer: PackedFloat64Array, count: int) -> void:

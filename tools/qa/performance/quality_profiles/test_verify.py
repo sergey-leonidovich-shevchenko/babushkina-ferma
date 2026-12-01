@@ -57,9 +57,10 @@ class QualityProfilesReaderTests(unittest.TestCase):
             altered["quality"][key] = bad
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "settings differ"):
                 reader.verify_quality("high", initial, altered)
-        for bad in (True, 7):
-            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "VSync"):
-                reader.verify_quality("high", initial, {**final, "vsync": bad})
+        reader.verify_quality("high", {**initial, "vsync": 0}, {**final, "vsync": 0})
+        for bad_vsync in (True, 7, 0.0, 1.0):
+            with self.subTest(bad_vsync=bad_vsync), self.assertRaisesRegex(ValueError, "VSync"):
+                reader.verify_quality("high", initial, {**final, "vsync": bad_vsync})
 
     def test_compute_method_is_bound_to_engine_argv(self) -> None:
         capture_args = ["--script", "res://" + reader.CAPTURE, "--"]
