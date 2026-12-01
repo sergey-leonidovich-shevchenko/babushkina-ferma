@@ -10,11 +10,16 @@
 extends RefCounted
 
 const GamePreviewBootstrap := preload("res://scripts/core/game_preview_bootstrap.gd")
+const OverworldQuality := preload("res://scripts/presentation/overworld_quality.gd")
 
 
 ## Выполняет последовательную инициализацию сервисов, данных, preview-режимов и сцены.
 static func initialize(game: Node) -> void:
 	preload("res://scripts/presentation/visual_sampling_system.gd").preserve_legacy(game)
+	if ProjectSettings.has_setting(OverworldQuality.SETTING):
+		OverworldQuality.apply(
+			game as CanvasItem, ProjectSettings.get_setting(OverworldQuality.SETTING)
+		)
 	_initialize_services(game)
 	_initialize_world(game)
 	preload("res://scripts/presentation/viewport_world_context.gd").bind(game)

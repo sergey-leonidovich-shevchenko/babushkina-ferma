@@ -7,6 +7,9 @@ const Version := preload("res://scripts/presentation/visual_version.gd")
 const Buildings := preload("res://scripts/systems/building_system.gd")
 const Audio := preload("res://scripts/systems/audio_system.gd")
 const Menus := preload("res://scripts/systems/menu_system.gd")
+const Lamp := preload("res://scripts/presentation/village_lamp_visual.gd")
+const Settings := preload("res://scripts/systems/settings_system.gd")
+const OverworldQuality := preload("res://scripts/presentation/overworld_quality.gd")
 
 
 ## Проверяет независимость владельцев, наследование и полную сохранность игрового снимка.
@@ -43,6 +46,7 @@ func run() -> void:
 	)
 	_test_tints(first)
 	_test_values(first)
+	_test_high(first, child, second)
 	for location: String in ["cave", "moon_glade", "village_market", "cellar_workshop"]:
 		first.set("current_location", location)
 		Quality.set_profile(first, Quality.OFF)
@@ -56,6 +60,7 @@ func run() -> void:
 	expect(Save.snapshot(second) == peer_before, "peer save remains byte-equivalent data")
 	first.free()
 	second.free()
+	_test_overworld_profiles()
 	_test_saved_routes()
 
 
@@ -99,6 +104,92 @@ func _test_values(owner: Node2D) -> void:
 	Quality.set_profile(owner, "off")
 	expect(not Quality.decorative_enabled(owner), "home off skips its optional window ray")
 	owner.set("current_location", "overworld")
+
+
+## Проверяет повторное переключение сетки High, доступность и старый свет при откате.
+func _test_high(owner: Node2D, child: Node2D, peer: Node2D) -> void:
+	var standard := Lamp.glow_mesh()
+	var high := Lamp.glow_mesh(0, true)
+	expect(standard != high, "high and standard use separate cached meshes")
+	expect(
+		standard.get_surface_count() == 1 and high.get_surface_count() == 1,
+		"both lamp meshes use one surface"
+	)
+	var standard_vertices: PackedVector3Array = standard.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var high_vertices: PackedVector3Array = high.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	expect(standard_vertices.size() == 576, "standard glow remains at 24 sectors")
+	expect(high_vertices.size() == 1152, "high glow uses 48 sectors")
+	for requested: StringName in [Quality.HIGH, Quality.STANDARD, Quality.HIGH]:
+		Quality.set_profile(owner, requested)
+		var active := Quality.profile(child)
+		expect(active == requested, "child follows repeated overworld profile changes")
+		expect(Quality.profile(peer) == Quality.STANDARD, "peer retains standard")
+		expect(Quality.decorative_enabled(owner), "both profiles retain decorative light")
+		var dusk := Palette.tint(1140.0)
+		expect(Quality.tint(owner, dusk) == dusk, "both profiles retain the dusk tint")
+		var expected := high if active == Quality.HIGH else standard
+		expect(Lamp.glow_mesh(3, active == Quality.HIGH) == expected, "no mesh crosses cache keys")
+
+	var settings: Settings.SettingsState = owner.get("settings_state")
+	var original_motion := settings.reduced_motion
+	settings.reduced_motion = true
+	expect(Quality.profile(child) == Quality.HIGH, "reduced motion preserves static high light")
+	owner.set("current_location", "cottage_interior")
+	expect(Quality.profile(child) == Quality.STANDARD, "high uses standard in the cottage")
+	owner.set("current_location", "overworld")
+	owner.set_meta(Version.FLAG, false)
+	expect(Quality.profile(child) == Quality.STANDARD, "visual rollback takes priority over high")
+	var retained_profile: StringName = owner.get_meta(Quality.META)
+	expect(retained_profile == Quality.HIGH, "rollback retains requested high")
+	owner.remove_meta(Version.FLAG)
+	expect(Quality.profile(child) == Quality.HIGH, "new visuals restore requested high")
+	settings.reduced_motion = original_motion
+
+	Lamp._glows[Lamp.HIGH_GLOW_SEGMENTS] = ArrayMesh.new()
+	expect(Lamp.glow_mesh(0, true) == standard, "missing high surface falls back to standard")
+	expect(Lamp.glow_mesh() == standard, "failed high does not overwrite standard mesh")
+	Lamp._glows[Lamp.HIGH_GLOW_SEGMENTS] = high
+	expect(Lamp.glow_mesh(1, true) == high, "restored high remains shared across facings")
+	Quality.set_profile(owner, Quality.STANDARD)
+
+
+## Проверяет общий профиль деревни и приоритет отдельной настройки освещения.
+func _test_overworld_profiles() -> void:
+	var game := make_game() as Node2D
+	game.set("current_location", "overworld")
+	var before: Dictionary = Save.snapshot(game)
+	var cases := [
+		[OverworldQuality.STANDARD, Quality.STANDARD, "normal", "normal"],
+		[OverworldQuality.LOW, Quality.LOW, "low", "low"],
+		[OverworldQuality.HIGH, Quality.HIGH, "normal", "normal"],
+		[OverworldQuality.FALLBACK, Quality.OFF, "static", "low"],
+		["unknown", Quality.STANDARD, "normal", "normal"],
+	]
+	for row: Array in cases:
+		OverworldQuality.apply(game, row[0])
+		var expected_light: StringName = row[1]
+		var expected_water: String = row[2]
+		var expected_wind: String = row[3]
+		var water: String = game.get_meta(OverworldQuality.Water.QUALITY)
+		var wind: String = game.get_meta(OverworldQuality.Wind.QUALITY)
+		expect(
+			Quality.profile(game) == expected_light, "coordinated profile applies village lighting"
+		)
+		expect(water == expected_water, "profile sets water quality")
+		expect(wind == expected_wind, "profile sets wind quality")
+		expect(Save.snapshot(game) == before, "coordinated profiles preserve the full save")
+	OverworldQuality.apply(game, OverworldQuality.FALLBACK)
+	expect(not game.has_meta(Version.FLAG), "fallback does not set the independent rollback")
+	game.set("current_location", "cottage_interior")
+	expect(Quality.profile(game) == Quality.STANDARD, "village fallback leaves the cottage intact")
+	game.set("current_location", "overworld")
+	Quality.set_profile(game, Quality.LOW)
+	expect(Quality.profile(game) == Quality.LOW, "explicit lighting override still takes priority")
+	game.remove_meta(Quality.META)
+	expect(Quality.profile(game) == Quality.OFF, "removing override restores village fallback")
+	game.set_meta(Version.FLAG, false)
+	expect(Quality.profile(game) == Quality.STANDARD, "visual rollback overrides village fallback")
+	game.free()
 
 
 ## Загружает реальные старые JSON и делает настоящую запись/чтение только своего тестового файла.

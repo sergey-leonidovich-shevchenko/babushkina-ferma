@@ -102,6 +102,10 @@ python3 tools/run.py qa.camera.reference_zoom_perf verify >/dev/null
 python3 tools/run.py qa.camera.test_reference_zoom
 python3 tools/run.py qa.performance.test_perf_contract
 python3 tools/run.py qa.performance.pass_cost.test_verify
+python3 tools/run.py qa.performance.quality_profiles.test_verify
+python3 tools/run.py qa.performance.quality_profiles.test_origin
+python3 tools/run.py qa.performance.quality_profiles.test_admit
+python3 tools/run.py qa.performance.quality_profiles.test_night
 python3 tools/run.py qa.performance.texture_budget.test_evidence
 python3 tools/run.py qa.performance.overdraw.test_verify
 python3 tools/run.py qa.performance.decor_batching.test_verify

@@ -7640,7 +7640,7 @@
       "id": "VPERF-010",
       "epic": "VPERF",
       "title": "Принять профили качества",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",

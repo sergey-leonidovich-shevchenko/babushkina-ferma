@@ -92,6 +92,10 @@ func _configure_profile() -> void:
 		game.set_meta(Probe.OMITTED_PASS, StringName(omitted))
 
 
+func _configure_lighting() -> void:
+	Light.set_profile(game, Light.OFF if omitted == "light" else Light.STANDARD)
+
+
 ## Принимает отдельный userdata и два срока. Headless пишет только пробу маршрута.
 func _initialize() -> void:
 	for argument in OS.get_cmdline_user_args():
@@ -163,7 +167,7 @@ func _start() -> void:
 	WorldProjection.set_reference_zoom(game, 1.2)
 	game.update_camera()
 	Pose.reset(game)
-	Light.set_profile(game, Light.OFF if omitted == "light" else Light.STANDARD)
+	_configure_lighting()
 	game.set_process(not route_only)
 	if not route_only:
 		root.mode = Window.MODE_WINDOWED

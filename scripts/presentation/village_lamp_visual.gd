@@ -8,8 +8,9 @@ const Profile := preload("res://assets/game/locations/overworld/lamps/profile.js
 const Events := preload("res://scripts/systems/world_event_system.gd")
 const WorldProfile := preload("res://scripts/systems/world_visual_profile_system.gd")
 const Legacy := preload("res://assets/game/locations/overworld/modular/prop_lamp_v1.png")
+const HIGH_GLOW_SEGMENTS := 48
 static var _shadow: ArrayMesh
-static var _glow: ArrayMesh
+static var _glows: Dictionary[int, ArrayMesh] = {}
 
 
 ## Выбирает самостоятельный негорящий рисунок; старое заднее направление разрешается передним.
@@ -69,7 +70,12 @@ static func draw_shadow(canvas: CanvasItem, ground: Vector2, direction: int = 0)
 
 ## Рисует мягкое свечение в экранном проходе атмосферы; общую трансформацию и материал не меняет.
 static func draw_glow(
-	canvas: CanvasItem, screen_ground: Vector2, zoom: float, darkness: float, direction: int = 0
+	canvas: CanvasItem,
+	screen_ground: Vector2,
+	zoom: float,
+	darkness: float,
+	direction: int = 0,
+	high: bool = false
 ) -> void:
 	if not Version.enabled(canvas):
 		var legacy_center := screen_ground - Vector2(0, 62) * zoom
@@ -86,7 +92,7 @@ static func draw_glow(
 		return
 	var center := screen_ground + emitter(Vector2.ZERO, direction) * zoom
 	canvas.draw_mesh(
-		glow_mesh(direction),
+		glow_mesh(direction, high),
 		null,
 		Transform2D(0.0, Vector2(zoom, zoom), 0.0, center),
 		Color(1, 1, 1, strength)
@@ -113,20 +119,29 @@ static func shadow(_direction: int = 0) -> ArrayMesh:
 	return _shadow
 
 
-## Соединяет радиальные уровни плавной альфой; один mesh разделяется всеми фонарями и ракурсами.
-static func glow_mesh(_direction: int = 0) -> ArrayMesh:
-	if _glow != null:
-		return _glow
+## Переиспользует сетку ореола по числу секторов; пустой High возвращает сетку Standard.
+static func glow_mesh(_direction: int = 0, high: bool = false) -> ArrayMesh:
+	var data: Dictionary = Profile.data.glow
+	var standard_segments: int = data.segments
+	var segments := HIGH_GLOW_SEGMENTS if high else standard_segments
+	if not _glows.has(segments):
+		_glows[segments] = _build_glow_mesh(data, segments)
+	var mesh: ArrayMesh = _glows[segments]
+	if high and mesh.get_surface_count() == 0:
+		return glow_mesh()
+	return mesh
+
+
+## Соединяет одни и те же радиальные уровни для обоих разрешений ореола.
+static func _build_glow_mesh(data: Dictionary, segments: int) -> ArrayMesh:
 	var vertices := PackedVector3Array()
 	var colors := PackedColorArray()
-	var data: Dictionary = Profile.data.glow
 	var r: float = data.color[0]
 	var g: float = data.color[1]
 	var b_color: float = data.color[2]
 	var rgb := Color(r, g, b_color, 1)
 	var radii: Array = data.radii
 	var alpha: Array = data.alpha
-	var segments: int = data.segments
 	for ring: int in radii.size() - 1:
 		var inner: float = radii[ring]
 		var outer: float = radii[ring + 1]
@@ -147,8 +162,7 @@ static func glow_mesh(_direction: int = 0) -> ArrayMesh:
 				var opacity: float = pair[1]
 				vertices.append(Vector3(point.x, point.y, 0))
 				colors.append(Color(rgb.r, rgb.g, rgb.b, opacity))
-	_glow = _mesh(vertices, colors)
-	return _glow
+	return _mesh(vertices, colors)
 
 
 ## Формирует один общий цветной ArrayMesh без текстур или покадрового readback.

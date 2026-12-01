@@ -1,0 +1,79 @@
+name: VPERF-010 overworld quality profiles
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/vperf-010.yml'
+      - 'tools/qa/performance/quality_profiles/**'
+      - 'scripts/presentation/overworld_quality.gd'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-quality-profiles:
+    name: Four quality profiles on one X11 route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      VPERF_QUALITY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ env.VPERF_QUALITY_HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install dependencies and verify the reader
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation xvfb xauth openbox libgl1-mesa-dri libglx-mesa0
+          python -m pip install Pillow==11.3.0
+          python tools/run.py qa.performance.quality_profiles.test_verify
+          python tools/run.py qa.performance.quality_profiles.test_origin
+          python tools/run.py qa.performance.quality_profiles.test_admit
+          python tools/run.py qa.performance.quality_profiles.test_night
+      - name: Download and verify Godot 4.7.1
+        run: |
+          capture_dir="$RUNNER_TEMP/vperf-010"
+          mkdir -p "$capture_dir"
+          archive="$capture_dir/godot.zip"
+          curl -fsSL -o "$archive" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$archive" | sha256sum -c -
+          unzip -q "$archive" -d "$capture_dir"
+          engine="$capture_dir/Godot_v4.7.1-stable_linux.x86_64"
+          chmod +x "$engine"
+          printf 'FARM_GODOT_BIN=%s\nVPERF_QUALITY_OUTPUT=%s\n' "$engine" "$capture_dir/evidence" >> "$GITHUB_ENV"
+      - name: Measure all four profiles sequentially
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' bash -eu -o pipefail -c '
+            openbox --sm-disable > "$RUNNER_TEMP/vperf-010/window-manager.txt" 2>&1 &
+            wm=$!
+            trap '\''kill "$wm" 2>/dev/null || true'\'' EXIT
+            python tools/run.py qa.performance.quality_profiles.collect \
+              --output "$VPERF_QUALITY_OUTPUT" --expected-head "$VPERF_QUALITY_HEAD" 2>&1 |
+              tee "$RUNNER_TEMP/vperf-010/collection.txt"
+          '
+      - name: Replay measurements from the raw files
+        run: |
+          set -o pipefail
+          python tools/run.py qa.performance.quality_profiles.verify \
+            --output "$VPERF_QUALITY_OUTPUT" --expected-head "$VPERF_QUALITY_HEAD" |
+            tee "$RUNNER_TEMP/vperf-010/replay.json"
+      - name: Retain raw captures and partial failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vperf-010-quality-profiles-${{ github.run_attempt }}
+          path: |
+            ${{ env.VPERF_QUALITY_OUTPUT }}/
+            ${{ runner.temp }}/vperf-010/collection.txt
+            ${{ runner.temp }}/vperf-010/replay.json
+            ${{ runner.temp }}/vperf-010/window-manager.txt
+          if-no-files-found: warn
+          retention-days: 30

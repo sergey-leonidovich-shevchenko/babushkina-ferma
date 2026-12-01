@@ -56,6 +56,7 @@ static func draw_lights(game: Node2D, darkness: float) -> void:
 		return
 	if game.current_location != "overworld":
 		return
+	var high := LightQuality.profile(game) == LightQuality.HIGH
 	# Корпус остаётся сухим; отдельный профиль привязывает свет к измеренному центру стекла.
 	for prop: Dictionary in (
 		VillageLayoutSystem.PROP_PLACEMENTS + VillageLayoutSystem.SCENIC_PLACEMENTS
@@ -64,7 +65,7 @@ static func draw_lights(game: Node2D, darkness: float) -> void:
 			continue
 		var position: Vector2 = prop.position
 		var screen := WorldSpace.world_to_screen(game, position + Vector2(0, 24))
-		Lamp.draw_glow(game, screen, WorldSpace.zoom(game), darkness)
+		Lamp.draw_glow(game, screen, WorldSpace.zoom(game), darkness, 0, high)
 	var day: int = game.day
 	var minutes: float = game.game_minutes
 	if WorldEvents.eclipse_active(day, minutes):

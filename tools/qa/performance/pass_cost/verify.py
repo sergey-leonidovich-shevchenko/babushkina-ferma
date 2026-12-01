@@ -213,6 +213,7 @@ def inspect(
     expected_version: str,
     *,
     task: str = c.TASK,
+    independent_passes: tuple[str, ...] = c.VARIANTS[1:],
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     data = c.read(path / "run.json")
     launch = c.read(path / "launch.json")
@@ -272,7 +273,7 @@ def inspect(
             and endpoint["vsync_requested"] == 1
             and endpoint["vsync"] == data["initial"]["vsync"]
             and endpoint["window"] == endpoint["framebuffer"] == [1152, 648]
-            and all(endpoint[key] is (key != variant) for key in c.VARIANTS[1:]),
+            and all(endpoint[key] is (key != variant) for key in independent_passes),
             "native framebuffer, focus or independent pass differs",
         )
     c.require(

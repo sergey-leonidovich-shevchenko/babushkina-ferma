@@ -366,7 +366,7 @@ MultiMesh применяется только после сравнения; г�
 
 ## VPERF-010 — Принять профили качества
 
-Статус: `backlog` · P0 · этап `foundation` · `engineering`
+Статус: `in_progress` · P0 · этап `foundation` · `engineering`
 
 Low, standard и high имеют документированные пределы и fallback; ухудшение графики не меняет симуляцию
 
