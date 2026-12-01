@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "task": "WIKI-007",
+  "implementation": {
+    "pull_request": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/116",
+    "reviewed_head": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+    "reviewed_tree": "e5a2f68b971ed98e9dcc63260a5946d562979106",
+    "accepted_merge": "57126d3f99901ea15939bf35e95327a5c7d3c480",
+    "accepted_tree": "58ad1c0b77b0de1176bf6dd4135aa4caee6fc5ff",
+    "accepted_parents": [
+      "e42630ef583b8af179dc74286e65ef7e0158fef2",
+      "db1adfe01b738ccbf66c176bc06177c43d21bcd8"
+    ],
+    "merged_at": "2026-12-01T12:11:23+05:00",
+    "version": "0.0.532",
+    "review": {
+      "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/116#pullrequestreview-6126617918",
+      "verdict": "approved_in_comment",
+      "resolved_thread": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/116#discussion_r4748864513"
+    },
+    "ci": {
+      "successful": 9,
+      "checks": [
+        {
+          "id": 142447007904,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590538431/job/142447007904"
+        },
+        {
+          "id": 142447008250,
+          "name": "Wiki quality gate",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590538431/job/142447008250"
+        },
+        {
+          "id": 142447008349,
+          "name": "Fixed-input reproduction (macos-x64)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590538431/job/142447008349"
+        },
+        {
+          "id": 142447008477,
+          "name": "Fixed-input reproduction (linux-x64)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590538431/job/142447008477"
+        },
+        {
+          "id": 142447041746,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590548455/job/142447041746"
+        },
+        {
+          "id": 142447041867,
+          "name": "Fixed-input reproduction (macos-x64)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590548455/job/142447041867"
+        },
+        {
+          "id": 142447041919,
+          "name": "Fixed-input reproduction (linux-x64)",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590548455/job/142447041919"
+        },
+        {
+          "id": 142447042019,
+          "name": "Wiki quality gate",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590548455/job/142447042019"
+        },
+        {
+          "id": 142447042170,
+          "name": "Exact-head X11 comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+          "html_url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46590548493/job/142447042170"
+        }
+      ]
+    }
+  },
+  "local_checks_of_reviewed_head": {
+    "receipts": [
+      {
+        "phase": "commit",
+        "head": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+        "started_at": "2026-12-01T10:04:13.409620+05:00",
+        "finished_at": "2026-12-01T11:23:09.893935+05:00",
+        "exit_code": 0,
+        "probe_exit": 0,
+        "override_removed": true,
+        "normal_userdata_unchanged": true,
+        "git_config_unchanged": true
+      },
+      {
+        "phase": "wiki",
+        "head": "db1adfe01b738ccbf66c176bc06177c43d21bcd8",
+        "started_at": "2026-12-01T11:23:39.310733+05:00",
+        "finished_at": "2026-12-01T11:24:37.028935+05:00",
+        "exit_code": 0,
+        "probe_exit": 0,
+        "override_removed": true,
+        "normal_userdata_unchanged": true,
+        "git_config_unchanged": true
+      }
+    ],
+    "receipt_sha256": {
+      "commit": "5fa1ba9dab99cd65e8a7a3a75d6a6b910e49d8dfa3e058733af97fde4bca653e",
+      "wiki": "bc37df10c41651b62f27f60ff05fb8f8f39a87400d979e368c1f61ef1f400ab7"
+    },
+    "browser": {
+      "version": "0.0.532",
+      "pr_link_visible": true,
+      "pr_href": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/116",
+      "before": 231,
+      "after": 134,
+      "progress": "97/231"
+    },
+    "hook": {
+      "quality_failed_steps": 0,
+      "architecture_suites": 147,
+      "game_passed": 54148,
+      "game_failed": 0,
+      "redraw_normal_passed": 90,
+      "redraw_f10_passed": 90,
+      "redraw_failed": 0
+    },
+    "wiki": {
+      "node_passed": 185,
+      "node_failed": 0,
+      "typescript": "pass",
+      "production_build": "pass",
+      "export": "fresh"
+    }
+  },
+  "accepted_tree_catalogue": {
+    "total_tasks": 2130,
+    "first_location": {
+      "total": 231,
+      "accepted": 98,
+      "remaining": 133
+    },
+    "implementation_card_status": "in_progress"
+  }
+}
