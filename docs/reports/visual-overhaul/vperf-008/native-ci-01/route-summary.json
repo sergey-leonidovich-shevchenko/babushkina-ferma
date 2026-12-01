@@ -1,0 +1,339 @@
+{
+  "source": {
+    "schema": 1,
+    "task": "VPERF-008",
+    "series": "standard-route",
+    "head": "0211ece0e28e60f8dba893ba363803c1dc7c647a",
+    "tree": "0e6044453bbdaadef134cc5491e2b28959574da8",
+    "entry_replay_sha256": "043099e82c842f062abd34a0956dfdee1f660caf8e725fdfc2ade49cfd74c70d",
+    "runner": [
+      "46476143523",
+      "1"
+    ],
+    "source_files": {
+      "docs/reports/visual-overhaul/vbase-001/native/run-1/native.json": "c5b7bcce7d7ac9c284ab5b902e3c8447fd54b1a100af3cad565b8a75002a0727",
+      "tools/qa/performance/pass_cost/capture.gd": "ae32c1ec4fcbda99566848b4a35a80b9cec612c30156a13db53ab4fda7ca419d",
+      "tools/qa/camera/visual_camera_points.gd": "2c3e44fd91c7a3ed1ce93f448d0447127955db5380b9f86c5325b8e2894220b7",
+      "docs/reports/visual-overhaul/vbase-003/camera-points.json": "3848320b5130ce3b29baf65a0a6ca1705e0675f2186d28934cc9d8ff9f2df7b8"
+    },
+    "export_paths": [
+      "project.godot",
+      "main.tscn",
+      "VERSION",
+      "assets",
+      "scripts",
+      "level_designs",
+      "tools/qa/camera/visual_camera_points.gd",
+      "docs/reports/visual-overhaul/vbase-003/camera-points.json",
+      "docs/.gdignore",
+      "docs/reports/visual-overhaul/vbase-003/.gdignore",
+      "tools/qa/performance/pass_cost/capture.gd",
+      "docs/reports/visual-overhaul/vbase-001/native/run-1/native.json"
+    ],
+    "schedule": [
+      [
+        "repeat-1",
+        "baseline",
+        30
+      ],
+      [
+        "repeat-2",
+        "baseline",
+        30
+      ],
+      [
+        "repeat-3",
+        "baseline",
+        30
+      ],
+      [
+        "long-cycle",
+        "baseline",
+        600
+      ]
+    ],
+    "engine_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+    "host": {
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpu_count": 4,
+      "ram_bytes": 16760320000
+    },
+    "complete": true,
+    "artifacts": {
+      "engine-version.txt": "8622b83adb8ff4f6854f097f3df07cb4e52f6c4c0ad910bbecff40c4bccee64b",
+      "import.txt": "2fa036d38159969d35f9f9307932c010aed8958419752442462225e7378b8a2a",
+      "long-cycle/baseline/after.png": "701d55e5fb3fb99b5596bb2a6e8fa7dc60f74fa5d7a6165fd551bf318c9cf5bb",
+      "long-cycle/baseline/before.png": "f9a458cceba9018b7a60adb1217e1cc42434a6ae7611b6f9b0809c2dfa27cd5a",
+      "long-cycle/baseline/cpu-rss.json": "9dd74cca7ad754eedf8e85323af47b35896d1f4d3cc00aff8064feec9f810409",
+      "long-cycle/baseline/engine.log": "0921ec5730232dd3dfe1413887bcabe3cfdab296a284996931216aa44d677cfc",
+      "long-cycle/baseline/frames.csv.gz": "41a7db0e1f9e3fa07dc304cbc57c58572dbb8e15125196f28508a4e837b6af1c",
+      "long-cycle/baseline/launch.json": "d49903b7afb51ff507795c75bc51113e778387f8563166925d30066dc6e6bedc",
+      "long-cycle/baseline/run.json": "6ecaa7bff04ed758f89cb97db862ce60be3d7826f82db1ab2fdf01b11acd2c0a",
+      "long-cycle/baseline/save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+      "long-cycle/baseline/save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+      "long-cycle/baseline/stdout.txt": "d7938eaabedfe2001ec5b34298c4c376d13350b823b96be37449b4519bf94be0",
+      "long-cycle/baseline/trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b",
+      "repeat-1/baseline/after.png": "a60b8fa3ec4e551516c1d06a87c020e2fe7a8745441c0f578e8641e870745b02",
+      "repeat-1/baseline/before.png": "f9a458cceba9018b7a60adb1217e1cc42434a6ae7611b6f9b0809c2dfa27cd5a",
+      "repeat-1/baseline/cpu-rss.json": "17bb5d9c458a706dc8b7a069c93aa9163d021968e767a094c380ebaffdb4b55b",
+      "repeat-1/baseline/engine.log": "35d0101c528f61904abc6d3ec4fb043483976ac71fc43aeba9cc8b98beed432c",
+      "repeat-1/baseline/frames.csv.gz": "5b3ea8fcc44c5188efa27b626cd58742973a03f326649e17d6441d5426cd1375",
+      "repeat-1/baseline/launch.json": "2f0933df6e529997b3b14321016db7637786a80a5fbc130911ec6a2c81069012",
+      "repeat-1/baseline/run.json": "0af26d46a1e4a23383b99662a7e75ecdf91befddd1c47f9271b152e328a54179",
+      "repeat-1/baseline/save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+      "repeat-1/baseline/save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+      "repeat-1/baseline/stdout.txt": "f353080ae7400abdc2afcb22d3d1d245759ab2c8b32297d108de836bb71a544a",
+      "repeat-1/baseline/trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+      "repeat-2/baseline/after.png": "a60b8fa3ec4e551516c1d06a87c020e2fe7a8745441c0f578e8641e870745b02",
+      "repeat-2/baseline/before.png": "f9a458cceba9018b7a60adb1217e1cc42434a6ae7611b6f9b0809c2dfa27cd5a",
+      "repeat-2/baseline/cpu-rss.json": "09f600f6494395f851623eb15a5051fb6c2860174a2836607ab617de7068886e",
+      "repeat-2/baseline/engine.log": "35d0101c528f61904abc6d3ec4fb043483976ac71fc43aeba9cc8b98beed432c",
+      "repeat-2/baseline/frames.csv.gz": "d1bbb4de226a8527bc8e5f40fe7349d189e1d1dd38fdde3d4ca7906719e5b8a1",
+      "repeat-2/baseline/launch.json": "26b938dd2fc231ebecb9eacd93b180f188d43e7da7f055f744e0514d3cd6130d",
+      "repeat-2/baseline/run.json": "d7ae3cec2e2fb3570d83ed5d4b9ff91941ccf8c37d94e953590dd9f852394bc1",
+      "repeat-2/baseline/save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+      "repeat-2/baseline/save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+      "repeat-2/baseline/stdout.txt": "f353080ae7400abdc2afcb22d3d1d245759ab2c8b32297d108de836bb71a544a",
+      "repeat-2/baseline/trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+      "repeat-3/baseline/after.png": "a60b8fa3ec4e551516c1d06a87c020e2fe7a8745441c0f578e8641e870745b02",
+      "repeat-3/baseline/before.png": "f9a458cceba9018b7a60adb1217e1cc42434a6ae7611b6f9b0809c2dfa27cd5a",
+      "repeat-3/baseline/cpu-rss.json": "2eef826ab5b38db7555538a14352c64e4761c788e8023bad5b603714c70fc7da",
+      "repeat-3/baseline/engine.log": "a36185be63ed058dd425f38a9afc373d77df932c77309941d91495f71a09b8f6",
+      "repeat-3/baseline/frames.csv.gz": "81e5a4134b3f0cb25dba21aadf8f077ac7b09314f7b4cadedfc823f02787ac4d",
+      "repeat-3/baseline/launch.json": "6493bf57c929531d89d91dc3f1b1e57e1eb61c3a66ec38e8d6438f38614fed33",
+      "repeat-3/baseline/run.json": "233b143e772c4c2dbb4c9a10723d031c0655f8c4b0abc4fbb878f391b69067a2",
+      "repeat-3/baseline/save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+      "repeat-3/baseline/save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+      "repeat-3/baseline/stdout.txt": "a9b3add0ecf1881f6ace91e1eda72b6741d9c58b09caf7bf89d9e69c60062e6a",
+      "repeat-3/baseline/trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff"
+    }
+  },
+  "presentation": [
+    "X11",
+    "opengl3",
+    "llvmpipe (LLVM 20.1.2, 256 bits)",
+    null,
+    0
+  ],
+  "runs": {
+    "repeat-1": {
+      "interval_count": 898,
+      "sample_wall_s": 30.002289,
+      "frame_interval_ms": {
+        "p50": 33.278999999999996,
+        "p95": 36.8947,
+        "p99": 38.688559999999995,
+        "max": 129.894
+      },
+      "draw_calls": {
+        "p50": 183.0,
+        "p95": 244.14999999999998,
+        "p99": 247.0,
+        "max": 250.0
+      },
+      "engine_process_ms": {
+        "p50": 28.868,
+        "p95": 121.24,
+        "p99": 323.709,
+        "max": 323.709
+      },
+      "engine_physics_ms": {
+        "p50": 4.999,
+        "p95": 6.696,
+        "p99": 7.688,
+        "max": 7.688
+      },
+      "engine_static_bytes_max": 144665592.0,
+      "engine_texture_bytes_max": 634028110.0,
+      "intervals_over_33_4_ms": 417,
+      "late_fraction": 0.4643652561247216,
+      "process": {
+        "sample_count": 6,
+        "sampled_wall_s": 25.00183562,
+        "user_cpu_s": 57.1,
+        "system_cpu_s": 0.85,
+        "mean_cpu_cores": 2.317829813809487,
+        "rss_bytes": {
+          "first": 1085411328,
+          "last": 1085411328,
+          "max": 1085411328
+        }
+      },
+      "observer_buffer_bytes": 20260800,
+      "gpu_time_ms": null,
+      "loops": 1,
+      "maintenance_cycles": 0,
+      "simulation": {
+        "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+        "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+        "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+        "final_weather": "clear"
+      }
+    },
+    "repeat-2": {
+      "interval_count": 898,
+      "sample_wall_s": 30.02826,
+      "frame_interval_ms": {
+        "p50": 33.271,
+        "p95": 37.12455,
+        "p99": 39.62637999999999,
+        "max": 131.457
+      },
+      "draw_calls": {
+        "p50": 180.0,
+        "p95": 244.0,
+        "p99": 247.0,
+        "max": 250.0
+      },
+      "engine_process_ms": {
+        "p50": 28.395,
+        "p95": 122.875,
+        "p99": 326.559,
+        "max": 326.559
+      },
+      "engine_physics_ms": {
+        "p50": 5.177,
+        "p95": 6.604,
+        "p99": 7.552,
+        "max": 7.552
+      },
+      "engine_static_bytes_max": 144665592.0,
+      "engine_texture_bytes_max": 634028110.0,
+      "intervals_over_33_4_ms": 427,
+      "late_fraction": 0.4755011135857461,
+      "process": {
+        "sample_count": 6,
+        "sampled_wall_s": 25.001502995,
+        "user_cpu_s": 56.97,
+        "system_cpu_s": 0.83,
+        "mean_cpu_cores": 2.311861011378368,
+        "rss_bytes": {
+          "first": 1066745856,
+          "last": 1066745856,
+          "max": 1066745856
+        }
+      },
+      "observer_buffer_bytes": 20260800,
+      "gpu_time_ms": null,
+      "loops": 1,
+      "maintenance_cycles": 0,
+      "simulation": {
+        "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+        "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+        "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+        "final_weather": "clear"
+      }
+    },
+    "repeat-3": {
+      "interval_count": 902,
+      "sample_wall_s": 30.012141,
+      "frame_interval_ms": {
+        "p50": 33.0065,
+        "p95": 35.413599999999995,
+        "p99": 39.75482,
+        "max": 122.854
+      },
+      "draw_calls": {
+        "p50": 183.0,
+        "p95": 243.94999999999993,
+        "p99": 247.0,
+        "max": 250.0
+      },
+      "engine_process_ms": {
+        "p50": 29.543,
+        "p95": 115.14,
+        "p99": 322.816,
+        "max": 322.816
+      },
+      "engine_physics_ms": {
+        "p50": 4.77,
+        "p95": 6.678,
+        "p99": 7.655,
+        "max": 7.655
+      },
+      "engine_static_bytes_max": 144665592.0,
+      "engine_texture_bytes_max": 634028110.0,
+      "intervals_over_33_4_ms": 313,
+      "late_fraction": 0.34700665188470065,
+      "process": {
+        "sample_count": 6,
+        "sampled_wall_s": 25.001622589,
+        "user_cpu_s": 57.4,
+        "system_cpu_s": 0.87,
+        "mean_cpu_cores": 2.3306487326001446,
+        "rss_bytes": {
+          "first": 1068462080,
+          "last": 1068462080,
+          "max": 1068462080
+        }
+      },
+      "observer_buffer_bytes": 20260800,
+      "gpu_time_ms": null,
+      "loops": 1,
+      "maintenance_cycles": 0,
+      "simulation": {
+        "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+        "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+        "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+        "final_weather": "clear"
+      }
+    },
+    "long-cycle": {
+      "interval_count": 17750,
+      "sample_wall_s": 600.026722,
+      "frame_interval_ms": {
+        "p50": 33.615,
+        "p95": 37.244099999999996,
+        "p99": 39.47303999999999,
+        "max": 126.471
+      },
+      "draw_calls": {
+        "p50": 177.0,
+        "p95": 240.0,
+        "p99": 243.0,
+        "max": 500.0
+      },
+      "engine_process_ms": {
+        "p50": 28.27,
+        "p95": 31.4,
+        "p99": 33.021,
+        "max": 322.348
+      },
+      "engine_physics_ms": {
+        "p50": 5.2,
+        "p95": 6.36,
+        "p99": 6.951,
+        "max": 7.493
+      },
+      "engine_static_bytes_max": 146952490.0,
+      "engine_texture_bytes_max": 634028110.0,
+      "intervals_over_33_4_ms": 10166,
+      "late_fraction": 0.5727323943661972,
+      "process": {
+        "sample_count": 120,
+        "sampled_wall_s": 595.057554362,
+        "user_cpu_s": 1331.72,
+        "system_cpu_s": 22.81,
+        "mean_cpu_cores": 2.2763008217789618,
+        "rss_bytes": {
+          "first": 1070927872,
+          "last": 1069043712,
+          "max": 1070927872
+        }
+      },
+      "observer_buffer_bytes": 22176000,
+      "gpu_time_ms": null,
+      "loops": 39,
+      "maintenance_cycles": 19,
+      "simulation": {
+        "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b",
+        "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+        "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+        "final_weather": "wind"
+      }
+    }
+  },
+  "gpu_time_ms": null
+}

@@ -7543,7 +7543,7 @@
       "id": "VPERF-008",
       "epic": "VPERF",
       "title": "Проверить тёплый и холодный вход",
-      "status": "backlog",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7579,13 +7579,20 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-008-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-008/PLAN.md",
+        "docs/reports/visual-overhaul/vperf-008/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-008/native-ci-01/archive.json",
+        "docs/reports/visual-overhaul/vperf-008/native-ci-01/entry-summary.json",
+        "docs/reports/visual-overhaul/vperf-008/native-ci-01/route-summary.json"
+      ],
+      "result": "Принято 30 ноября 2026 на 0211ece0 после независимого ревью и 10 проверок GitHub. В Linux/X11 с llvmpipe медианы трёх замеров до первого кадра составили 274,633 / 91,673 мс для первого и повторного входа в деревню и 71,341 / 28,084 мс для шкафа. Четыре PNG сняты отдельно. Штатный маршрут прошёл три повтора по 30 с и 600-секундный цикл, p95 длинной серии 37,2441 мс. Сохранены оба исходных ZIP. [Принятый PR №111](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/111)."
     },
     {
       "id": "VPERF-009",
       "epic": "VPERF",
       "title": "Провести длительный цикл",
-      "status": "backlog",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7621,7 +7628,13 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-009-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-009/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-009/native-ci-01/summary.json",
+        "docs/reports/visual-overhaul/vperf-009/native-ci-01/archive.json",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/106"
+      ],
+      "result": "Принято 30 ноября 2026 на e82e9e1d после независимого ревью и 11 проверок GitHub. На Linux/X11 с llvmpipe пройдено 20 кругов за 2703,314 с, подтверждены 120 переходных и 89 периодических очисток. После прогрева оба ряда RSS выросли на 4,625 МиБ, наклоны у домашнего якоря и по пикам +0,138 и +0,121 МиБ/мин. Результаты уложились в пороги данного маршрута. Статический счётчик Godot отдельно вырос на 0,84 МиБ. [PR №106](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/106)."
     },
     {
       "id": "VPERF-010",

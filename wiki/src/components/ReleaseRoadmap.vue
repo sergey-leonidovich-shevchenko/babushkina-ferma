@@ -14,10 +14,12 @@ const selected = computed(() =>
   stages.value.flatMap((stage) => stage.cards).find((card) => card.id === selectedId.value)
 )
 const filter = ref('')
+const hideCompleted = ref(false)
 const filteredTasks = computed(() => {
   const query = filter.value.toLocaleLowerCase('ru').trim()
   return (
     selected.value?.tasks
+      .filter((task) => !hideCompleted.value || task.status !== 'done')
       .filter((task) => `${task.id} ${task.title}`.toLocaleLowerCase('ru').includes(query))
       .sort(
         (left, right) =>
@@ -179,10 +181,38 @@ function restoreFocus() {
           Найти задачу в карточке
           <input v-model="filter" type="search" placeholder="ID или название" />
         </label>
-        <p class="muted" role="status">
-          Показано {{ filteredTasks.length }} из {{ selected.tasks.length }}
+        <div class="roadmap-task-controls">
+          <button
+            class="roadmap-completed-toggle"
+            type="button"
+            role="switch"
+            :aria-checked="hideCompleted"
+            aria-controls="roadmap-task-list"
+            @click="hideCompleted = !hideCompleted"
+          >
+            <span class="roadmap-toggle-track" aria-hidden="true" />
+            Скрыть завершённые
+          </button>
+          <p class="muted" role="status">
+            Показано {{ filteredTasks.length }} из {{ selected.tasks.length }}
+          </p>
+        </div>
+        <p v-if="!filteredTasks.length" class="muted">
+          {{
+            filter.trim()
+              ? hideCompleted
+                ? 'По заданным фильтрам задач не найдено. Измените запрос или выключите скрытие завершённых.'
+                : 'По вашему запросу задач не найдено. Попробуйте другое название или ID.'
+              : hideCompleted && selected.tasks.length
+                ? 'Все задачи этой карточки завершены. Выключите переключатель, чтобы посмотреть их.'
+                : 'В этой карточке пока нет задач.'
+          }}
         </p>
-        <ol class="location-portion-tasks" aria-label="Задачи дорожной карты">
+        <ol
+          id="roadmap-task-list"
+          class="location-portion-tasks"
+          aria-label="Задачи дорожной карты"
+        >
           <li v-for="task in filteredTasks" :key="task.key">
             <RouterLink :to="developmentPath('tasks', task.key)">
               <span class="planning-code">
