@@ -443,6 +443,8 @@ VPERF-009. Профильные проверки `qa.performance.soak.test_route
 
 ## Проверки отдельной wiki
 
+WIKI-007: проверить переключатель завершённых задач в настоящем диалоге `ReleaseRoadmap` по сценарию [QA_CHECKLIST.md](QA_CHECKLIST.md), включая совместный поиск, пустой список, порядок, счётчики, клавиатуру и 390 px. Выполнить существующие тесты `release-roadmap.test.mjs` и `development-view.test.mjs`, TypeScript, сборку и полный `pnpm check`; общий hook остаётся обязательным.
+
 Общий контракт иконок проверяется `ItemIconContractSuite` в полном наборе и профильно через `tools/assets/contracts/item_icon_contract_review.gd`. Для художественной ревизии выполнить `python3 tools/run.py dev.art_review.check_art_review` и `python3 tools/run.py dev.art_review.test_art_review`: весь реестр должен быть покрыт партиями без повторов, каждый исходный PNG имеет правильный хеш/размер, цвет и рамка валидны. Этот контроль не заменяет выбор дизайна или художественный просмотр. После новых предметов/ресурсов снимок и партии пересоздаются инструментами, указанными в плане.
 
 Для изменений в `wiki/` дополнительно выполните `pnpm check` в этой папке: актуальный экспорт Godot → проверка ссылок и спрайтов → TypeScript → production-сборка → Node-тесты. Игровые проверки перед commit/push также обязательны. CI содержит независимый job wiki с Godot и Node 24.

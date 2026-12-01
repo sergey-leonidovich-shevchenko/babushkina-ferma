@@ -146,6 +146,53 @@
 .roadmap-dialog .location-portion-tasks {
   overflow: visible;
 }
+.roadmap-task-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0;
+}
+.roadmap-task-controls p {
+  margin: 0;
+}
+.roadmap-completed-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.roadmap-toggle-track {
+  position: relative;
+  flex: 0 0 36px;
+  height: 22px;
+  border-radius: 12px;
+  background: var(--muted);
+}
+.roadmap-toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.roadmap-completed-toggle[aria-checked='true'] .roadmap-toggle-track {
+  background: var(--green);
+}
+.roadmap-completed-toggle[aria-checked='true'] .roadmap-toggle-track::after {
+  transform: translateX(14px);
+}
 .roadmap-dialog .location-portion-tasks li {
   padding-left: 0;
   padding-right: 0;
