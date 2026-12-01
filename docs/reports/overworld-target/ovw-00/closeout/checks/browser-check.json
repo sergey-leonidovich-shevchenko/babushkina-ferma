@@ -1,0 +1,13 @@
+{
+  "head": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+  "version": "0.0.526",
+  "url": "http://127.0.0.1:4188/#/development/first-location",
+  "done": 96,
+  "total": 231,
+  "remaining": 135,
+  "next_in_catalog": "VPERF-009",
+  "card_pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110",
+  "console_errors": [],
+  "mode": "static saved catalog; Vite proxy excluded",
+  "shared_wiki_updated": false
+}
