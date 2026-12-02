@@ -1,0 +1,189 @@
+diff --git a/tools/qa/world/lighting/daycycle/capture.gd b/tools/qa/world/lighting/daycycle/capture.gd
+index f66f91efed835a256722901937f06ee8929f3bd6..02f807859e2277101b89acc1fbf2e64ad047c3af 100644
+--- a/tools/qa/world/lighting/daycycle/capture.gd
++++ b/tools/qa/world/lighting/daycycle/capture.gd
+@@ -1,5 +1,7 @@
+ extends SceneTree
+ 
++const WaterControl := preload("res://tools/qa/world/lighting/inventory_cases.gd")
++
+ const Cases := preload("res://tools/qa/world/lighting/daycycle/scenarios.gd")
+ const Fixture := preload("res://tools/qa/world/lighting/daycycle/game.gd")
+ const Twins := preload("res://tools/qa/world/lighting/daycycle/viewports.gd")
+@@ -96,6 +98,18 @@ func _start() -> void:
+ ## Записывает пиксели и полные состояния; неправильный global tint проверяется отдельным PNG.
+ func _capture(id: String, entry: Dictionary) -> void:
+ 	await Cases.redraw(self, game, 6)
++	var control := OS.get_environment("FARM_VLIGHT_WATER_CONTROL")
++	var control_case := (
++		not control.is_empty() and game.current_location == "overworld" and id.ends_with("-legacy")
++	)
++	var water: Dictionary = {"mode": control, "hidden": {}}
++	if control_case:
++		if control not in ["native", "full"]:
++			failures.append("unknown water deck control")
++			return
++		water.original = WaterControl.deck_control(game)
++		water.before = WaterControl.deck_control(game, 0 if control == "full" else -1)
++		await Cases.redraw(self, game, 2)
+ 	var before := Cases.state(game)
+ 	game.draw_records.clear()
+ 	game.observe_draw = true
+@@ -105,6 +119,9 @@ func _capture(id: String, entry: Dictionary) -> void:
+ 		"before": before, "after": Cases.state(game), "draws": game.draw_records.duplicate(true)
+ 	}
+ 	row.file = _png(id + ".png")
++	if control_case:
++		water.after = WaterControl.deck_control(game)
++		row.water_deck_control = water
+ 	var screen := WorldSpace.world_to_screen(game, game.player)
+ 	var stretch := game.get_viewport().get_stretch_transform()
+ 	row.stretch = [
+@@ -117,8 +134,11 @@ func _capture(id: String, entry: Dictionary) -> void:
+ 	var background := game.get_node("WorldBackground") as CanvasItem
+ 	background.visible = false
+ 	root.transparent_bg = true
++	var hud_before := WaterControl.deck_control(game) if control_case else {}
+ 	await Cases.redraw(self, game, 4)
+ 	row.hud = _png(id + "-hud.png")
++	if control_case:
++		water.hud = {"before": hud_before, "after": WaterControl.deck_control(game)}
+ 	game.hud_only = false
+ 	background.visible = true
+ 	root.transparent_bg = false
+@@ -126,14 +146,24 @@ func _capture(id: String, entry: Dictionary) -> void:
+ 		row.hidden = {}
+ 		for target: String in ["hero", "threat"]:
+ 			game.hidden_target = target
++			var hidden_before := WaterControl.deck_control(game) if control_case else {}
+ 			await Cases.redraw(self, game, 4)
+ 			row.hidden[target] = _png(id + "-" + target + "-hidden.png")
++			if control_case:
++				water.hidden[target] = {
++					"before": hidden_before, "after": WaterControl.deck_control(game)
++				}
+ 		game.hidden_target = ""
+ 	if id == "street-dusk-palette" and not baseline:
+ 		game.bad_hud = true
+ 		await Cases.redraw(self, game, 4)
+ 		row.bad_hud = _png(id + "-bad-hud.png")
+ 		game.bad_hud = false
++	if control_case:
++		if control == "full":
++			WaterControl.deck_control(game, 1)
++		await Cases.redraw(self, game, 2)
++		water.restored = WaterControl.deck_control(game)
+ 	frames[id] = row
+ 	if before != Cases.state(game):
+ 		failures.append(id + ": draw changed complete state")
+diff --git a/tools/qa/world/lighting/inventory_cases.gd b/tools/qa/world/lighting/inventory_cases.gd
+index f80406f06a4c4b6028d56c0ead4878e71ca96a13..71bca748de22910357c482333add3e066f5df7aa 100644
+--- a/tools/qa/world/lighting/inventory_cases.gd
++++ b/tools/qa/world/lighting/inventory_cases.gd
+@@ -74,3 +74,27 @@ static func settle(tree: SceneTree, games: Array[Observer], milliseconds: int) -
+ 		for game: Observer in games:
+ 			game.queue_redraw()
+ 		await tree.process_frame
++
++
++## Изолирует отсечение водных проходов внутри этого диагностического кадра.
++static func deck_control(game: Node, setting: int = -1) -> Dictionary:
++	if game.get("current_location") != "overworld":
++		return {}
++	var background := game.get_node("WorldBackground")
++	var bottom := background.get("water_layer") as CanvasItem
++	var surface := background.get("water_surface") as CanvasItem
++	if (
++		bottom == null
++		or surface == null
++		or typeof(bottom.get("trim_decks")) != TYPE_BOOL
++		or typeof(surface.get("trim_decks")) != TYPE_BOOL
++	):
++		return {}
++	if setting >= 0:
++		bottom.set("trim_decks", setting == 1)
++		surface.set("trim_decks", setting == 1)
++	return {
++		"bottom": bottom.get("trim_decks"),
++		"surface": surface.get("trim_decks"),
++		"visible": bottom.is_visible_in_tree() and surface.is_visible_in_tree(),
++	}
+diff --git a/tools/qa/world/lighting/quality/capture.gd b/tools/qa/world/lighting/quality/capture.gd
+index 508f7420aa18723d5ee522de953d196ab01b4a58..e2bf5b407947de2715dd26cc6b9bf452db2aa246 100644
+--- a/tools/qa/world/lighting/quality/capture.gd
++++ b/tools/qa/world/lighting/quality/capture.gd
+@@ -1,5 +1,7 @@
+ extends SceneTree
+ 
++const WaterControl := preload("res://tools/qa/world/lighting/inventory_cases.gd")
++
+ const Cases := preload("res://tools/qa/world/lighting/quality/cases.gd")
+ const Fixture := preload("res://tools/qa/world/lighting/quality/game.gd")
+ const Measure := preload("res://tools/qa/world/lighting/quality/measure.gd")
+@@ -107,6 +109,20 @@ func _start() -> void:
+ ## Читаемость целей проверяет их production ROI без действительного прохода отрисовки.
+ func _capture(id: String) -> void:
+ 	await Cases.redraw(self, game, 6)
++	var control := OS.get_environment("FARM_VLIGHT_WATER_CONTROL")
++	var control_case := (
++		not control.is_empty()
++		and game.current_location == "overworld"
++		and id.ends_with("-standard")
++	)
++	var water: Dictionary = {"mode": control, "hidden": {}}
++	if control_case:
++		if control not in ["native", "full"]:
++			failures.append("unknown water deck control")
++			return
++		water.original = WaterControl.deck_control(game)
++		water.before = WaterControl.deck_control(game, 0 if control == "full" else -1)
++		await Cases.redraw(self, game, 2)
+ 	var before := Cases.state(game, baseline)
+ 	game.draw_records.clear()
+ 	game.observe_draw = true
+@@ -121,6 +137,9 @@ func _capture(id: String) -> void:
+ 		"hidden": {},
+ 		"hidden_passes": {},
+ 	}
++	if control_case:
++		water.after = WaterControl.deck_control(game)
++		row.water_deck_control = water
+ 	var window := DisplayServer.window_get_size()
+ 	row.observation = {
+ 		"window": [window.x, window.y],
+@@ -144,15 +163,23 @@ func _capture(id: String) -> void:
+ 	for target: String in ["door", "enemy", "resource"]:
+ 		game.hidden_target = target
+ 		game.hidden_passes.clear()
++		var hidden_before := WaterControl.deck_control(game) if control_case else {}
+ 		await Cases.redraw(self, game, 4)
+ 		row.hidden[target] = _png(id + "-" + target + "-hidden.png")
++		if control_case:
++			water.hidden[target] = {
++				"before": hidden_before, "after": WaterControl.deck_control(game)
++			}
+ 		row.hidden_passes[target] = game.hidden_passes.duplicate()
+ 	game.hidden_target = ""
+ 	game.hud_only = true
+ 	background.visible = false
+ 	root.transparent_bg = true
++	var hud_before := WaterControl.deck_control(game) if control_case else {}
+ 	await Cases.redraw(self, game, 4)
+ 	row.hud = _png(id + "-hud.png")
++	if control_case:
++		water.hud = {"before": hud_before, "after": WaterControl.deck_control(game)}
+ 	game.hud_only = false
+ 	background.visible = true
+ 	root.transparent_bg = false
+@@ -161,6 +188,11 @@ func _capture(id: String) -> void:
+ 		await Cases.redraw(self, game, 4)
+ 		row.bad_hud = _png(id + "-bad-hud.png")
+ 		game.bad_hud = false
++	if control_case:
++		if control == "full":
++			WaterControl.deck_control(game, 1)
++		await Cases.redraw(self, game, 2)
++		water.restored = WaterControl.deck_control(game)
+ 	frames[id] = row
+ 	if before != Cases.state(game, baseline):
+ 		failures.append(id + ": draw changed complete gameplay/owner state")

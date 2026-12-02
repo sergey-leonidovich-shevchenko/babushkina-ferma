@@ -1,0 +1,109 @@
+name: VLIGHT water-only diagnostic
+
+on:
+  push:
+    branches:
+      - codex/vperf-010-light-water-diagnostic
+    paths:
+      - '.github/workflows/vlight-water-diagnostic.yml'
+      - 'tools/qa/diagnostics/vlight-water/**'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  water-diagnostic:
+    if: github.repository == 'sergey-leonidovich-shevchenko/babushkina-ferma'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CANDIDATE_HEAD: 7021c58c4a14d92bf17a45da4d17d48497309c92
+      ACCEPTED_MAIN: 9c61324a6c822cb7708ffed41619a5de5f30fc0a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: diagnostic-branch
+          persist-credentials: false
+          sparse-checkout: tools/qa/diagnostics/vlight-water
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          ref: ${{ env.CANDIDATE_HEAD }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Prepare the exact read-only references and QA overlay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          work="$RUNNER_TEMP/vlight-water"
+          package="$GITHUB_WORKSPACE/diagnostic-branch/tools/qa/diagnostics/vlight-water"
+          mkdir -p "$work/overlay" "$work/references" "$work/artifact"
+          git -C "$GITHUB_WORKSPACE/source" fetch --no-tags --depth=1 origin "$ACCEPTED_MAIN"
+          test "$(git -C "$GITHUB_WORKSPACE/source" rev-parse HEAD)" = "$CANDIDATE_HEAD"
+          printf '%s  %s\n' 3bfa1155ab9367c628f57fb554d3565f31dbd63cc7445992b25990420109af88 "$package/diagnostic-water-only.patch" | sha256sum -c -
+          git -C "$GITHUB_WORKSPACE/source" archive "$CANDIDATE_HEAD" \
+            tools/qa/world/lighting/inventory_cases.gd \
+            tools/qa/world/lighting/daycycle/capture.gd \
+            tools/qa/world/lighting/quality/capture.gd | tar -xf - -C "$work/overlay"
+          (cd "$work/overlay" && git apply --check "$package/diagnostic-water-only.patch" && git apply "$package/diagnostic-water-only.patch")
+          cp "$package/pins.json" "$work/artifact/reference-pins.json"
+          for row in 'calendar 15500896425' 'quality 15499282820'; do
+            read -r suite artifact <<< "$row"
+            curl --fail --silent --show-error --location --retry 2 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -o "$work/references/$suite.zip" \
+              "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/artifacts/$artifact/zip"
+            expected_hash="$(jq -er --arg suite "$suite" '.reference[$suite].sha256' "$package/pins.json")"
+            expected_size="$(jq -er --arg suite "$suite" '.reference[$suite].bytes' "$package/pins.json")"
+            test "$(wc -c < "$work/references/$suite.zip" | tr -d ' ')" = "$expected_size"
+            printf '%s  %s\n' "$expected_hash" "$work/references/$suite.zip" | sha256sum -c -
+          done
+          printf 'workflow_head=%s\nrun_id=%s\nrun_attempt=%s\nkind=native-water-only-diagnostic\nacceptance=false\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$work/artifact/workflow.txt"
+      - name: Install the same software rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation xvfb xauth libgl1-mesa-dri libglx-mesa0
+          python -m pip install Pillow==11.3.0
+      - name: Verify the pinned official Godot binary
+        run: |
+          work="$RUNNER_TEMP/vlight-water"
+          curl -fsSL --retry 2 -o "$work/godot.zip" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$work/godot.zip" | sha256sum -c -
+          unzip -q "$work/godot.zip" -d "$work"
+          engine="$work/Godot_v4.7.1-stable_linux.x86_64"
+          chmod +x "$engine"
+          printf 'FARM_GODOT_BIN=%s\n' "$engine" >> "$GITHUB_ENV"
+      - name: Collect actual water-only controls
+        working-directory: source
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          work="$RUNNER_TEMP/vlight-water"
+          package="$GITHUB_WORKSPACE/diagnostic-branch/tools/qa/diagnostics/vlight-water"
+          export PYTHONPATH="$PWD"
+          python "$package/run-water-control.py" --overlay "$work/overlay" > "$work/artifact/plan.json"
+          xvfb-run -a -s '-screen 0 1280x720x24' python "$package/run-water-control.py" \
+            --overlay "$work/overlay" --output "$work/artifact/native" 2>&1 | tee "$work/artifact/collect.log"
+      - name: Replay diagnostic exact RGBA and state comparisons
+        shell: bash
+        run: |
+          work="$RUNNER_TEMP/vlight-water"
+          package="$GITHUB_WORKSPACE/diagnostic-branch/tools/qa/diagnostics/vlight-water"
+          python "$package/check-water-control.py" --input "$work/artifact/native" \
+            --references "$work/references" 2>&1 | tee "$work/artifact/comparison.txt"
+      - name: Retain separately labelled diagnostic output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vlight-water-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/vlight-water/artifact/
+          if-no-files-found: warn
+          retention-days: 14

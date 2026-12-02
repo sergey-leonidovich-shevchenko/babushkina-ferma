@@ -1,0 +1,31 @@
+{
+  "kind": "native-water-only-diagnostic",
+  "acceptance": false,
+  "runtime": {
+    "main": {
+      "commit": "9c61324a6c822cb7708ffed41619a5de5f30fc0a",
+      "tree": "be93042d2738b6980874031426dde084fd0547f9"
+    },
+    "candidate": {
+      "commit": "7021c58c4a14d92bf17a45da4d17d48497309c92",
+      "tree": "808dd2684c125807906a570ff27fbcd7786ba03e"
+    }
+  },
+  "reference": {
+    "calendar": {
+      "run": 46667416385,
+      "artifact": 15500896425,
+      "bytes": 135207727,
+      "sha256": "b51678f7346edce6f1de3f941cc1d9b89873acedadaf2c84a2018924d1ab3bb7"
+    },
+    "quality": {
+      "run": 46667429147,
+      "artifact": 15499282820,
+      "bytes": 173939579,
+      "sha256": "9bfa8b4dfe5c4ffccd8965d7c7064589fe0b25be7c450e85ac9cd7488e677561"
+    }
+  },
+  "qa_patch_sha256": "3bfa1155ab9367c628f57fb554d3565f31dbd63cc7445992b25990420109af88",
+  "engine_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+  "expected_plan_sha256": "0627a1c353e0f98f1bba8c76954d47b9b1de354b0fbfc6bdd445301b98fb1359"
+}
