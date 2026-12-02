@@ -7,6 +7,11 @@ on:
       - 'scripts/presentation/daylight_palette.gd*'
       - 'scripts/systems/atmosphere_renderer.gd'
       - 'tools/qa/world/lighting/daycycle/**'
+      - 'tools/qa/world/lighting/water_gate/**'
+      - 'tools/qa/world/lighting/inventory_cases.gd*'
+      - 'scripts/world_background.gd*'
+      - 'scripts/presentation/village_ground_layer.gd*'
+      - 'scripts/presentation/village_water_surface.gd*'
       - 'tests/suites/daylight_palette_suite.gd*'
       - 'docs/reports/visual-overhaul/vlight-003/**'
   workflow_dispatch:
@@ -18,7 +23,7 @@ jobs:
   native_palette:
     name: Calendar palette native X11
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       VLIGHT_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -49,11 +54,11 @@ jobs:
       - name: Collect exact-head native baseline and palette
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1280x720x24' python tools/run.py qa.world.lighting.daycycle.collect --output "$VLIGHT_OUTPUT" |& tee "$RUNNER_TEMP/vlight-003/collection.txt"
+          xvfb-run -a -s '-screen 0 1280x720x24' python tools/run.py qa.world.lighting.daycycle.collect --water-control --output "$VLIGHT_OUTPUT" |& tee "$RUNNER_TEMP/vlight-003/collection.txt"
       - name: Verify pixels, HUD, targets, state and raw samples
         run: |
           set -o pipefail
-          python tools/run.py qa.world.lighting.daycycle.verify --output "$VLIGHT_OUTPUT" --expected-head "$VLIGHT_EXPECTED_HEAD" | tee "$RUNNER_TEMP/vlight-003/verification.txt"
+          python tools/run.py qa.world.lighting.daycycle.verify --water-control --output "$VLIGHT_OUTPUT" --expected-head "$VLIGHT_EXPECTED_HEAD" | tee "$RUNNER_TEMP/vlight-003/verification.txt"
       - name: Preserve raw evidence including failures
         if: always()
         uses: actions/upload-artifact@v4
@@ -72,6 +77,11 @@ jobs:
             ${{ env.VLIGHT_OUTPUT }}/candidate/*.launch.json
             ${{ env.VLIGHT_OUTPUT }}/candidate/1152
             ${{ env.VLIGHT_OUTPUT }}/candidate/1280
+            ${{ env.VLIGHT_OUTPUT }}/full/production-blobs.json
+            ${{ env.VLIGHT_OUTPUT }}/full/*.txt
+            ${{ env.VLIGHT_OUTPUT }}/full/*.launch.json
+            ${{ env.VLIGHT_OUTPUT }}/full/1152
+            ${{ env.VLIGHT_OUTPUT }}/full/1280
             ${{ runner.temp }}/vlight-003/verification.txt
             ${{ runner.temp }}/vlight-003/collection.txt
           include-hidden-files: true

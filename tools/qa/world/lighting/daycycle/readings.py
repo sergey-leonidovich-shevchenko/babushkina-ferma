@@ -3,11 +3,59 @@
 from __future__ import annotations
 
 import math
+import re
+from pathlib import Path
 from typing import Any
 
 from tools.qa.world.lighting.daycycle import contract as c
 from tools.qa.world.lighting.daycycle import pixels
 from tools.qa.world.lighting.daycycle.evidence import Evidence
+from tools.qa.world.lighting.water_gate import controls
+
+
+def check_water_launch(
+    launch: dict[str, Any], run: dict[str, Any], data: dict[str, Any], label: str, width: int
+) -> None:
+    """Восстанавливает argv из роли, окна и штатных путей независимо от записанного списка."""
+    command = launch["command"]
+    engine = Path(command[0])
+    project = Path(launch["project"])
+    profile = run["profile"]
+    c.need(
+        engine.is_absolute()
+        and engine.name == "Godot_v4.7.1-stable_linux.x86_64"
+        and project.is_absolute()
+        and project.name == "project"
+        and project.parent.name == label
+        and re.fullmatch(r"Codex-VLIGHT-003-native-[0-9a-f]{32}", profile),
+        "water control engine, project or profile differs",
+    )
+    user = ["--output=" + str(project.parent / str(width)), "--profile=" + profile]
+    if width == 1280:
+        user.append("--wide")
+    if label == "baseline":
+        user.append("--baseline")
+    if label == "full":
+        user.append(controls.FULL_ARG)
+    expected = [
+        "--windowed",
+        "--resolution",
+        f"{width}x{width * 9 // 16}",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+        "--script",
+        "res://" + c.PREFIX + "capture.gd",
+        "--",
+        *user,
+    ]
+    c.need(
+        command == [str(engine), "--path", str(project), *expected]
+        and run["arguments"] == expected
+        and data["arguments"] == user,
+        "water control launch argv differs",
+    )
 
 
 def capture(store: Evidence, source: dict[str, Any], label: str, width: int) -> dict[str, Any]:
@@ -22,6 +70,8 @@ def capture(store: Evidence, source: dict[str, Any], label: str, width: int) -> 
         and launch["command"][3:] == run["arguments"],
         "actual native launch differs",
     )
+    if "water_control" in source:
+        check_water_launch(launch, run, data, label, width)
     log = store.read(f"{label}/{width}.txt").decode()
     c.need(
         "Godot Engine v4.7.1.stable.official.a13da4feb" in log
@@ -105,14 +155,9 @@ def capture(store: Evidence, source: dict[str, Any], label: str, width: int) -> 
         )
         if case.startswith("street-"):
             pixels.geometry(row)
-            if mode != "reference":
-                c.need(
-                    row["hidden"]
-                    == {
-                        target: name + "-" + target + "-hidden.png" for target in ("hero", "threat")
-                    },
-                    "independent target witnesses differ",
-                )
+        c.need(
+            row.get("hidden", {}) == c.hidden_frames(name), "hidden roles or paths differ: " + name
+        )
     c.need(len(data["costs"]) == 9, "three repeats of each cost mode required")
     seen = set()
     for row in data["costs"]:
@@ -165,7 +210,7 @@ def capture(store: Evidence, source: dict[str, Any], label: str, width: int) -> 
     return data
 
 
-def twins(store: Evidence, width: int, data: dict[str, Any]) -> None:
+def twins(store: Evidence, width: int, data: dict[str, Any], label: str = "candidate") -> None:
     """Неизменённый соседний framebuffer побайтно сохраняется при локальном времени/откате."""
     rows = data["twins"]
     c.need(set(rows) == {"both", "first-legacy", "second-night"}, "twin matrix differs")
@@ -193,7 +238,7 @@ def twins(store: Evidence, width: int, data: dict[str, Any]) -> None:
 
     def image(step: str, index: int) -> Any:
         row = rows[step][index]
-        return store.image(f"candidate/{width}/" + row["file"], row["size"])
+        return store.image(f"{label}/{width}/" + row["file"], row["size"])
 
     c.need(
         pixels.equal(image("both", 1), image("first-legacy", 1)),

@@ -12,6 +12,7 @@ from typing import Any
 
 from tools.common.git import git_environment
 from tools.qa.world.lighting.quality import contract as c
+from tools.qa.world.lighting.water_gate import controls
 from tools.qa.world.weather.collect import execute, write
 
 
@@ -34,7 +35,12 @@ def profile(engine: Path, project: Path, log: Path) -> str:
 
 
 def variant(
-    folder: Path, engine: Path, commit: str, inputs: dict[str, bytes], baseline: bool
+    folder: Path,
+    engine: Path,
+    commit: str,
+    inputs: dict[str, bytes],
+    baseline: bool,
+    full_inputs: dict[str, bytes] | None = None,
 ) -> dict[str, Any]:
     """Добавляет только QA-наблюдателей к полному Git-экспорту; production bytes неизменны."""
     folder.mkdir()
@@ -50,11 +56,14 @@ def variant(
         )
     subprocess.run(["tar", "-xf", str(archive), "-C", str(project)], check=True)
     archive.unlink()
+    inputs = inputs | (full_inputs or {})
     for name, raw in inputs.items():
         path = project / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(raw)
     expected = c.blobs(commit)
+    if full_inputs is not None:
+        expected = controls.effective_blobs(expected, full_inputs)
     c.check_export(project, expected)
     import_profile = profile(engine, project, folder / "import-profile.txt")
     execute(engine, project, ["--headless", "--editor", "--quit"], folder / "import.txt")
@@ -85,6 +94,8 @@ def variant(
             args.append("--wide")
         if baseline:
             args.append("--baseline")
+        if full_inputs is not None:
+            args.append(controls.FULL_ARG)
         c.check_export(project, expected)
         execute(engine, project, args, folder / f"{width}.txt")
         c.check_export(project, expected)
@@ -102,7 +113,7 @@ def variant(
     }
 
 
-def collect(output: Path) -> None:
+def collect(output: Path, water_control: bool = False) -> None:
     """Отказывает до запуска движка и создания output на macOS, dirty source или неверном SHA."""
     c.need(
         sys.platform == "linux" and bool(os.environ.get("DISPLAY")),
@@ -114,12 +125,16 @@ def collect(output: Path) -> None:
         not c.shared.git("status", "--porcelain", "--untracked-files=all"),
         "clean Git source required",
     )
-    inputs = {name: c.shared.git("show", head + ":" + name) for name in c.INPUTS}
+    names = c.INPUTS + controls.INPUTS if water_control else c.INPUTS
+    inputs = {name: c.shared.git("show", head + ":" + name) for name in names}
     c.need(
         all((c.ROOT / name).read_bytes() == raw for name, raw in inputs.items()),
         "producer input bytes are not committed",
     )
     engine = Path(os.environ["FARM_GODOT_BIN"]).resolve(strict=True)
+    full_inputs = (
+        controls.overlay(head, "quality", inputs[controls.PATCH]) if water_control else None
+    )
     folder = c.shared.fresh_output(output)
     for name, raw in inputs.items():
         path = folder / "inputs" / name
@@ -136,13 +151,24 @@ def collect(output: Path) -> None:
         "hardware_fps_acceptance": False,
     }
     write(folder / "source.json", source)
-    for label, commit in (("baseline", c.BASE), ("candidate", head)):
+    if full_inputs is not None:
+        source["water_control"] = controls.overlay_manifest(full_inputs)
+        write(folder / "source.json", source)
+    for label in controls.labels(water_control):
+        commit = c.BASE if label == "baseline" else head
         source["variants"][label] = variant(
-            folder / label, engine, commit, inputs, label == "baseline"
+            folder / label,
+            engine,
+            commit,
+            inputs,
+            label == "baseline",
+            full_inputs if label == "full" else None,
         )
         write(folder / "source.json", source)
+        if water_control:
+            controls.cleanup_project(folder / label)
     source["artifacts"] = {
-        name: c.digest((folder / name).read_bytes()) for name in sorted(c.artifacts())
+        name: c.digest((folder / name).read_bytes()) for name in sorted(c.artifacts(water_control))
     }
     source["complete"] = True
     write(folder / "source.json", source)
@@ -153,8 +179,10 @@ def main() -> None:
     """CLI не предоставляет локального GUI или headless-обхода настоящей нативной приёмки."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--water-control", action="store_true")
+    options = parser.parse_args()
     try:
-        collect(parser.parse_args().output)
+        collect(options.output, options.water_control)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.exit(2, str(error) + "\n")
 
