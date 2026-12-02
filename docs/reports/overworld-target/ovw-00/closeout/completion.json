@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "tasks": [
+    "OVW-00",
+    "IDEA-342-00"
+  ],
+  "scope": "accepted design and Wiki; no runtime acceptance",
+  "completed_at": "2026-11-30",
+  "accepted": {
+    "pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110",
+    "head": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+    "base": "0ccafadffd24f987577d9dd759830f1bd139f9e0",
+    "merge": "17bf9d74eea52cba86ad9ff27354c527e284d6b9",
+    "merge_parents": [
+      "0ccafadffd24f987577d9dd759830f1bd139f9e0",
+      "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e"
+    ],
+    "head_and_merge_tree": "34f94afdeda52cb6e9c2b5abef2540d0696c9ee7",
+    "merged_at": "2026-11-30T04:52:05Z",
+    "merged_at_almaty": "2026-11-30T09:52:05+05:00",
+    "git_commit_time": "2026-11-30T09:52:04+05:00",
+    "version": "0.0.526",
+    "review": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110#pullrequestreview-6106810868",
+    "review_id": 6106810868,
+    "verdict": "APPROVED",
+    "resolved_review_threads": 3,
+    "team_lead_decision": "accepted; ordinary merge confirmed and separate accounting assigned"
+  },
+  "ci": {
+    "successful": 9,
+    "total": 9,
+    "checks": [
+      {
+        "id": 141613461372,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347600148/job/141613461372"
+      },
+      {
+        "id": 141613461316,
+        "name": "Fixed-input reproduction (macos-x64)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347600148/job/141613461316"
+      },
+      {
+        "id": 141613461245,
+        "name": "Fixed-input reproduction (linux-x64)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347600148/job/141613461245"
+      },
+      {
+        "id": 141613461051,
+        "name": "Exact-head X11 comparison",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347600143/job/141613461051"
+      },
+      {
+        "id": 141613460923,
+        "name": "Wiki quality gate",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347600148/job/141613460923"
+      },
+      {
+        "id": 141613440434,
+        "name": "Wiki quality gate",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347593612/job/141613440434"
+      },
+      {
+        "id": 141613440427,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347593612/job/141613440427"
+      },
+      {
+        "id": 141613440420,
+        "name": "Fixed-input reproduction (macos-x64)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347593612/job/141613440420"
+      },
+      {
+        "id": 141613440124,
+        "name": "Fixed-input reproduction (linux-x64)",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e",
+        "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/46347593612/job/141613440124"
+      }
+    ]
+  },
+  "accepted_head_local_checks": {
+    "hook_exit": 0,
+    "wrapper_exit": 1,
+    "quality": "PASS",
+    "architecture": "PASS",
+    "game": {
+      "passed": 54148,
+      "failed": 0
+    },
+    "redraw_normal": {
+      "passed": 90,
+      "failed": 0
+    },
+    "redraw_f10": {
+      "passed": 90,
+      "failed": 0
+    },
+    "fresh_wiki": {
+      "exit": 0,
+      "tests_passed": 185,
+      "tests_failed": 0,
+      "fresh_export": true,
+      "typescript": "PASS",
+      "vite": "PASS",
+      "ordinary_profile_unchanged": true
+    }
+  },
+  "isolation_exception": {
+    "scope": "hook wrapper only; two ordinary Godot log rotations, four fingerprint entries",
+    "save_and_other_file_bytes_unchanged": true,
+    "git_config_unchanged": true,
+    "source_of_rotation": "not established",
+    "subsequent_wiki_profile_unchanged": true,
+    "override_removed_both": true
+  },
+  "history": {
+    "pr108": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/108",
+    "creative_frozen_manifest": "../idea-342-source.json",
+    "original_publication": "../publication.json",
+    "original_verification": "../verification.json",
+    "review_fixes": "../review-fixes.json",
+    "preserved_originals": true
+  },
+  "accounting": {
+    "branch": "codex/ovw-00-accounting",
+    "task_complete_trailers": [
+      "OVW-00",
+      "IDEA-342-00"
+    ],
+    "other_task_statuses_and_dependencies_changed": false,
+    "runtime_changed": false,
+    "route_after_status_accounting_head": "c2bfe00892e5892be3be4874f7d9d26069649936",
+    "route_after_status_accounting": {
+      "total": 231,
+      "done": 97,
+      "remaining": 134,
+      "accepted": false,
+      "issues": []
+    },
+    "route_count_excludes_ovw_00": true,
+    "publication": {
+      "pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/113",
+      "checks": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/113/checks",
+      "state_source": "PR page is authoritative for current head, CI, review and merge; this JSON records versioned evidence"
+    },
+    "prepublication_snapshot": {
+      "source": "offline-validation.json",
+      "scope": "historical preparation before the first accounting commit and PR publication",
+      "state_at_that_time": "offline package; own full hook, fresh Wiki, PR, CI and independent review pending"
+    },
+    "validated_publication_snapshot": {
+      "head": "c2bfe00892e5892be3be4874f7d9d26069649936",
+      "tree": "e76d399f249b89ac550424fb1ddc72c287cc3e16",
+      "base": "e5c573fbe879ebfa764b018ca1a44246fa509a4e",
+      "version": "0.0.529",
+      "scope": "local checks of this exact published head only; not evidence for subsequent revisions",
+      "local_checks": {
+        "hook": {
+          "source": "/private/tmp/ovw-00-accounting-commit-8ejz4qty/receipt.json",
+          "sha256": "c208f4efef58b674922108fedc4f41d6f964be4f3feb2e29970ce66315e68850",
+          "started_at": "2026-11-30T14:58:45.690337+05:00",
+          "finished_at": "2026-11-30T16:11:47.108936+05:00",
+          "exit_code": 0,
+          "probe_exit": 0,
+          "normal_userdata_unchanged": true,
+          "git_config_unchanged": true,
+          "override_removed": true,
+          "separate_engine_logs": true,
+          "quality": "PASS",
+          "architecture": "PASS",
+          "game": {
+            "passed": 54148,
+            "failed": 0
+          },
+          "redraw_normal": {
+            "passed": 90,
+            "failed": 0
+          },
+          "redraw_f10": {
+            "passed": 90,
+            "failed": 0
+          }
+        },
+        "wiki": {
+          "source": "/private/tmp/ovw-00-accounting-wiki-pqxobm06/receipt.json",
+          "sha256": "b0ae4a353895702ce7644e7fde692f2322c0adeae267cbff1e75f60bbbcc0374",
+          "started_at": "2026-11-30T16:12:39.488811+05:00",
+          "finished_at": "2026-11-30T16:13:35.078247+05:00",
+          "exit_code": 0,
+          "probe_exit": 0,
+          "normal_userdata_unchanged": true,
+          "git_config_unchanged": true,
+          "override_removed": true,
+          "separate_engine_logs": true,
+          "fresh_export": true,
+          "typescript": "PASS",
+          "vite": "PASS",
+          "tests_passed": 185,
+          "tests_failed": 0
+        }
+      },
+      "review": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/113#pullrequestreview-6111268781",
+      "review_note": "independent review confirmed accounting evidence and raised editorial P3 r4738454712; no approval of a later revision is claimed"
+    },
+    "revision_policy": "Subsequent heads require their own ordinary hook, fresh Wiki, CI and independent exact-head review followed by a Team Lead decision. Their results are not declared here; use the linked PR and checks for current status."
+  },
+  "files": {
+    "github.json": {
+      "path": "checks/github.json",
+      "sha256": "0950775afe6b261cf6b049b71cb6f4f89d56bd416da03803dddd5c9af148b530",
+      "bytes": 7491,
+      "source_bytes": 7491,
+      "source_sha256": "0950775afe6b261cf6b049b71cb6f4f89d56bd416da03803dddd5c9af148b530",
+      "encoding": "exact source bytes"
+    },
+    "check-runs.json": {
+      "path": "checks/check-runs.json.gz",
+      "sha256": "e767579b52bbaeabfa3362ad5206d4e392ff435e4444f8069c173c6203e4d47a",
+      "bytes": 2185,
+      "source_bytes": 39541,
+      "source_sha256": "883ff2c771829206a92793542eaa252daec308d8db9b15482380ce79a8303722",
+      "encoding": "gzip of exact source bytes"
+    },
+    "hook-receipt.json": {
+      "path": "checks/hook-receipt.json",
+      "sha256": "32066d1d7d54053a23ca07707079f79c46f9b9ca83e5d69309dea2032e94d324",
+      "bytes": 442,
+      "source_bytes": 442,
+      "source_sha256": "32066d1d7d54053a23ca07707079f79c46f9b9ca83e5d69309dea2032e94d324",
+      "encoding": "exact source bytes"
+    },
+    "hook-fingerprints.json": {
+      "path": "checks/hook-fingerprints.json",
+      "sha256": "2c6c0da7b1a0837b6bf898712f3eed0ecee70a69554760dba45eee0a447f19bc",
+      "bytes": 4696,
+      "source_bytes": 4696,
+      "source_sha256": "2c6c0da7b1a0837b6bf898712f3eed0ecee70a69554760dba45eee0a447f19bc",
+      "encoding": "exact source bytes"
+    },
+    "hook-profile-probe.log": {
+      "path": "checks/hook-profile-probe.log.gz",
+      "sha256": "57faf29a91363b971f39a430662897d31507d149a973098113cbb8b0d2450ce2",
+      "bytes": 88,
+      "source_bytes": 73,
+      "source_sha256": "1f4aefb7bdaa3aac5c3ea38b8d505eb0d072d02dfef33d1c42767bcd075bbb24",
+      "encoding": "gzip of exact source bytes"
+    },
+    "hook-check.log": {
+      "path": "checks/hook-check.log.gz",
+      "sha256": "4e1e4a059b64d7733ce7b53dda136facb221ce10099ede77318640b4a869fe91",
+      "bytes": 29307,
+      "source_bytes": 445573,
+      "source_sha256": "6265f28fb306f98cee033dc813fec9127a3ff5eff324bbbf4e1c0a21c23ae184",
+      "encoding": "gzip of exact source bytes"
+    },
+    "fingerprint-diff.json": {
+      "path": "checks/fingerprint-diff.json",
+      "sha256": "9b5ac4e9bf6a09f5a219ae897b221a19496ece78861cd44bb3db3a4d212b1e19",
+      "bytes": 1251,
+      "source_bytes": 1251,
+      "source_sha256": "9b5ac4e9bf6a09f5a219ae897b221a19496ece78861cd44bb3db3a4d212b1e19",
+      "encoding": "exact source bytes"
+    },
+    "rotated-log-metadata.json": {
+      "path": "checks/rotated-log-metadata.json",
+      "sha256": "504e8af629ab06e7ed97b04492fba6716eb06a9df4b817d8d984d8187ab60e49",
+      "bytes": 789,
+      "source_bytes": 789,
+      "source_sha256": "504e8af629ab06e7ed97b04492fba6716eb06a9df4b817d8d984d8187ab60e49",
+      "encoding": "exact source bytes"
+    },
+    "resource-overlap.json": {
+      "path": "checks/resource-overlap.json",
+      "sha256": "aa16945b5a1cba03aded1e152281ac5acc64389308e06e989fa14ec213d1304d",
+      "bytes": 3201,
+      "source_bytes": 3201,
+      "source_sha256": "aa16945b5a1cba03aded1e152281ac5acc64389308e06e989fa14ec213d1304d",
+      "encoding": "exact source bytes"
+    },
+    "wiki-receipt.json": {
+      "path": "checks/wiki-receipt.json",
+      "sha256": "cb9d879e43d10392007e8538464a8b73474d89c2dae9b9b3acc233369be2c134",
+      "bytes": 529,
+      "source_bytes": 529,
+      "source_sha256": "cb9d879e43d10392007e8538464a8b73474d89c2dae9b9b3acc233369be2c134",
+      "encoding": "exact source bytes"
+    },
+    "wiki-fingerprints.json": {
+      "path": "checks/wiki-fingerprints.json",
+      "sha256": "1aa1522439f136cfd598294f1e2c62d697e08f59d5ad8573398f34ec0131b8f3",
+      "bytes": 4696,
+      "source_bytes": 4696,
+      "source_sha256": "1aa1522439f136cfd598294f1e2c62d697e08f59d5ad8573398f34ec0131b8f3",
+      "encoding": "exact source bytes"
+    },
+    "wiki-profile-probe.log": {
+      "path": "checks/wiki-profile-probe.log.gz",
+      "sha256": "57faf29a91363b971f39a430662897d31507d149a973098113cbb8b0d2450ce2",
+      "bytes": 88,
+      "source_bytes": 73,
+      "source_sha256": "1f4aefb7bdaa3aac5c3ea38b8d505eb0d072d02dfef33d1c42767bcd075bbb24",
+      "encoding": "gzip of exact source bytes"
+    },
+    "wiki-check.log": {
+      "path": "checks/wiki-check.log.gz",
+      "sha256": "de2dc053d082867e7a7677879657257c0f339a3982da6a85a0d639b0ccadc6e5",
+      "bytes": 7155,
+      "source_bytes": 17761,
+      "source_sha256": "501a712b485cf3636a32cfbde58c88e65e6b5fa6c9a4808b497f3e7eac6964f1",
+      "encoding": "gzip of exact source bytes"
+    },
+    "browser-check.json": {
+      "path": "checks/browser-check.json",
+      "sha256": "86e458ff0ff2b7a67abf06fff985592f35cd58b196e0a104a14a725996b44411",
+      "bytes": 430,
+      "source_bytes": 430,
+      "source_sha256": "86e458ff0ff2b7a67abf06fff985592f35cd58b196e0a104a14a725996b44411",
+      "encoding": "exact source bytes"
+    },
+    "release-processes.json": {
+      "path": "checks/release-processes.json",
+      "sha256": "ab334886118ebe48e420616c9ea01c7bca25d0d1ae84e3bb7023768bea379508",
+      "bytes": 112,
+      "source_bytes": 112,
+      "source_sha256": "ab334886118ebe48e420616c9ea01c7bca25d0d1ae84e3bb7023768bea379508",
+      "encoding": "exact source bytes"
+    },
+    "offline-node.log": {
+      "path": "checks/offline-node.log",
+      "sha256": "ce9fe354925a1d4fbe6f18b11862b7e1330ba667028fec951ef4f7c154abecb0",
+      "bytes": 4191,
+      "source_bytes": 4191,
+      "source_sha256": "ce9fe354925a1d4fbe6f18b11862b7e1330ba667028fec951ef4f7c154abecb0",
+      "encoding": "exact source bytes"
+    },
+    "offline-python.log": {
+      "path": "checks/offline-python.log",
+      "sha256": "34d06c261df4bb7b9f0dbeed56e11a7b599b1786505c4599affaca7291ad953f",
+      "bytes": 123,
+      "source_bytes": 123,
+      "source_sha256": "34d06c261df4bb7b9f0dbeed56e11a7b599b1786505c4599affaca7291ad953f",
+      "encoding": "exact source bytes"
+    },
+    "catalog-proof.json": {
+      "path": "checks/catalog-proof.json",
+      "sha256": "9d2e9396585626e45072945fe304f6a72b988bbf90e4cd9a13d34ea52f4d6e98",
+      "bytes": 2062,
+      "source_bytes": 2062,
+      "source_sha256": "9d2e9396585626e45072945fe304f6a72b988bbf90e4cd9a13d34ea52f4d6e98",
+      "encoding": "exact source bytes"
+    }
+  }
+}

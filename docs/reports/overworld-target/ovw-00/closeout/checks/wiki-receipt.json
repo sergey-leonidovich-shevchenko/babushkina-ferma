@@ -1,0 +1,16 @@
+{
+  "phase": "wiki",
+  "profile": "Codex-OVW-00-wiki-ecdee8738d97465ead35aace3d6d4006",
+  "folder": "/private/tmp/ovw-00-wiki-o4jsc6vy",
+  "exit_code": 0,
+  "probe_exit": 0,
+  "command": [
+    "/Users/sergeyshevchenko/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/private/tmp/ovw-00-pnpm-11.19/node_modules/pnpm/bin/pnpm.cjs",
+    "check"
+  ],
+  "override_removed": true,
+  "normal_userdata_unchanged": true,
+  "git_config_unchanged": true,
+  "head": "2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e"
+}

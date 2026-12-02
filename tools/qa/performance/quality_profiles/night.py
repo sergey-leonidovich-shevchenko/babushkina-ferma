@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+import struct
 from pathlib import Path
 from typing import Any
 
@@ -25,11 +26,27 @@ def unique(text: str, old: str, new: str) -> str:
 
 
 WIDTH, HEIGHT = 1152, 648
+ZOOM = 1.2
+PLAYER = (768, 614)
+
+
+def float32(value: float) -> float:
+    return float(struct.unpack("!f", struct.pack("!f", value))[0])
+
+
+def camera_coordinate(player: int, extent: int) -> float:
+    # The fixed scene is unclamped. Its viewport division and camera offset use
+    # single-precision Vector2, and the night writer uses Godot's default JSON precision.
+    field = float32(extent / float32(ZOOM))
+    return float(format(float32(player - field * 0.5), ".15g"))
+
+
+CAMERA = [camera_coordinate(PLAYER[0], WIDTH), camera_coordinate(PLAYER[1], HEIGHT)]
 SCENE = {
     "id": "west-lamp-1320",
     "location": "overworld",
-    "player": [768, 614],
-    "camera": [288, 344],
+    "player": list(PLAYER),
+    "camera": CAMERA,
     "facing": [0, 1],
     "day": 2,
     "minutes": 1320,
@@ -118,7 +135,7 @@ def verify_view(folder: Path) -> dict[str, Any]:
         and journal["display"] == "X11"
         and "llvmpipe" in journal["renderer"].lower()
         and re.fullmatch(r"Codex-VPERF-010-[0-9a-f]{32}", journal["profile"])
-        and journal["zoom"] == 1.2
+        and journal["zoom"] == ZOOM
         and journal["reduced_motion"] is True
         and all(journal["scene"][key] == value for key, value in SCENE.items()),
         "source, renderer or fixed night camera differs",
@@ -164,7 +181,7 @@ def verify_view(folder: Path) -> dict[str, Any]:
         )
         stock.require(
             all(
-                frame["zoom"] == 1.2
+                frame["zoom"] == ZOOM
                 and all(frame["scene"][key] == value for key, value in SCENE.items())
                 for frame in (first, last)
             ),
@@ -173,20 +190,21 @@ def verify_view(folder: Path) -> dict[str, Any]:
         previous_draw, previous_dispatch = last["draw"], last["dispatch"]
         lights = last["rows"]
         stock.require(len(lights) == 2, "expected one submitted glow per village lamp")
+        camera_x, camera_y = CAMERA
         for light, ground in zip(lights, ((768, 576), (1728, 696)), strict=True):
-            x = (ground[0] - 288) * 1.2
+            x = (ground[0] - camera_x) * ZOOM
             y = (
                 ground[1]
-                - 344
+                - camera_y
                 - (62.0 if count == 0 else (484.3860369609856 - 214.32443531827516) * 0.25)
-            ) * 1.2
+            ) * ZOOM
             stock.require(
                 light["vertices"] == count
                 and light["backend"] == ("legacy" if count == 0 else "mesh")
                 and light["circles"] == (5 if count == 0 else 0)
                 and light["requested_mesh_high"] is (policy == "high")
                 and math.dist(light["center"], [x, y]) <= 0.002
-                and light["zoom"] == 1.2
+                and light["zoom"] == ZOOM
                 and type(light["strength"]) in (int, float)
                 and 0 < light["strength"] <= 1,
                 f"{label}: actual submitted mesh or legacy path differs",

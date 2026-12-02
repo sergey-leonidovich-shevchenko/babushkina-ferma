@@ -89,6 +89,31 @@ class NightHigh(unittest.TestCase):
         self.assertEqual(result["changed_pixels_inside_west_halo"], 1)
         self.assertEqual(result["changed_pixels_outside_west_halo"], 0)
 
+    def replace_camera(self, camera: list[float]) -> None:
+        self.source["scene"] = high.SCENE | {"camera": camera}
+        for entry in self.source["journal"]:
+            for frame in entry["frames"]:
+                frame["scene"] = high.SCENE | {"camera": camera}
+
+    def test_native_serialized_camera_is_exact(self) -> None:
+        self.replace_camera([288.000030517578, 344.0])
+        self.assertEqual(self.verify()["captured_stages"], 7)
+
+    def test_adjacent_float32_cameras_are_rejected(self) -> None:
+        for x in (288.0, 288.000061035156, 289.0):
+            self.replace_camera([x, 344.0])
+            with (
+                self.subTest(x=x),
+                self.assertRaisesRegex(ValueError, "fixed night camera differs"),
+            ):
+                self.verify()
+
+    def test_adjacent_float32_drift_in_one_frame_is_rejected(self) -> None:
+        frame = self.source["journal"][1]["frames"][0]
+        frame["scene"] = high.SCENE | {"camera": [288.0, 344.0]}
+        with self.assertRaisesRegex(ValueError, "changed camera"):
+            self.verify()
+
     def test_high_label_substitution(self) -> None:
         self.source["journal"][1]["effective"] = "standard"
         with self.assertRaisesRegex(ValueError, "effective High label"):

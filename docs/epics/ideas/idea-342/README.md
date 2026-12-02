@@ -40,4 +40,6 @@ IDEA-342 задаёт профиль и композицию вторичных 
 
 ## Редакционная публикация
 
-[PR №108](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/108) сохраняет исходную публикацию. IDEA-342-00 остаётся in_progress до приёмки совместного пакета OVW-00. У прежнего head 07dcb66f успешен удалённый CI 989. Техническая правка до смены приоритета прошла 50 Node-проверок, ссылки и TypeScript. Новая граница 01…04/07 добавляет зависимости на VSCENE/VSTALL и проверяется в составном каталоге. Её полный CI и независимое ревью должны относиться к совместному exact head. Будущие игровые сцены и проба интереса ещё не принимались.
+IDEA-342-00 принята 30 ноября 2026 года в совместном [PR №110](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110), head `2322b35a8a846d5f8ba48b7a4fa22ba1033ff99e`, merge `17bf9d74eea52cba86ad9ff27354c527e284d6b9`. [Независимое ревью](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/110#pullrequestreview-6106810868) одобрило постановку; девять проверок GitHub прошли. [Приёмка, квитанции и границы](../../../reports/overworld-target/ovw-00/closeout/README.md).
+
+[PR №108](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/108) сохраняет исходную публикацию Creative Agent, CI 989 и историю её уточнений. Frozen manifest и прежние проверки не переписаны. Семь игровых этапов, художественная приёмка эффектов и проба интереса ещё впереди; принятие редакционной карточки не завершает весь эпик.
