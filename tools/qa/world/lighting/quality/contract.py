@@ -8,6 +8,7 @@ from tools.qa.world.lighting import contract as shared
 from tools.qa.world.lighting.daycycle.contract import blobs as blobs
 from tools.qa.world.lighting.daycycle.contract import check_export as check_export
 from tools.qa.world.lighting.daycycle.contract import digest as digest
+from tools.qa.world.lighting.water_gate import controls
 
 ROOT = shared.ROOT
 BASE = "e0d393034f36bc4ba27329cd9e4e0b09c3a157d1"
@@ -82,10 +83,10 @@ def frame_ids(baseline: bool) -> set[str]:
     return {f"{case}-{mode}" for case in CASES for mode in (("standard",) if baseline else MODES)}
 
 
-def artifacts() -> set[str]:
+def artifacts(water_control: bool = False) -> set[str]:
     """Полный ожидаемый набор не выводится из потенциально усечённого source manifest."""
     result: set[str] = set()
-    for label in ("baseline", "candidate"):
+    for label in controls.labels(water_control):
         for setup in (
             "import-profile",
             "import",
@@ -103,7 +104,7 @@ def artifacts() -> set[str]:
             for frame in frame_ids(label == "baseline"):
                 result.update(prefix + frame + suffix for suffix in (".png", "-hud.png"))
                 result.update(prefix + frame + f"-{target}-hidden.png" for target in TARGETS)
-            if label == "candidate":
+            if label != "baseline":
                 result.add(prefix + "street-dusk-standard-bad-hud.png")
                 result.update(prefix + case + "-restored.png" for case in CASES)
                 result.update(

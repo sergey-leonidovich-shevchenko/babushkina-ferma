@@ -8,6 +8,7 @@ from typing import Any
 
 from tools.qa.world.lighting.quality import contract as c
 from tools.qa.world.lighting.quality.evidence import Evidence
+from tools.qa.world.lighting.water_gate import controls
 
 
 def versionless(raw: bytes) -> tuple[bytes, str]:
@@ -81,6 +82,8 @@ def launch(store: Evidence, source: dict[str, Any], label: str, width: int) -> N
         expected.append("--wide")
     if label == "baseline":
         expected.append("--baseline")
+    if label == "full":
+        expected.append(controls.FULL_ARG)
     c.need(command[3:] == expected == run["arguments"], "actual native argv differs")
     raw = store.read(f"{label}/{width}.txt").decode()
     c.need(
@@ -91,7 +94,13 @@ def launch(store: Evidence, source: dict[str, Any], label: str, width: int) -> N
     )
 
 
-def check(store: Evidence, source: dict[str, Any], expected_head: str, current: bool) -> None:
+def check(
+    store: Evidence,
+    source: dict[str, Any],
+    expected_head: str,
+    current: bool,
+    water_control: bool = False,
+) -> None:
     """Все входы и artifacts сверяются с настоящими Git bytes, а не только со своим SHA."""
     c.need(
         source["schema"] == 1 and source["task"] == "VLIGHT-010" and source["complete"] is True,
@@ -103,9 +112,16 @@ def check(store: Evidence, source: dict[str, Any], expected_head: str, current: 
         and re.fullmatch("[0-9a-f]{40}", expected_head),
         "wrong base or exact head",
     )
-    c.need(set(source["inputs"]) == set(c.INPUTS), "producer/reader input closure differs")
-    c.need(set(source["artifacts"]) == c.artifacts(), "full native artifact matrix differs")
-    c.need(set(source["variants"]) == {"baseline", "candidate"}, "Git variant set differs")
+    c.need(("water_control" in source) is water_control, "mandatory water control differs")
+    names = c.INPUTS + controls.INPUTS if water_control else c.INPUTS
+    c.need(set(source["inputs"]) == set(names), "producer/reader input closure differs")
+    c.need(
+        set(source["artifacts"]) == c.artifacts(water_control),
+        "full native artifact matrix differs",
+    )
+    c.need(
+        set(source["variants"]) == set(controls.labels(water_control)), "Git variant set differs"
+    )
     c.need(
         source["hardware_fps_acceptance"] is False, "software capture cannot accept hardware FPS"
     )
@@ -119,7 +135,16 @@ def check(store: Evidence, source: dict[str, Any], expected_head: str, current: 
             c.need((c.ROOT / name).read_bytes() == raw, "current QA input differs: " + name)
     for name, digest in source["artifacts"].items():
         c.need(c.digest(store.read(name)) == digest, "artifact SHA differs: " + name)
-    for label, commit in (("baseline", c.BASE), ("candidate", expected_head)):
+    for label in controls.labels(water_control):
+        commit = c.BASE if label == "baseline" else expected_head
+        expected_blobs = c.blobs(commit)
+        if label == "full":
+            inputs = controls.overlay(commit, "quality", store.read("inputs/" + controls.PATCH))
+            c.need(
+                source["water_control"] == controls.overlay_manifest(inputs),
+                "Full overlay inputs differ",
+            )
+            expected_blobs = controls.effective_blobs(expected_blobs, inputs)
         row = source["variants"][label]
         c.need(
             row["commit"] == commit
@@ -127,7 +152,7 @@ def check(store: Evidence, source: dict[str, Any], expected_head: str, current: 
             "variant Git identity differs",
         )
         c.need(
-            store.document(label + "/production-blobs.json") == c.blobs(commit),
+            store.document(label + "/production-blobs.json") == expected_blobs,
             "full production inventory differs",
         )
         c.need(set(row["runs"]) == {str(w) for w in c.WIDTHS}, "native widths differ")
@@ -195,4 +220,7 @@ def check(store: Evidence, source: dict[str, Any], expected_head: str, current: 
         for row in source["variants"].values()
         for selected in [row["import_profile"], *(run["profile"] for run in row["runs"].values())]
     ]
-    c.need(len(set(profiles)) == 6, "Git variants share an import/native userdata profile")
+    c.need(
+        len(set(profiles)) == 3 * len(controls.labels(water_control)),
+        "Git variants share an import/native userdata profile",
+    )

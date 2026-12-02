@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.qa.world.lighting import contract as shared
+from tools.qa.world.lighting.water_gate import controls
 
 ROOT = shared.ROOT
 BASE = "c1f2eda0d1d36e1491dab32fef090bb5a3d22e12"
@@ -103,10 +104,17 @@ def expected_frames(baseline: bool) -> set[str]:
     return {f"{case}-{mode}" for case in CASES for mode in (("palette",) if baseline else MODES)}
 
 
-def artifacts() -> set[str]:
+def hidden_frames(name: str) -> dict[str, str]:
+    """У каждого сцено-режима свой полный набор hidden-ролей и канонических путей."""
+    if name.startswith("street-") and not name.endswith("-reference"):
+        return {target: f"{name}-{target}-hidden.png" for target in ("hero", "threat")}
+    return {}
+
+
+def artifacts(water_control: bool = False) -> set[str]:
     """Полная матрица имён не выводится из потенциально усечённого source manifest."""
     result: set[str] = set()
-    for label in ("baseline", "candidate"):
+    for label in controls.labels(water_control):
         for setup in (
             "import",
             "compile",
@@ -123,12 +131,8 @@ def artifacts() -> set[str]:
             result.add(prefix + "capture.json")
             for name in expected_frames(label == "baseline"):
                 result.update(prefix + name + suffix for suffix in (".png", "-hud.png"))
-                if name.startswith("street-") and not name.endswith("reference"):
-                    result.update(
-                        prefix + name + "-" + target + "-hidden.png"
-                        for target in ("hero", "threat")
-                    )
-            if label == "candidate":
+                result.update(prefix + path for path in hidden_frames(name).values())
+            if label != "baseline":
                 result.add(prefix + "street-dusk-palette-bad-hud.png")
                 for step in ("both", "first-legacy", "second-night"):
                     result.update(prefix + f"twin-{step}-{index}.png" for index in range(2))

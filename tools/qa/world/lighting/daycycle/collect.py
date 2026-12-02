@@ -14,6 +14,7 @@ from typing import Any
 from tools.common.git import git_environment
 from tools.qa.world.lighting import contract as shared
 from tools.qa.world.lighting.daycycle import contract as c
+from tools.qa.world.lighting.water_gate import controls
 
 
 def write(path: Path, value: Any) -> None:
@@ -50,7 +51,9 @@ def execute(engine: Path, project: Path, arguments: list[str], log: Path) -> Non
         raise ValueError("engine failure; raw output retained: " + str(log))
 
 
-def prepare(folder: Path, commit: str, inputs: dict[str, bytes]) -> tuple[Path, dict[str, str]]:
+def prepare(
+    folder: Path, commit: str, inputs: dict[str, bytes], expected: dict[str, str]
+) -> tuple[Path, dict[str, str]]:
     """Git archive целиком; только отдельные QA inputs добавляются к неизменённому runtime."""
     project = folder / "project"
     project.mkdir()
@@ -68,7 +71,6 @@ def prepare(folder: Path, commit: str, inputs: dict[str, bytes]) -> tuple[Path, 
         target = project / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
-    expected = c.blobs(commit)
     c.check_export(project, expected)
     return project, expected
 
@@ -96,11 +98,20 @@ def profile(engine: Path, project: Path, log: Path, label: str) -> str:
 
 
 def run_variant(
-    folder: Path, engine: Path, commit: str, inputs: dict[str, bytes], baseline: bool
+    folder: Path,
+    engine: Path,
+    commit: str,
+    inputs: dict[str, bytes],
+    baseline: bool,
+    full_inputs: dict[str, bytes] | None = None,
 ) -> dict[str, Any]:
     """У каждого импорта и native run собственный эффективный профиль; фазы последовательны."""
     folder.mkdir()
-    project, expected = prepare(folder, commit, inputs)
+    expected_stock = c.blobs(commit)
+    if full_inputs is not None:
+        expected_stock = controls.effective_blobs(expected_stock, full_inputs)
+    inputs = inputs | (full_inputs or {})
+    project, expected = prepare(folder, commit, inputs, expected_stock)
     import_profile = profile(engine, project, folder / "import-profile.txt", "import")
     execute(engine, project, ["--headless", "--editor", "--quit"], folder / "import.txt")
     execute(
@@ -131,6 +142,8 @@ def run_variant(
             arguments.append("--wide")
         if baseline:
             arguments.append("--baseline")
+        if full_inputs is not None:
+            arguments.append(controls.FULL_ARG)
         c.check_export(project, expected)
         execute(engine, project, arguments, folder / (str(width) + ".txt"))
         c.check_export(project, expected)
@@ -148,17 +161,17 @@ def run_variant(
     }
 
 
-def committed_inputs(head: str) -> dict[str, bytes]:
+def committed_inputs(head: str, names: tuple[str, ...] = c.INPUTS) -> dict[str, bytes]:
     """Проверяет Git-входы до создания output; локальный сгенерированный UID не заменяет commit."""
     result = {}
-    for name in c.INPUTS:
+    for name in names:
         raw = shared.git("show", head + ":" + name)
         c.need(raw == (c.ROOT / name).read_bytes(), "QA input is not committed: " + name)
         result[name] = raw
     return result
 
 
-def collect(output: Path) -> None:
+def collect(output: Path, water_control: bool = False) -> None:
     """Отказ на macOS/headless/грязном source предшествует запуску движка; raw не перезаписывается."""
     if sys.platform != "linux" or not os.environ.get("DISPLAY"):
         raise ValueError("native game evidence runs only on the remote Linux X11 stand")
@@ -171,7 +184,10 @@ def collect(output: Path) -> None:
         not shared.git("status", "--porcelain", "--untracked-files=all"),
         "clean Git checkout required",
     )
-    inputs = committed_inputs(head)
+    inputs = committed_inputs(head, c.INPUTS + controls.INPUTS if water_control else c.INPUTS)
+    full_inputs = (
+        controls.overlay(head, "daycycle", inputs[controls.PATCH]) if water_control else None
+    )
     folder = shared.fresh_output(output)
     for name, raw in inputs.items():
         target = folder / "inputs" / name
@@ -188,14 +204,25 @@ def collect(output: Path) -> None:
         "hardware_fps_acceptance": False,
     }
     write(folder / "source.json", manifest)
-    for label, commit in (("baseline", c.BASE), ("candidate", head)):
+    if full_inputs is not None:
+        manifest["water_control"] = controls.overlay_manifest(full_inputs)
+        write(folder / "source.json", manifest)
+    for label in controls.labels(water_control):
+        commit = c.BASE if label == "baseline" else head
         manifest["variants"][label] = run_variant(
-            folder / label, engine, commit, inputs, label == "baseline"
+            folder / label,
+            engine,
+            commit,
+            inputs,
+            label == "baseline",
+            full_inputs if label == "full" else None,
         )
         write(folder / "source.json", manifest)
+        if water_control:
+            controls.cleanup_project(folder / label)
     manifest["artifacts"] = {
         str(path.relative_to(folder)): c.digest(path.read_bytes())
-        for label in ("baseline", "candidate")
+        for label in controls.labels(water_control)
         for path in (folder / label).rglob("*")
         if path.is_file() and "project" not in path.relative_to(folder / label).parts
     }
@@ -208,7 +235,9 @@ def main() -> None:
     """Один CLI создаёт оба настоящих экспорта; частичный прогон не выдаётся за приёмку."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    collect(parser.parse_args().output)
+    parser.add_argument("--water-control", action="store_true")
+    options = parser.parse_args()
+    collect(options.output, options.water_control)
 
 
 if __name__ == "__main__":

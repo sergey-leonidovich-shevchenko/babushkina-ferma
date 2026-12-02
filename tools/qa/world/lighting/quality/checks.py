@@ -193,10 +193,11 @@ def capture(store: Evidence, source: dict[str, Any], label: str, width: int) -> 
                 row["before"] == row["after"] and row["file"] == case + "-restored.png",
                 "return changed gameplay or file",
             )
+            restored_prefix = f"candidate/{width}/" if label == "full" else prefix
             c.need(
                 pixels.equal(
                     store.image(prefix + row["file"], size),
-                    store.image(prefix + case + "-standard.png", size),
+                    store.image(restored_prefix + case + "-standard.png", size),
                 ),
                 "restoring standard did not return exact RGBA",
             )
