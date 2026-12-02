@@ -10,6 +10,7 @@ import sys
 from collections.abc import Callable, Iterator
 from importlib import import_module
 from pathlib import Path
+from unittest.mock import patch
 
 from water_contract import JsonObject, planned_rows
 
@@ -25,8 +26,11 @@ Capture = Callable[[Path, Path, str, dict[str, bytes], bool], JsonObject]
 PINS: JsonObject = json.loads(Path(__file__).with_name("pins.json").read_text())
 CANDIDATE = PINS["runtime"]["candidate"]["commit"]
 PARENT = "57126d3f99901ea15939bf35e95327a5c7d3c480"
+BACKGROUND = "scripts/world_background.gd"
+BACKGROUND_STOCK_BLOB = "5d90e0631925d76e1e1809d1fac464c9c82ae500"
 OVERLAY = {
-    "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+    BACKGROUND: "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+    "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
     "tools/qa/world/lighting/daycycle/capture.gd": "70eb347080fddca678579e7920bddb1f746cb718f6312c551c91c7ad94719c01",
     "tools/qa/world/lighting/quality/capture.gd": "3cb625a8b4be7d285f7c29b20f35cc7ce81febee6f4a2fc9a76e2c3660af76c2",
 }
@@ -65,7 +69,8 @@ def cases(overlay: Path) -> Iterator[tuple[JsonObject, dict[str, bytes], Capture
         require(runtime_tree == ref["tree"], "runtime tree drift: " + label)
         for suite, (paths, capture) in RUNNERS.items():
             inputs = {
-                path: patched.get(path) or shared.git("show", commit + ":" + path) for path in paths
+                path: patched.get(path) or shared.git("show", commit + ":" + path)
+                for path in (*paths, BACKGROUND)
             }
             for mode in ("native", "full"):
                 state = {
@@ -83,6 +88,33 @@ def cases(overlay: Path) -> Iterator[tuple[JsonObject, dict[str, bytes], Capture
                     "source": "planning",
                 }
                 yield state, inputs, capture
+
+
+def capture_with_water_overlay(
+    capture: Capture, case: Path, engine: Path, commit: str, inputs: dict[str, bytes]
+) -> JsonObject:
+    """Keep the stock export checks and pin the one replaced production blob for this case."""
+    require(digest(inputs[BACKGROUND]) == OVERLAY[BACKGROUND], "diagnostic background drift")
+    expected = calendar.c.blobs(commit)
+    require(
+        expected[BACKGROUND] == BACKGROUND_STOCK_BLOB,
+        "stock background blob differs",
+    )
+    expected[BACKGROUND] = calendar.c.blob_id(inputs[BACKGROUND])
+
+    def effective_blobs(requested: str) -> dict[str, str]:
+        require(requested == commit, "diagnostic export requested another commit")
+        return dict(expected)
+
+    # The separate diagnostic CLI reuses both stock collectors and their exact byte checks.
+    with (
+        patch.object(calendar.c, "blobs", effective_blobs),
+        patch.object(quality.c, "blobs", effective_blobs),
+    ):
+        result = capture(case, engine, commit, inputs, False)
+    manifest = json.loads((case / "production-blobs.json").read_text())
+    require(manifest == expected, "effective diagnostic production manifest differs")
+    return result
 
 
 def cleanup_export(case: Path, suite: str) -> bool:
@@ -162,7 +194,9 @@ def main() -> None:
         )
         os.environ["FARM_VLIGHT_WATER_CONTROL"] = row["mode"]
         try:
-            result = capture(case, engine, row["runtime_commit"], inputs, False)
+            result = capture_with_water_overlay(
+                capture, case, engine, row["runtime_commit"], inputs
+            )
             require(result["tree"] == row["runtime_tree"], "observed tree differs")
             row["captures"] = result
             row["raw_sha256"] = {

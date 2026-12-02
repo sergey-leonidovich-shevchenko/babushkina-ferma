@@ -8,7 +8,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/daycycle/capture.gd": "70eb347080fddca678579e7920bddb1f746cb718f6312c551c91c7ad94719c01"
     },
     "input_hashes": {
@@ -22,7 +23,7 @@
       "tools/qa/world/lighting/daycycle/capture.gd.uid": "2fc01c9a761181812a382a356495cdb74f815e71a28f9feb34dbb72dca51abf1",
       "tools/qa/world/lighting/daycycle/profile.gd": "75a0e2847c88205dda91dd8b443e6c8132a6ba8bf83eee6005fe495bf27aa446",
       "tools/qa/world/lighting/daycycle/profile.gd.uid": "33ef1be1dbc49204b0762c54fd3537ef64d6476a57c783e60c9f9517a65c6efc",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -45,7 +46,8 @@
       "tools/qa/world/lighting/daycycle/pixels.py": "7cd24b3ac0ecf1d7bf17800f0f2f1f2a90c764604178989aa37aedb7a42abb46",
       "tools/qa/world/lighting/daycycle/verify.py": "14f3b2331f9cb7822d6f10feaaf30cadf6a71ed06db6789ed3a538d293b9d1d6",
       "tools/qa/world/lighting/daycycle/provenance.py": "7067c91782eff8e2db8d3d92babe0c53db7f80784efdee0aa5b28cfbeb610ce5",
-      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564"
+      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -66,7 +68,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/daycycle/capture.gd": "70eb347080fddca678579e7920bddb1f746cb718f6312c551c91c7ad94719c01"
     },
     "input_hashes": {
@@ -80,7 +83,7 @@
       "tools/qa/world/lighting/daycycle/capture.gd.uid": "2fc01c9a761181812a382a356495cdb74f815e71a28f9feb34dbb72dca51abf1",
       "tools/qa/world/lighting/daycycle/profile.gd": "75a0e2847c88205dda91dd8b443e6c8132a6ba8bf83eee6005fe495bf27aa446",
       "tools/qa/world/lighting/daycycle/profile.gd.uid": "33ef1be1dbc49204b0762c54fd3537ef64d6476a57c783e60c9f9517a65c6efc",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -103,7 +106,8 @@
       "tools/qa/world/lighting/daycycle/pixels.py": "7cd24b3ac0ecf1d7bf17800f0f2f1f2a90c764604178989aa37aedb7a42abb46",
       "tools/qa/world/lighting/daycycle/verify.py": "14f3b2331f9cb7822d6f10feaaf30cadf6a71ed06db6789ed3a538d293b9d1d6",
       "tools/qa/world/lighting/daycycle/provenance.py": "7067c91782eff8e2db8d3d92babe0c53db7f80784efdee0aa5b28cfbeb610ce5",
-      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564"
+      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -124,7 +128,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/quality/capture.gd": "3cb625a8b4be7d285f7c29b20f35cc7ce81febee6f4a2fc9a76e2c3660af76c2"
     },
     "input_hashes": {
@@ -140,7 +145,7 @@
       "tools/qa/world/lighting/quality/measure.gd.uid": "ce596cabe34ddbb4916dc65b71a27500fe8f50d7ddab916ee47ef81a232f346b",
       "tools/qa/world/lighting/quality/viewports.gd": "a5fd255a10706e6dcca6a7f261ea239ac8a798ba5f0e25653fcb1e59d58c9561",
       "tools/qa/world/lighting/quality/viewports.gd.uid": "368626d5796a80f7727c5679a34d057fd2f1bed3bf0e7cc2e9e69e0c143c4b9d",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -173,7 +178,8 @@
       "tools/qa/world/lighting/daycycle/contract.py": "3656b0d21ea1fca2da9f6921c9ba33e24426c836ac1b4dc612929de812e1c3f4",
       "tools/qa/world/weather/__init__.py": "d4c0032633e0ec1f24ce92f11bb1d4eec6e740aaa9627b549525ed1124d0a7b3",
       "tools/qa/world/weather/collect.py": "e3374788123a1a793e64620d0c9e308309ae04dd030ac0364afdf1fcb613b86a",
-      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e"
+      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -194,7 +200,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/quality/capture.gd": "3cb625a8b4be7d285f7c29b20f35cc7ce81febee6f4a2fc9a76e2c3660af76c2"
     },
     "input_hashes": {
@@ -210,7 +217,7 @@
       "tools/qa/world/lighting/quality/measure.gd.uid": "ce596cabe34ddbb4916dc65b71a27500fe8f50d7ddab916ee47ef81a232f346b",
       "tools/qa/world/lighting/quality/viewports.gd": "a5fd255a10706e6dcca6a7f261ea239ac8a798ba5f0e25653fcb1e59d58c9561",
       "tools/qa/world/lighting/quality/viewports.gd.uid": "368626d5796a80f7727c5679a34d057fd2f1bed3bf0e7cc2e9e69e0c143c4b9d",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -243,7 +250,8 @@
       "tools/qa/world/lighting/daycycle/contract.py": "3656b0d21ea1fca2da9f6921c9ba33e24426c836ac1b4dc612929de812e1c3f4",
       "tools/qa/world/weather/__init__.py": "d4c0032633e0ec1f24ce92f11bb1d4eec6e740aaa9627b549525ed1124d0a7b3",
       "tools/qa/world/weather/collect.py": "e3374788123a1a793e64620d0c9e308309ae04dd030ac0364afdf1fcb613b86a",
-      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e"
+      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -264,7 +272,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/daycycle/capture.gd": "70eb347080fddca678579e7920bddb1f746cb718f6312c551c91c7ad94719c01"
     },
     "input_hashes": {
@@ -278,7 +287,7 @@
       "tools/qa/world/lighting/daycycle/capture.gd.uid": "2fc01c9a761181812a382a356495cdb74f815e71a28f9feb34dbb72dca51abf1",
       "tools/qa/world/lighting/daycycle/profile.gd": "75a0e2847c88205dda91dd8b443e6c8132a6ba8bf83eee6005fe495bf27aa446",
       "tools/qa/world/lighting/daycycle/profile.gd.uid": "33ef1be1dbc49204b0762c54fd3537ef64d6476a57c783e60c9f9517a65c6efc",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -301,7 +310,8 @@
       "tools/qa/world/lighting/daycycle/pixels.py": "7cd24b3ac0ecf1d7bf17800f0f2f1f2a90c764604178989aa37aedb7a42abb46",
       "tools/qa/world/lighting/daycycle/verify.py": "14f3b2331f9cb7822d6f10feaaf30cadf6a71ed06db6789ed3a538d293b9d1d6",
       "tools/qa/world/lighting/daycycle/provenance.py": "7067c91782eff8e2db8d3d92babe0c53db7f80784efdee0aa5b28cfbeb610ce5",
-      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564"
+      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -322,7 +332,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/daycycle/capture.gd": "70eb347080fddca678579e7920bddb1f746cb718f6312c551c91c7ad94719c01"
     },
     "input_hashes": {
@@ -336,7 +347,7 @@
       "tools/qa/world/lighting/daycycle/capture.gd.uid": "2fc01c9a761181812a382a356495cdb74f815e71a28f9feb34dbb72dca51abf1",
       "tools/qa/world/lighting/daycycle/profile.gd": "75a0e2847c88205dda91dd8b443e6c8132a6ba8bf83eee6005fe495bf27aa446",
       "tools/qa/world/lighting/daycycle/profile.gd.uid": "33ef1be1dbc49204b0762c54fd3537ef64d6476a57c783e60c9f9517a65c6efc",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -359,7 +370,8 @@
       "tools/qa/world/lighting/daycycle/pixels.py": "7cd24b3ac0ecf1d7bf17800f0f2f1f2a90c764604178989aa37aedb7a42abb46",
       "tools/qa/world/lighting/daycycle/verify.py": "14f3b2331f9cb7822d6f10feaaf30cadf6a71ed06db6789ed3a538d293b9d1d6",
       "tools/qa/world/lighting/daycycle/provenance.py": "7067c91782eff8e2db8d3d92babe0c53db7f80784efdee0aa5b28cfbeb610ce5",
-      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564"
+      "tools/qa/world/lighting/daycycle/readings.py": "7203304df6b10857d1e7d559d41d99a38c4194a74aa714c71641fb62f6d8d564",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -380,7 +392,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/quality/capture.gd": "3cb625a8b4be7d285f7c29b20f35cc7ce81febee6f4a2fc9a76e2c3660af76c2"
     },
     "input_hashes": {
@@ -396,7 +409,7 @@
       "tools/qa/world/lighting/quality/measure.gd.uid": "ce596cabe34ddbb4916dc65b71a27500fe8f50d7ddab916ee47ef81a232f346b",
       "tools/qa/world/lighting/quality/viewports.gd": "a5fd255a10706e6dcca6a7f261ea239ac8a798ba5f0e25653fcb1e59d58c9561",
       "tools/qa/world/lighting/quality/viewports.gd.uid": "368626d5796a80f7727c5679a34d057fd2f1bed3bf0e7cc2e9e69e0c143c4b9d",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -429,7 +442,8 @@
       "tools/qa/world/lighting/daycycle/contract.py": "3656b0d21ea1fca2da9f6921c9ba33e24426c836ac1b4dc612929de812e1c3f4",
       "tools/qa/world/weather/__init__.py": "d4c0032633e0ec1f24ce92f11bb1d4eec6e740aaa9627b549525ed1124d0a7b3",
       "tools/qa/world/weather/collect.py": "e3374788123a1a793e64620d0c9e308309ae04dd030ac0364afdf1fcb613b86a",
-      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e"
+      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",
@@ -450,7 +464,8 @@
     "kind": "native-water-only-diagnostic",
     "acceptance": false,
     "qa_overlay": {
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/quality/capture.gd": "3cb625a8b4be7d285f7c29b20f35cc7ce81febee6f4a2fc9a76e2c3660af76c2"
     },
     "input_hashes": {
@@ -466,7 +481,7 @@
       "tools/qa/world/lighting/quality/measure.gd.uid": "ce596cabe34ddbb4916dc65b71a27500fe8f50d7ddab916ee47ef81a232f346b",
       "tools/qa/world/lighting/quality/viewports.gd": "a5fd255a10706e6dcca6a7f261ea239ac8a798ba5f0e25653fcb1e59d58c9561",
       "tools/qa/world/lighting/quality/viewports.gd.uid": "368626d5796a80f7727c5679a34d057fd2f1bed3bf0e7cc2e9e69e0c143c4b9d",
-      "tools/qa/world/lighting/inventory_cases.gd": "c156264706d5f11a6e2bda908c0dcbf7588d616dc54e511b07e33139d576aa3a",
+      "tools/qa/world/lighting/inventory_cases.gd": "16f352cc5e4d2290790485745f0c634a032ccd919ce4e6fae3e6c4510e3cab04",
       "tools/qa/world/lighting/inventory_game.gd": "5c0925e1fd34ed11d22cf751184e484736e1395d7f5253dafd88ad3acceba523",
       "tools/qa/world/lighting/light_probe.gd": "33ad4ba7b65d8eb74c203b98b348dd9cd6a22968916b0e4b8d02707277d60ec7",
       "tools/qa/world/render_order_game.gd": "662ad6e5af52bc95eb8d2804a7390ee5007caa88325aca2f7835873243a0000b",
@@ -499,7 +514,8 @@
       "tools/qa/world/lighting/daycycle/contract.py": "3656b0d21ea1fca2da9f6921c9ba33e24426c836ac1b4dc612929de812e1c3f4",
       "tools/qa/world/weather/__init__.py": "d4c0032633e0ec1f24ce92f11bb1d4eec6e740aaa9627b549525ed1124d0a7b3",
       "tools/qa/world/weather/collect.py": "e3374788123a1a793e64620d0c9e308309ae04dd030ac0364afdf1fcb613b86a",
-      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e"
+      "tools/qa/world/weather/contract.py": "af6f15fe2e2dae2e7ce62882488a7d812e8ff14a0b25d14b5d33e8c2bf79766e",
+      "scripts/world_background.gd": "b408323892975a063be09f8bdf300562eb3cf3667eae74575ce585b284530bc6"
     },
     "launches": [
       "profile",

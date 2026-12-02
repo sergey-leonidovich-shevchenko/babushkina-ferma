@@ -1,3 +1,41 @@
+diff --git a/scripts/world_background.gd b/scripts/world_background.gd
+index 5d90e0631925d76e1e1809d1fac464c9c82ae500..065bcac350fb11241b8d1ee334a14ef7fca0500f 100644
+--- a/scripts/world_background.gd
++++ b/scripts/world_background.gd
+@@ -87,6 +87,7 @@ var terrain_clip: Control
+ var terrain_erase: TerrainRegionClear
+ var terrain_revision: TerrainLocalRevision = TerrainLocalRevision.new()
+ var _terrain_visit := 0
++var _qa_full_water_decks := false
+ 
+ 
+ ## Закрепляет фон и его offscreen-слои за одним миром, сохраняя только числовой неизменяемый токен.
+@@ -305,6 +306,12 @@ func set_soft_garden(enabled: bool) -> void:
+ 	queue_redraw()
+ 
+ 
++## Удерживает контрольный режим только у водных проходов этого фона.
++func set_qa_full_water_decks(full: bool) -> void:
++	_qa_full_water_decks = full
++	_sync_ground_layers()
++
++
+ ## Оставляет дополнительные проходы только первой карте и скрывает их при прямом fallback.
+ func _sync_ground_layers() -> void:
+ 	if water_layer == null or cover_layer == null:
+@@ -316,7 +323,11 @@ func _sync_ground_layers() -> void:
+ 		and not (get_meta("terrain_direct", false) == true)
+ 		and not RenderProbe.omits(get_parent(), RenderProbe.WATER)
+ 	)
+-	var trim_decks := enabled and not RenderProbe.preserves_full_coverage(get_parent())
++	var trim_decks := (
++		enabled
++		and not RenderProbe.preserves_full_coverage(get_parent())
++		and not _qa_full_water_decks
++	)
+ 	water_layer.trim_decks = trim_decks
+ 	water_surface.trim_decks = trim_decks
+ 	cover_layer.visible = enabled
 diff --git a/tools/qa/world/lighting/daycycle/capture.gd b/tools/qa/world/lighting/daycycle/capture.gd
 index f66f91efed835a256722901937f06ee8929f3bd6..02f807859e2277101b89acc1fbf2e64ad047c3af 100644
 --- a/tools/qa/world/lighting/daycycle/capture.gd
@@ -77,7 +115,7 @@ index f66f91efed835a256722901937f06ee8929f3bd6..02f807859e2277101b89acc1fbf2e64a
  	if before != Cases.state(game):
  		failures.append(id + ": draw changed complete state")
 diff --git a/tools/qa/world/lighting/inventory_cases.gd b/tools/qa/world/lighting/inventory_cases.gd
-index f80406f06a4c4b6028d56c0ead4878e71ca96a13..71bca748de22910357c482333add3e066f5df7aa 100644
+index f80406f06a4c4b6028d56c0ead4878e71ca96a13..d0ae8fa82fda7096c43c609e012fe9471f820b60 100644
 --- a/tools/qa/world/lighting/inventory_cases.gd
 +++ b/tools/qa/world/lighting/inventory_cases.gd
 @@ -74,3 +74,27 @@ static func settle(tree: SceneTree, games: Array[Observer], milliseconds: int) -
@@ -94,15 +132,15 @@ index f80406f06a4c4b6028d56c0ead4878e71ca96a13..71bca748de22910357c482333add3e06
 +	var bottom := background.get("water_layer") as CanvasItem
 +	var surface := background.get("water_surface") as CanvasItem
 +	if (
-+		bottom == null
++		not background.has_method("set_qa_full_water_decks")
++		or bottom == null
 +		or surface == null
 +		or typeof(bottom.get("trim_decks")) != TYPE_BOOL
 +		or typeof(surface.get("trim_decks")) != TYPE_BOOL
 +	):
 +		return {}
 +	if setting >= 0:
-+		bottom.set("trim_decks", setting == 1)
-+		surface.set("trim_decks", setting == 1)
++		background.call("set_qa_full_water_decks", setting == 0)
 +	return {
 +		"bottom": bottom.get("trim_decks"),
 +		"surface": surface.get("trim_decks"),

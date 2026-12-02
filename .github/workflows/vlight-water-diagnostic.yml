@@ -46,8 +46,9 @@ jobs:
           mkdir -p "$work/overlay" "$work/references" "$work/artifact"
           git -C "$GITHUB_WORKSPACE/source" fetch --no-tags --depth=1 origin "$ACCEPTED_MAIN"
           test "$(git -C "$GITHUB_WORKSPACE/source" rev-parse HEAD)" = "$CANDIDATE_HEAD"
-          printf '%s  %s\n' 3bfa1155ab9367c628f57fb554d3565f31dbd63cc7445992b25990420109af88 "$package/diagnostic-water-only.patch" | sha256sum -c -
+          printf '%s  %s\n' bf6e33346a52a284728739f6f582367ebd5b88aaff11ff98308d0396d3c1779d "$package/diagnostic-water-only.patch" | sha256sum -c -
           git -C "$GITHUB_WORKSPACE/source" archive "$CANDIDATE_HEAD" \
+            scripts/world_background.gd \
             tools/qa/world/lighting/inventory_cases.gd \
             tools/qa/world/lighting/daycycle/capture.gd \
             tools/qa/world/lighting/quality/capture.gd | tar -xf - -C "$work/overlay"

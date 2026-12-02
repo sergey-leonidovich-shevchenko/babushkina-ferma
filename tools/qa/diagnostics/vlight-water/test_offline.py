@@ -21,7 +21,67 @@ def png(color: tuple[int, int, int, int]) -> bytes:
     return data.getvalue()
 
 
+def calendar_water_model(mode: str, *, scoped: bool) -> JsonObject:
+    """Model draw-time synchronization around Calendar's main, HUD and hidden passes."""
+    visible = True
+    full = False
+    trim = True
+
+    def observe() -> JsonObject:
+        return {"bottom": trim, "surface": trim, "visible": visible}
+
+    def synchronize() -> None:
+        nonlocal trim
+        trim = not full
+
+    def frame(*, background_draws: bool) -> JsonObject:
+        before = observe()
+        if background_draws:
+            for _ in range(4):
+                synchronize()
+        return {"before": before, "after": observe()}
+
+    original = observe()
+    if mode == "full":
+        full = scoped
+        trim = False
+    main = frame(background_draws=False)
+    visible = False
+    hud = frame(background_draws=False)
+    visible = True
+    hidden = {name: frame(background_draws=True) for name in ("hero", "threat")}
+    full = False
+    synchronize()
+    restored = frame(background_draws=True)["after"]
+    return {
+        "hidden": dict.fromkeys(hidden, "witness.png"),
+        "water_deck_control": {
+            "mode": mode,
+            "original": original,
+            **main,
+            "hud": hud,
+            "hidden": hidden,
+            "restored": restored,
+        },
+    }
+
+
 class OfflineControls(unittest.TestCase):
+    def test_calendar_water_scope_survives_post_hud_ground_sync(self) -> None:
+        old = calendar_water_model("full", scoped=False)
+        hero = old["water_deck_control"]["hidden"]["hero"]
+        self.assertFalse(hero["before"]["bottom"])
+        self.assertTrue(hero["after"]["bottom"])
+        with self.assertRaisesRegex(ValueError, "water pass readback differs"):
+            check.check_flags(old, "full")
+        for mode in ("native", "full"):
+            with self.subTest(mode=mode):
+                row = calendar_water_model(mode, scoped=True)
+                check.check_flags(row, mode)
+                row["water_deck_control"]["restored"]["surface"] = False
+                with self.assertRaisesRegex(ValueError, "water pass readback differs"):
+                    check.check_flags(row, mode)
+
     def test_exact_rgba_includes_hud_hidden_and_alpha(self) -> None:
         wanted = {"frame": "a.png", "hud": "b.png", "enemy": "c.png"}
         reference = dict.fromkeys(wanted.values(), png((33, 44, 55, 255)))
