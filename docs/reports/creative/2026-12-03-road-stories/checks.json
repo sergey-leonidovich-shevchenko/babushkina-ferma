@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-03",
+  "task": "IDEA-343-00",
+  "base": "df8bdb344cadc79c0d056837eb4cfd5ba29d498b",
+  "scope": "Design and Wiki only; game implementation not performed",
+  "passed": {
+    "documentation": true,
+    "planningSchema": true,
+    "newCards": 19,
+    "futureBacklog": 18,
+    "editorialInProgress": 1,
+    "threeIndependentEpics": true,
+    "dependencyExistenceAndCycleCheck": true,
+    "dependencyClosureCount": 247,
+    "assessmentFormula": true,
+    "familiarity": null,
+    "preservation": {
+      "previousIdeas": 242,
+      "previousAssessments": 81,
+      "oldGroupsSourcesArticleEntriesAndHistory": true
+    },
+    "renderGuides": {
+      "articles": 3,
+      "epicLinks": 3,
+      "fallbackSearches": 0
+    },
+    "nodePlanningAndAssessment": {
+      "tests": 25,
+      "passed": 25,
+      "failed": 0,
+      "log": "checks/planning-assessment.txt",
+      "sha256": "3260473ece3274721ab452098b1f3f9e74c8e483a45911c29659f6c61b0f48c6",
+      "temporaryLoopback": true
+    }
+  },
+  "initialAttempts": [
+    {
+      "command": "node --experimental-strip-types --test wiki/tests/planning.test.mjs wiki/tests/idea-assessment.test.mjs wiki/tests/articles.test.mjs",
+      "passed": 23,
+      "failed": 4,
+      "log": "checks/initial-wiki-tests.txt",
+      "sha256": "89ea0e5bbd6d81e4cb83e9870d1c58363b1f33898af550ddc9a04ac53fb87001",
+      "reason": "Three HTTP tests denied loopback by sandbox; one articles test lacks fresh generated/catalog.json. Planning/assessment rerun with temporary loopback passed25/25; full articles/export remains pending."
+    },
+    {
+      "check": "renderGuides",
+      "result": "Initial fallback TASKS links found in three new articles; corrected to their real epic URLs; final render passed."
+    }
+  ],
+  "pending": [
+    "Full architecture and Game/normal/F10 through unchanged pre-commit",
+    "Fresh Godot export, full Wiki check and browser inspection",
+    "Commit, branch publication and GitHub PR",
+    "Independent review of exact published head and Team Lead decision"
+  ],
+  "bench": "Team Lead queue: Developer2 PR118, then Expert WIKI-008; no local slot assigned to this package.",
+  "qualityGateAttempt": {
+    "command": "python3 tools/run.py quality.check --staged",
+    "exit": 2,
+    "reason": "System Python3.9 is not required Python3.11; gate did not execute checks. Retry in approved quality environment with full hook."
+  },
+  "godotLaunched": false,
+  "port4174Touched": false,
+  "sharedGitConfigChanged": false,
+  "implementationFScenarios": "Future only, not executed; all 18 game cards remain backlog"
+}

@@ -1,0 +1,33 @@
+✔ editorial epic links accept registered owners and reject unknown targets (11.564851ms)
+✔ every migrated idea owns its own thematic epic and source (10.684605ms)
+✔ all 123 preserved task IDs still have one owner and a working legacy target (28.469808ms)
+✔ canonical articles link to their own epic and every own task (55.103474ms)
+✔ legacy redirects resolve once and reject unknown or external destinations (3.958165ms)
+✔ assessment scales have valid evidence, distinct costs and reproducible value (2.32437ms)
+✔ missing assessments and unverified analogues stay explicitly unknown (0.50193ms)
+✔ invalid ranges, fabricated familiarity and duplicate IDs are rejected (10.163764ms)
+✔ assessment sorting keeps unassessed ideas last and never mutates records (2.684038ms)
+✔ completed lighting task keeps its PR link inside the result sentence (3.675742ms)
+✔ planning imports every registered plan and preserves source statuses and acceptance (74.711283ms)
+✔ new standard plans are discovered with live task counts (255.847842ms)
+✔ markdown adapter ignores index entries and refuses an unstated status (2.340671ms)
+✔ Markdown review links survive normalization for the existing task-card renderer (0.714327ms)
+✔ planning sources cannot escape the repository through paths or symlinks (9.435228ms)
+✔ approval survives a new store instance and leaves implementation untouched (302.636524ms)
+✔ stale and simultaneous edits cannot overwrite a newer decision (43.566534ms)
+✔ refinement needs approval and actual epics and can be reopened (126.70151ms)
+✔ new ideas and article ideas share one collision-free sequence (62.128219ms)
+✔ group creation renaming and moving do not duplicate or mutate tasks (276.840478ms)
+✔ invalid mutations are atomic and release the write lock (48.407113ms)
+✔ corrupt saved state is never replaced with a blank workspace (8.866281ms)
+✔ HTTP approval queue and server restart preserve decisions (665.142473ms)
+✔ static review exposes no planning mutation API (30.323272ms)
+✔ HTTP writes reject cross-origin malformed oversized and non-JSON requests (35.015525ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3560.09768
