@@ -8,6 +8,7 @@ import WikiIcon from './WikiIcon.vue'
 import LocationHistory from './LocationHistory.vue'
 import ReleaseRoadmap from './ReleaseRoadmap.vue'
 import OverworldTarget from './OverworldTarget.vue'
+import TaskProgress from './TaskProgress.vue'
 
 const overview = computed(() =>
   firstLocationOverview(planning.value!.catalog, pilot.value?.taskKeys ?? [], pilotError.value)
@@ -133,11 +134,7 @@ const progress = computed(() =>
               <span>{{ row.counts.done }} из {{ row.total }} завершено</span>
               <span>{{ row.total ? Math.round((row.counts.done! / row.total) * 100) : 0 }}%</span>
             </div>
-            <progress
-              :value="row.counts.done ?? 0"
-              :max="row.total || 1"
-              :aria-label="`Выполнение ${row.epic.id}`"
-            />
+            <TaskProgress :done="row.counts.done ?? 0" :total="row.total" />
             <div class="location-counts">
               <span>В работе: {{ row.counts.in_progress }}</span>
               <span>Готовы: {{ row.counts.ready }}</span>

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
-import { planning, developmentPath, taskLabels } from '../lib/planning.ts'
+import { planning, developmentPath } from '../lib/planning.ts'
 import { releaseRoadmap } from '../lib/release-roadmap.ts'
+import HideCompletedToggle from './HideCompletedToggle.vue'
+import RoadmapTaskStatus from './RoadmapTaskStatus.vue'
+import TaskProgress from './TaskProgress.vue'
 import WikiIcon from './WikiIcon.vue'
 
 const props = defineProps<{ pilotKeys: readonly string[]; pilotIssue: string }>()
@@ -97,11 +100,7 @@ function restoreFocus() {
         Список неполный: {{ stage.issues.join('; ') }}
       </p>
       <div v-else class="roadmap-stage-progress">
-        <progress
-          :value="stage.done"
-          :max="stage.tasks.length || 1"
-          :aria-label="`Принятые задачи: ${stage.title}`"
-        />
+        <TaskProgress :done="stage.done" :total="stage.tasks.length" />
         <span>{{ stage.done }} / {{ stage.tasks.length }} задач</span>
       </div>
       <details :open="index < 3" class="roadmap-stage-cards">
@@ -127,6 +126,11 @@ function restoreFocus() {
             <span v-else class="roadmap-card-count">
               {{ entry.ownDone }} / {{ entry.ownTotal }} задач карточки
             </span>
+            <TaskProgress
+              v-if="!entry.issues.length"
+              :done="entry.ownDone"
+              :total="entry.ownTotal"
+            />
             <small v-if="!entry.issues.length" class="muted">
               С общей подготовкой: {{ entry.done }} / {{ entry.tasks.length }} · открыть
             </small>
@@ -169,6 +173,12 @@ function restoreFocus() {
         <form method="dialog"><button class="button" type="submit" autofocus>Закрыть</button></form>
       </header>
       <div v-if="selected" class="roadmap-dialog-body">
+        <TaskProgress
+          v-if="!selected.issues.length"
+          class="roadmap-dialog-progress"
+          :done="selected.done"
+          :total="selected.tasks.length"
+        />
         <p>{{ selected.outcome }}</p>
         <p class="muted">
           Задачи из канонических эпиков и все их зависимости. Отметка «Общая зависимость» означает
@@ -182,17 +192,7 @@ function restoreFocus() {
           <input v-model="filter" type="search" placeholder="ID или название" />
         </label>
         <div class="roadmap-task-controls">
-          <button
-            class="roadmap-completed-toggle"
-            type="button"
-            role="switch"
-            :aria-checked="hideCompleted"
-            aria-controls="roadmap-task-list"
-            @click="hideCompleted = !hideCompleted"
-          >
-            <span class="roadmap-toggle-track" aria-hidden="true" />
-            Скрыть завершённые
-          </button>
+          <HideCompletedToggle v-model="hideCompleted" controls="roadmap-task-list" />
           <p class="muted" role="status">
             Показано {{ filteredTasks.length }} из {{ selected.tasks.length }}
           </p>
@@ -203,9 +203,11 @@ function restoreFocus() {
               ? hideCompleted
                 ? 'По заданным фильтрам задач не найдено. Измените запрос или выключите скрытие завершённых.'
                 : 'По вашему запросу задач не найдено. Попробуйте другое название или ID.'
-              : hideCompleted && selected.tasks.length
-                ? 'Все задачи этой карточки завершены. Выключите переключатель, чтобы посмотреть их.'
-                : 'В этой карточке пока нет задач.'
+              : hideCompleted && selected.issues.length
+                ? 'Список доступных задач пуст при включённом фильтре.'
+                : hideCompleted && selected.tasks.length
+                  ? 'Все задачи этой карточки завершены. Выключите переключатель, чтобы посмотреть их.'
+                  : 'В этой карточке пока нет задач.'
           }}
         </p>
         <ol
@@ -226,7 +228,7 @@ function restoreFocus() {
                 Общая зависимость
               </small>
             </RouterLink>
-            <span class="planning-status" :class="task.status">{{ taskLabels[task.status] }}</span>
+            <RoadmapTaskStatus :task="task" />
           </li>
         </ol>
       </div>

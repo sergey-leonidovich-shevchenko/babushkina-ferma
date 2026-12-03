@@ -1,5 +1,6 @@
 import { computed, ref, shallowRef } from 'vue'
 import { assetUrl } from './catalog.ts'
+import { taskGraphIndex } from './task-graph.ts'
 
 export interface PlanGroup {
   id: string
@@ -74,6 +75,7 @@ export interface PlanningData {
 }
 
 export const planning = shallowRef<PlanningData>()
+export const planningTaskIndex = computed(() => taskGraphIndex(planning.value?.catalog.tasks ?? []))
 export const planningError = ref('')
 export const planningMessage = ref('')
 export const planningLoading = ref(false)

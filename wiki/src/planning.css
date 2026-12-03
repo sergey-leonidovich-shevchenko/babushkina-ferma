@@ -268,23 +268,9 @@
   gap: 12px;
   font-size: 11px;
 }
-.epic-card progress {
-  display: block;
-  height: 5px;
-  width: 100%;
-  border: 0;
+.epic-card > .task-progress {
   border-radius: 5px;
-  background: #ddd0ae;
   margin: 8px 0 17px;
-  overflow: hidden;
-  accent-color: #7c8654;
-}
-.epic-card progress::-webkit-progress-bar {
-  background: #ddd0ae;
-}
-.epic-card progress::-webkit-progress-value {
-  background: #7c8654;
-  border-radius: 5px;
 }
 .epic-card-foot {
   display: flex;
@@ -378,8 +364,9 @@
   overflow: hidden;
 }
 .planning-task-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 125px minmax(0, 1fr) 125px 26px 17px;
+  grid-template-columns: minmax(0, 1fr) 125px 26px 17px;
   gap: 18px;
   align-items: center;
   padding: 17px 20px;
@@ -391,6 +378,21 @@
 }
 .planning-task-row:hover {
   background: #ede1c5;
+}
+.planning-task-link {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+.planning-task-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.planning-task-row .blocker-trigger {
+  position: relative;
+  z-index: 1;
 }
 .planning-task-title {
   font-size: 13px;
@@ -710,9 +712,13 @@
     display: none;
   }
   .planning-task-row {
-    grid-template-columns: 105px minmax(0, 1fr) 108px 17px;
+    grid-template-columns: minmax(0, 1fr) 108px 17px;
     gap: 12px;
     padding: 14px;
+  }
+  .planning-task-link {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 12px;
   }
   .planning-task-row > .planning-priority {
     display: none;
@@ -777,20 +783,19 @@
     flex-basis: 100%;
   }
   .planning-task-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     padding: 14px;
   }
-  .planning-task-title {
-    grid-column: 1 / -1;
-    grid-row: 2;
+  .planning-task-link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
   }
   .planning-task-row > svg {
     display: none;
   }
-  .planning-task-row > .planning-status {
-    grid-column: 2;
-    grid-row: 1;
+  .planning-task-row > .roadmap-task-status {
+    align-self: start;
   }
   .planning-panel,
   .idea-card,
