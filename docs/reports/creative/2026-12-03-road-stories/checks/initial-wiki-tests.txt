@@ -1,0 +1,90 @@
+✖ visual pipeline and numbered idea are published and linked (127.85082ms)
+✔ article manifest rejects duplicates, empty content and escaped paths (29.945537ms)
+✔ editorial epic links accept registered owners and reject unknown targets (16.070158ms)
+✔ every migrated idea owns its own thematic epic and source (17.627802ms)
+✔ all 123 preserved task IDs still have one owner and a working legacy target (38.335379ms)
+✔ canonical articles link to their own epic and every own task (59.806325ms)
+✔ legacy redirects resolve once and reject unknown or external destinations (4.632527ms)
+✔ assessment scales have valid evidence, distinct costs and reproducible value (2.203521ms)
+✔ missing assessments and unverified analogues stay explicitly unknown (0.49097ms)
+✔ invalid ranges, fabricated familiarity and duplicate IDs are rejected (11.704619ms)
+✔ assessment sorting keeps unassessed ideas last and never mutates records (2.954569ms)
+✔ completed lighting task keeps its PR link inside the result sentence (3.783312ms)
+✔ planning imports every registered plan and preserves source statuses and acceptance (74.360459ms)
+✔ new standard plans are discovered with live task counts (258.561282ms)
+✔ markdown adapter ignores index entries and refuses an unstated status (2.430968ms)
+✔ Markdown review links survive normalization for the existing task-card renderer (0.729036ms)
+✔ planning sources cannot escape the repository through paths or symlinks (10.784045ms)
+✔ approval survives a new store instance and leaves implementation untouched (315.937129ms)
+✔ stale and simultaneous edits cannot overwrite a newer decision (47.584008ms)
+✔ refinement needs approval and actual epics and can be reopened (148.149724ms)
+✔ new ideas and article ideas share one collision-free sequence (59.981228ms)
+✔ group creation renaming and moving do not duplicate or mutate tasks (277.842907ms)
+✔ invalid mutations are atomic and release the write lock (51.754201ms)
+✔ corrupt saved state is never replaced with a blank workspace (10.205278ms)
+✖ HTTP approval queue and server restart preserve decisions (26.566354ms)
+✖ static review exposes no planning mutation API (12.279711ms)
+✖ HTTP writes reject cross-origin malformed oversized and non-JSON requests (5.812643ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 23
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3190.502155
+
+✖ failing tests:
+
+test at wiki/tests/articles.test.mjs:12:1
+✖ visual pipeline and numbered idea are published and linked (127.85082ms)
+  Error: ENOENT: no such file or directory, open '/Users/sergeyshevchenko/.codex/worktrees/creative-road-stories/my farm/wiki/public/generated/catalog.json'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async TestContext.<anonymous> (file:///Users/sergeyshevchenko/.codex/worktrees/creative-road-stories/my%20farm/wiki/tests/articles.test.mjs:16:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/Users/sergeyshevchenko/.codex/worktrees/creative-road-stories/my farm/wiki/public/generated/catalog.json'
+  }
+
+test at wiki/tests/planning.test.mjs:344:1
+✖ HTTP approval queue and server restart preserve decisions (26.566354ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at wiki/tests/planning.test.mjs:369:1
+✖ static review exposes no planning mutation API (12.279711ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at wiki/tests/planning.test.mjs:388:1
+✖ HTTP writes reject cross-origin malformed oversized and non-JSON requests (5.812643ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }

@@ -1,0 +1,67 @@
+{
+  "base": "df8bdb344cadc79c0d056837eb4cfd5ba29d498b",
+  "checkedAt": "2026-12-03T00:21:57.582Z",
+  "mainMax": 342,
+  "reservedNew": [
+    343,
+    344,
+    345
+  ],
+  "openPublished": [
+    {
+      "number": 108,
+      "head": "07dcb66fad128f17d8079ee7e81e34269aa7f975",
+      "title": "IDEA-342 — живые детали двора, дым, ветер и блики"
+    },
+    {
+      "number": 40,
+      "head": "e48c8492453401bddd57464ebe9dda611450b8ae",
+      "title": "docs(IDEA-REVIEW-20261102): десять отдельных эпиков IDEA-332–341"
+    },
+    {
+      "number": 36,
+      "head": "8841929c587d7730ddf4a57a18c3858fbee815bb",
+      "title": "IDEA-REVIEW-20261101: переправы, ремёсла и местные истории"
+    },
+    {
+      "number": 30,
+      "head": "d6afa95589a43c54355cf2eeb87bc8aceacfcf1a",
+      "title": "IDEA-REVIEW-20261031: десять занятий и местных историй"
+    },
+    {
+      "number": 27,
+      "head": "6403c3bfa9ed106662411287d04afb9da2ec6a5b",
+      "title": "docs(IDEA-REVIEW-20261030): десять самостоятельных предложений IDEA-302…311"
+    },
+    {
+      "number": 25,
+      "head": "4f77b3092fdd4e197e337699f0ece507da33902f",
+      "title": "docs: IDEA-292…301 — новые истории и занятия жителей"
+    },
+    {
+      "number": 24,
+      "head": "979ccd5948b535726e72c0744d49c13971692394",
+      "title": "IDEA-REVIEW-20261028-EVENING: десять отдельных занятий жителей"
+    },
+    {
+      "number": 22,
+      "head": "9d7bec42bfb527fa80f4c65f78e950c95bcf3b57",
+      "title": "IDEA-REVIEW-20261028: десять отдельных занятий и историй жителей"
+    },
+    {
+      "number": 20,
+      "head": "3144b7636fea29a7ad1b4ef1d467858219a537de",
+      "title": "IDEA-REVIEW-20261027: десять отдельных историй и игровых решений"
+    },
+    {
+      "number": 13,
+      "head": "2c193432fbe31222f94d7b2167486f7f4b54b435",
+      "title": "IDEA-REVIEW-20261026: десять отдельных историй и занятий долины"
+    },
+    {
+      "number": 2,
+      "head": "9592ad3f65ea5e219580fb13027d4981df4d0fbb",
+      "title": "IDEA-REVIEW-20261023-EVENING: десять тематических эпиков с оценками"
+    }
+  ]
+}
