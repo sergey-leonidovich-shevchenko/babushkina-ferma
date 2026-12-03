@@ -879,6 +879,12 @@ tools/qa/world/lighting/comparison/*
 !tools/qa/world/lighting/comparison/*.gd
 !tools/qa/world/lighting/comparison/*.gd.uid
 !tools/qa/world/lighting/comparison/README.md
+!tools/qa/world/lighting/water_gate/
+tools/qa/world/lighting/water_gate/*
+!tools/qa/world/lighting/water_gate/*.py
+!tools/qa/world/lighting/water_gate/README.md
+!tools/qa/world/lighting/water_gate/full-water.patch.b64
+!tools/qa/world/lighting/water_gate/native-reference.json
 !tools/qa/world/benches/
 tools/qa/world/benches/*
 !tools/qa/world/benches/*.py

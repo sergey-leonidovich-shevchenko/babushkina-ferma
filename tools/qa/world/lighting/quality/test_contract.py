@@ -16,6 +16,7 @@ from pathlib import Path
 from tools.common.git import git_environment
 from tools.qa.world.lighting.quality import contract as c
 from tools.qa.world.lighting.quality.evidence import Evidence
+from tools.qa.world.lighting.water_gate import controls
 
 
 class ContractTests(unittest.TestCase):
@@ -60,7 +61,7 @@ print(json.dumps(sorted({str(Path(m.__file__).resolve().relative_to(root)) for n
             capture_output=True,
             check=True,
         )
-        self.assertFalse(set(json.loads(result.stdout)) - set(c.INPUTS))
+        self.assertFalse(set(json.loads(result.stdout)) - set(c.INPUTS + controls.INPUTS))
 
     def test_actual_cli_refuses_missing_display_before_engine_or_output(self) -> None:
         """Публичный CLI из чужой cwd не запускает движок и сохраняет чужие Git/index/config."""
