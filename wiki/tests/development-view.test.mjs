@@ -19,6 +19,7 @@ test('development banner and location board share full graph and pilot acceptanc
     const { default: View } = await server.ssrLoadModule('/src/views/DevelopmentView.vue')
     const { planning } = await server.ssrLoadModule('/src/lib/planning.ts')
     const { catalog: game } = await server.ssrLoadModule('/src/lib/catalog.ts')
+    const { overworldTarget } = await server.ssrLoadModule('/src/lib/overworld-target.ts')
     const canonical = await readPlanningCatalog()
     const pilot = JSON.parse(
       await readFile(
@@ -45,6 +46,19 @@ test('development banner and location board share full graph and pilot acceptanc
     }
     const cases = [
       ['current', (data) => data, [pilot], false],
+      [
+        'direct blocker tooltip',
+        (data) => {
+          const task = data.tasks.find((task) => task.id === 'VSCENE-002')
+          task.status = 'blocked'
+          task.dependencies = ['VMAP-001', 'VBASE-001']
+          data.tasks.find((task) => task.id === 'VMAP-001').status = 'blocked'
+          data.tasks.find((task) => task.id === 'VBASE-001').status = 'done'
+          return data
+        },
+        [pilot],
+        false,
+      ],
       [
         'only VMAP-003 done',
         (data) => {
@@ -89,6 +103,34 @@ test('development banner and location board share full graph and pilot acceptanc
       assert.equal(banner.includes('Текущий курс: первая локация целиком'), !accepted, name)
       const board = await render(data, queues, 'first-location')
       assert.equal(board.includes('<h2>Первая локация принята</h2>'), accepted, name)
+      assert.match(board, /role="switch" aria-checked="false" aria-controls="overworld-stages"/)
+      const cardList = board.slice(
+        board.indexOf('<ol id="overworld-stages"'),
+        board.indexOf('<details class="target-later"')
+      )
+      const bars = [
+        ...cardList.matchAll(
+          /class="task-progress-track" value="(\d+)" max="(\d+)" style="--task-fill:([\d.]+)%;/g
+        ),
+      ]
+      const stages = overworldTarget(data.tasks, queues[0]?.taskKeys ?? []).stages.filter(
+        (stage) => !stage.issues.length && stage.tasks.length
+      )
+      assert.deepEqual(
+        bars.map((bar) => bar.slice(1).map(Number)),
+        stages.map((stage) => [
+          stage.done,
+          stage.tasks.length,
+          (stage.done / stage.tasks.length) * 100,
+        ]),
+        name
+      )
+      if (name === 'direct blocker tooltip') {
+        const row = board.match(/VSCENE-002<\/span>[\s\S]*?<\/li>/)?.[0]
+        assert.match(row, /role="tooltip"/)
+        assert.match(row, /VMAP-001.*Деревня и гильдия — композиция и комплект/s)
+        assert.doesNotMatch(row, /VBASE-001/)
+      }
     }
   } finally {
     await server.close()

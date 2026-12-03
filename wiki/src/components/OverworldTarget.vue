@@ -1,12 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { planning, developmentPath, taskLabels } from '../lib/planning.ts'
 import { overworldTarget } from '../lib/overworld-target.ts'
+import HideCompletedToggle from './HideCompletedToggle.vue'
+import RoadmapTaskStatus from './RoadmapTaskStatus.vue'
+import TaskProgress from './TaskProgress.vue'
 import reference from '../../../docs/concepts/overworld-full-2026-11-29/v3/concept.png'
 
 const props = defineProps<{ pilotKeys: readonly string[]; pilotIssue?: string }>()
 const progress = computed(() =>
   overworldTarget(planning.value!.catalog.tasks, props.pilotKeys, props.pilotIssue)
+)
+const hideCompleted = ref(false)
+const stages = computed(() =>
+  progress.value.stages.map((stage) => ({
+    ...stage,
+    visibleTasks: hideCompleted.value
+      ? stage.tasks.filter((task) => task.status !== 'done')
+      : stage.tasks,
+  }))
 )
 const future = computed(() =>
   ['fair', 'fisher-traders'].map((plan) => {
@@ -85,8 +97,15 @@ const future = computed(() =>
     <ul v-if="progress.issues.length" class="target-errors">
       <li v-for="issue in progress.issues" :key="issue">{{ issue }}</li>
     </ul>
-    <ol class="target-stages">
-      <li v-for="stage in progress.stages" :key="stage.id">
+    <div class="roadmap-task-controls target-task-controls">
+      <HideCompletedToggle v-model="hideCompleted" controls="overworld-stages" />
+      <p class="muted" role="status">
+        Показано {{ hideCompleted ? progress.remaining : progress.total }} из {{ progress.total }}
+      </p>
+    </div>
+    <ol id="overworld-stages" class="target-stages">
+      <li v-for="stage in stages" :key="stage.id">
+        <TaskProgress v-if="!stage.issues.length" :done="stage.done" :total="stage.tasks.length" />
         <details>
           <summary>
             <strong>{{ stage.title }}</strong>
@@ -97,15 +116,19 @@ const future = computed(() =>
             </span>
           </summary>
           <p>{{ stage.outcome }}</p>
-          <ol class="target-tasks">
-            <li v-for="task in stage.tasks" :key="task.key">
+          <p
+            v-if="hideCompleted && !stage.issues.length && stage.done && !stage.visibleTasks.length"
+            class="muted"
+          >
+            Все задачи этапа завершены.
+          </p>
+          <ol v-if="stage.visibleTasks.length" class="target-tasks">
+            <li v-for="task in stage.visibleTasks" :key="task.key">
               <RouterLink :to="developmentPath('tasks', task.key)">
                 <span class="planning-code">{{ task.id }}</span>
                 {{ task.title }}
               </RouterLink>
-              <span class="planning-status" :class="task.status">
-                {{ taskLabels[task.status] }}
-              </span>
+              <RoadmapTaskStatus :task="task" />
             </li>
           </ol>
         </details>
@@ -193,6 +216,9 @@ const future = computed(() =>
   align-items: center;
   padding-top: 0.7rem;
 }
+.target-task-controls {
+  margin: 0;
+}
 .target-stages {
   list-style: none;
   display: grid;
@@ -236,7 +262,7 @@ const future = computed(() =>
   border-bottom: 1px solid #eceee7;
   overflow-wrap: anywhere;
 }
-.target-tasks .planning-status {
+.target-tasks .roadmap-task-status {
   display: inline-block;
   margin-left: 0.5rem;
 }

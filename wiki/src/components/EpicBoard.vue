@@ -12,6 +12,7 @@ import {
 import WikiIcon from './WikiIcon.vue'
 import TaskBoard from './TaskBoard.vue'
 import IdeaAssessment from './IdeaAssessment.vue'
+import TaskProgress from './TaskProgress.vue'
 
 const route = useRoute(),
   router = useRouter()
@@ -211,11 +212,7 @@ async function createGroup(rename = false) {
               }}%
             </span>
           </div>
-          <progress
-            :value="totals[epic.key]?.done ?? 0"
-            :max="totals[epic.key]?.total || 1"
-            :aria-label="`Выполнение ${epic.id}`"
-          />
+          <TaskProgress :done="totals[epic.key]?.done ?? 0" :total="totals[epic.key]?.total ?? 0" />
           <div class="epic-card-foot">
             <RouterLink :to="developmentPath('epics', epic.key)">
               Открыть задачи

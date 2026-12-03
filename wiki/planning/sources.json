@@ -128,7 +128,7 @@
       "title": "Wiki и управление разработкой",
       "format": "markdown",
       "group": "technology",
-      "expected": 14,
+      "expected": 15,
       "epics": [
         {
           "id": "WIKI",

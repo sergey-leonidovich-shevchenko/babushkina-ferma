@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   planning,
@@ -9,7 +9,10 @@ import {
   taskResultLink,
   findTask,
   copyPlanningText,
+  planningTaskIndex,
 } from '../lib/planning.ts'
+import HideCompletedToggle from './HideCompletedToggle.vue'
+import RoadmapTaskStatus from './RoadmapTaskStatus.vue'
 import WikiIcon from './WikiIcon.vue'
 import { catalog } from '../lib/catalog.ts'
 import { queueTasks, queueProgress, queueBlockers, queueIssue } from '../lib/task-queue.ts'
@@ -18,15 +21,15 @@ const props = defineProps<{ epicKey?: string }>()
 const route = useRoute(),
   router = useRouter()
 const limit = ref(50)
+const listId = useId()
+const hideCompleted = ref(false)
 const query = computed(() => String(route.query.q ?? ''))
 const status = computed(() => String(route.query.status ?? ''))
 const plan = computed(() => String(route.query.plan ?? ''))
 const queueId = computed(() => String(route.query.queue ?? ''))
 const stageId = computed(() => String(route.query.stage ?? ''))
 const queues = computed(() => catalog.value?.rolloutQueues ?? [])
-const taskIndex = computed(
-  () => new Map(planning.value!.catalog.tasks.map((task) => [task.key, task]))
-)
+const taskIndex = computed(() => planningTaskIndex.value.byKey)
 const activeQueue = computed(() => queues.value.find((item) => item.id === queueId.value))
 const queueError = computed(() => {
   if (stageId.value && !queueId.value) return 'Для этапа сначала выберите очередь.'
@@ -68,6 +71,9 @@ const tasks = computed(() =>
         : (a.priority || 'P9').localeCompare(b.priority || 'P9') ||
           a.id.localeCompare(b.id, 'ru', { numeric: true })
     )
+)
+const visibleTasks = computed(() =>
+  hideCompleted.value ? tasks.value.filter((task) => task.status !== 'done') : tasks.value
 )
 const detailQueue = computed(
   () =>
@@ -125,9 +131,7 @@ function copyCard() {
     <article v-if="selected" class="planning-panel task-detail">
       <div class="planning-detail-meta">
         <span class="planning-code">{{ selected.id }}</span>
-        <span class="planning-status" :class="selected.status">
-          {{ taskLabels[selected.status] }}
-        </span>
+        <RoadmapTaskStatus :task="selected" />
         <span v-if="selected.priority">{{ selected.priority }}</span>
         <span v-if="selected.size">Объём {{ selected.size }}</span>
       </div>
@@ -281,39 +285,53 @@ function copyCard() {
         </select>
       </label>
     </div>
-    <p class="muted planning-results-count">
-      Найдено {{ tasks.length }} · показано {{ Math.min(limit, tasks.length) }}
-    </p>
-    <div v-if="tasks.length" class="planning-task-list">
-      <RouterLink
-        v-for="task in tasks.slice(0, limit)"
-        :key="task.key"
-        :to="{
-          path: developmentPath('tasks', task.key),
-          query: { queue: queueId || undefined, stage: stageId || undefined },
-        }"
-        class="planning-task-row"
-      >
-        <span class="planning-code">{{ task.id }}</span>
-        <span class="planning-task-title">
-          {{ task.title }}
-          <small>{{ planning!.catalog.epics.find((item) => item.key === task.epic)?.title }}</small>
-          <small v-if="activeQueue && queueBlockers(task, activeQueue, taskIndex).length">
-            Открытых условий: {{ queueBlockers(task, activeQueue, taskIndex).length }}
-          </small>
-        </span>
-        <span class="planning-status" :class="task.status">{{ taskLabels[task.status] }}</span>
-        <span class="planning-priority">{{ task.priority }}</span>
-        <WikiIcon name="chevron" :size="17" />
-      </RouterLink>
+    <div class="roadmap-task-controls">
+      <HideCompletedToggle
+        v-model="hideCompleted"
+        :controls="listId"
+        @update:model-value="limit = 50"
+      />
+      <p class="muted planning-results-count" role="status">
+        Найдено {{ tasks.length }} · показано {{ Math.min(limit, visibleTasks.length) }}
+      </p>
     </div>
-    <button v-if="tasks.length > limit" class="button planning-more" @click="limit += 50">
-      Показать ещё {{ Math.min(50, tasks.length - limit) }}
-    </button>
-    <div v-if="!tasks.length" class="empty-state">
-      <WikiIcon name="checklist" :size="40" />
-      <h2>Задач не найдено</h2>
-      <p>Попробуйте другой запрос или снимите фильтры.</p>
+    <div :id="listId">
+      <div v-if="visibleTasks.length" class="planning-task-list">
+        <div v-for="task in visibleTasks.slice(0, limit)" :key="task.key" class="planning-task-row">
+          <RouterLink
+            class="planning-task-link"
+            :to="{
+              path: developmentPath('tasks', task.key),
+              query: { queue: queueId || undefined, stage: stageId || undefined },
+            }"
+          >
+            <span class="planning-code">{{ task.id }}</span>
+            <span class="planning-task-title">
+              {{ task.title }}
+              <small>
+                {{ planning!.catalog.epics.find((item) => item.key === task.epic)?.title }}
+              </small>
+              <small v-if="activeQueue && queueBlockers(task, activeQueue, taskIndex).length">
+                Открытых условий: {{ queueBlockers(task, activeQueue, taskIndex).length }}
+              </small>
+            </span>
+          </RouterLink>
+          <RoadmapTaskStatus :task="task" />
+          <span class="planning-priority">{{ task.priority }}</span>
+          <WikiIcon name="chevron" :size="17" />
+        </div>
+      </div>
+      <button v-if="visibleTasks.length > limit" class="button planning-more" @click="limit += 50">
+        Показать ещё {{ Math.min(50, visibleTasks.length - limit) }}
+      </button>
+      <div v-if="!visibleTasks.length" class="empty-state">
+        <WikiIcon name="checklist" :size="40" />
+        <h2>Задач не найдено</h2>
+        <p v-if="hideCompleted && tasks.length">
+          Выключите скрытие, чтобы увидеть завершённые задачи.
+        </p>
+        <p v-else>Попробуйте другой запрос или снимите фильтры.</p>
+      </div>
     </div>
   </template>
 </template>
