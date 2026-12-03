@@ -763,6 +763,12 @@ tools/qa/performance/pass_cost/*
 !tools/qa/performance/pass_cost/*.py
 !tools/qa/performance/pass_cost/*.gd
 !tools/qa/performance/pass_cost/*.gd.uid
+!tools/qa/performance/quality_profiles/
+tools/qa/performance/quality_profiles/*
+!tools/qa/performance/quality_profiles/*.py
+!tools/qa/performance/quality_profiles/*.gd
+!tools/qa/performance/quality_profiles/*.gd.uid
+!tools/qa/performance/quality_profiles/*.gd.in
 !tools/qa/performance/texture_budget/
 tools/qa/performance/texture_budget/*
 !tools/qa/performance/texture_budget/*.py

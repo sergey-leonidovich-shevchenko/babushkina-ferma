@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import json
 import os
 import platform
 import shutil
@@ -82,6 +83,20 @@ def process_sample(pid: int) -> dict[str, int]:
     }
 
 
+def process_identity(pid: int) -> dict[str, Any]:
+    proc = Path(f"/proc/{pid}")
+    exe = proc / "exe"
+    stat = (proc / "stat").read_text().rsplit(") ", 1)[1].split()
+    arguments = (proc / "cmdline").read_bytes().rstrip(b"\0").split(b"\0")
+    return {
+        "pid": pid,
+        "exe": os.readlink(exe),
+        "exe_sha256": c.digest(exe),
+        "argv": [os.fsdecode(argument) for argument in arguments],
+        "start_ticks": int(stat[19]),
+    }
+
+
 def host() -> dict[str, Any]:
     cpu = next(
         (
@@ -123,12 +138,16 @@ def capture(
     *,
     task: str = c.TASK,
     script: str = c.CAPTURE,
+    origin: dict[str, str] | None = None,
+    timeout_seconds: float | None = None,
 ) -> None:
     """Запускает ровно один процесс и сохраняет сырые выводы, включая отказы и тайм-ауты."""
     target.parent.mkdir(parents=True, exist_ok=True)
     target.mkdir()
     profile = f"Codex-{task}-" + uuid.uuid4().hex
     environment = runner_environment(runtime)
+    if origin is not None:
+        environment["FARM_VPERF010_ORIGIN"] = json.dumps(origin, separators=(",", ":"))
     override(project, profile)
     command = [
         str(engine),
@@ -154,6 +173,9 @@ def capture(
     samples = []
     receipt: dict[str, Any] = {"command": command, "profile": profile, "timeout": False}
     with (target / "stdout.txt").open("x") as stream:
+        if origin is not None:
+            receipt["origin"] = origin
+            receipt["host_spawn_ns"] = time.time_ns()
         with subprocess.Popen(
             command,
             env=environment,
@@ -161,7 +183,14 @@ def capture(
             stderr=subprocess.STDOUT,
         ) as process:
             receipt["pid"] = process.pid
-            deadline = time.monotonic() + seconds * 1.75 + 60
+            if origin is not None:
+                try:
+                    receipt["process_identity"] = process_identity(process.pid)
+                except OSError as error:
+                    receipt["process_identity_error"] = str(error)
+            deadline = time.monotonic() + (
+                timeout_seconds if timeout_seconds is not None else seconds * 1.75 + 60
+            )
             while process.poll() is None:
                 try:
                     samples.append(process_sample(process.pid))
@@ -179,6 +208,8 @@ def capture(
                 except subprocess.TimeoutExpired:
                     continue
             receipt["exit_code"] = process.wait()
+            if origin is not None:
+                receipt["host_exit_ns"] = time.time_ns()
     c.write(target / "launch.json", receipt)
     c.write(
         target / "cpu-rss.json",
