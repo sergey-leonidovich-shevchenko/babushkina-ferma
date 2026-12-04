@@ -71,14 +71,16 @@ func _run() -> void:
 	_write()
 
 
+## Ведёт через оба моста по дороге, обходя кучу хлама у северного поворота.
 func _route() -> bool:
 	var waypoints := {
 		"left": Vector2(810, 600),
 		"right": WEST_START,
 		"north-bridge-approach": Vector2(864, 552),
-		"north-bridge-cross": Vector2(864, 336),
-		"square-turn": Vector2(1116, 336),
-		"square-approach": Vector2(1116, 744),
+		"north-bridge-cross": Vector2(864, 360),
+		"square-turn": Vector2(1128, 360),
+		"square-approach-north": Vector2(1128, 528),
+		"square-approach": Vector2(1128, 744),
 		"square": Vector2(1320, 744),
 		"diagonal": Vector2(1572, 768),
 		"lower-bridge-approach": Vector2(1588, 840),
