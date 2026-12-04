@@ -102,24 +102,24 @@ func _settle_window(game: Fixture) -> bool:
 	var ready := false
 	var requested := Points.pair(size)
 	var observed := first
+	var readback_size := Vector2i.ZERO
 	completed_draws = 0
 	RenderingServer.frame_post_draw.connect(_record_draw)
 	while Time.get_ticks_msec() - started < WINDOW_READY_MS and not ready:
 		game.queue_redraw()
 		await process_frame
 		observed = _window_state()
-		var now := Time.get_ticks_msec()
-		var matches: bool = (
-			observed.focus == true
-			and observed.window == requested
-			and observed.framebuffer == requested
-		)
-		if not matches:
+		var window_matches: bool = observed.focus == true and observed.window == requested
+		if not window_matches:
 			stable = 0
 		elif completed_draws != last_draws:
-			stable += 1
-			ready = stable >= REQUIRED_DRAWS and now - started < WINDOW_READY_MS
+			# ViewportTexture.get_size() масштабирует метаданные окна. Читаем готовый Image.
+			var image := root.get_texture().get_image()
+			readback_size = Vector2i.ZERO if image == null or image.is_empty() else image.get_size()
+			stable = stable + 1 if readback_size == size else 0
 		last_draws = completed_draws
+		var now := Time.get_ticks_msec()
+		ready = stable >= REQUIRED_DRAWS and now - started < WINDOW_READY_MS
 		if not ready and now >= next_retry and now - started < WINDOW_READY_MS:
 			if observed.window != requested:
 				DisplayServer.window_set_size(size)
@@ -137,6 +137,7 @@ func _settle_window(game: Fixture) -> bool:
 					"requested": requested,
 					"first": first,
 					"last": observed,
+					"last_readback": Points.pair(readback_size),
 					"elapsed_ms": Time.get_ticks_msec() - started,
 					"callbacks": completed_draws,
 					"stable_draws": stable,
@@ -161,7 +162,7 @@ func _window_state() -> Dictionary:
 		"display_focus": DisplayServer.window_is_focused(),
 		"window": Points.pair(DisplayServer.window_get_size()),
 		"root_size": Points.pair(root.size),
-		"framebuffer": null if texture == null else Points.pair(texture.get_size()),
+		"texture_size": null if texture == null else Points.pair(texture.get_size()),
 		"logical_viewport": Points.pair(root.get_visible_rect().size),
 		"mode": root.mode,
 		"visible": root.visible,
@@ -200,6 +201,9 @@ func _capture(id: String, game: Fixture, mode: String) -> void:
 		await process_frame
 		await RenderingServer.frame_post_draw
 	var image := root.get_texture().get_image()
+	if image == null or image.is_empty():
+		failures.append(id + ": framebuffer readback missing")
+		return
 	var after := Cases.state(game)
 	var actual := DisplayServer.window_get_size()
 	if (
