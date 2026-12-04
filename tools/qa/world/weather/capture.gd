@@ -2,6 +2,7 @@ extends SceneTree
 
 const Cases := preload("res://tools/qa/world/weather/scenarios.gd")
 const Fixture := preload("res://tools/qa/world/weather/game.gd")
+const CAPTURE_SCHEMA := 2
 
 var output := ""
 var profile := ""
@@ -48,7 +49,7 @@ func _start() -> void:
 		await _weather(weather)
 	await _twins()
 	var document := {
-		"schema": 1,
+		"schema": CAPTURE_SCHEMA,
 		"task": "VWEATHER-001",
 		"engine": Engine.get_version_info().string,
 		"display": DisplayServer.get_name(),
@@ -76,6 +77,9 @@ func _weather(weather: String) -> void:
 	await _redraw(game, 12)
 	await _capture(weather + "-full", game)
 	Cases.isolated(game, true)
+	# Use the same spawn rule as BuildingSystem.leave before comparing world-space weather pixels.
+	game.player = game.BuildingSystem.outdoor_spawn(game, "cottage")
+	game.update_camera()
 	await _capture(weather + "-cold", game)
 	Cases.tick(game, 2)
 	game.menu_state.pause_open = true

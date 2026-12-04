@@ -140,6 +140,7 @@ def capture(
     script: str = c.CAPTURE,
     origin: dict[str, str] | None = None,
     timeout_seconds: float | None = None,
+    source_revision: str | None = None,
 ) -> None:
     """Запускает ровно один процесс и сохраняет сырые выводы, включая отказы и тайм-ауты."""
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -172,6 +173,9 @@ def capture(
     ]
     samples = []
     receipt: dict[str, Any] = {"command": command, "profile": profile, "timeout": False}
+    if source_revision is not None:
+        environment["FARM_QA_SOURCE_REVISION"] = source_revision
+        receipt["source_revision"] = source_revision
     with (target / "stdout.txt").open("x") as stream:
         if origin is not None:
             receipt["origin"] = origin
