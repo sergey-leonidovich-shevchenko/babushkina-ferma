@@ -7640,7 +7640,7 @@
       "id": "VPERF-010",
       "epic": "VPERF",
       "title": "Принять профили качества",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -7685,8 +7685,13 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vperf-010-visual-task",
-      "evidence": [],
-      "result": "Реализация открыта на ревью. Нативная серия и приёмка бюджета ожидаются. [PR №118](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/118)."
+      "evidence": [
+        "docs/reports/visual-overhaul/vperf-010/PLAN.md",
+        "docs/reports/visual-overhaul/vperf-010/closeout/README.md",
+        "docs/reports/visual-overhaul/vperf-010/native-ci-01/archive.json",
+        "docs/reports/visual-overhaul/vperf-010/native-ci-01/summary.json"
+      ],
+      "result": "Реализация принята 3 декабря 2026 на b53edcf1. Четыре профиля сверены на 16 сериях одного маршрута на Linux/X11 с Mesa llvmpipe. Ночная серия подтвердила семь стадий, сетку и откат. Исходный ZIP и сводка сохранены. Аппаратный бюджет VPERF-002 остаётся открытым. [PR №118](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/118)."
     },
     {
       "id": "VCOMPAT-001",

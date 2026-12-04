@@ -1,0 +1,50 @@
+{
+  "task": "VPERF-010",
+  "source": {
+    "head": "b53edcf18dde6814314e94a078e4e45a30d77da9",
+    "tree": "00a842db955e5b980efc324b39986a5c9a99614f",
+    "version": "0.0.536",
+    "parents": [
+      "60de10f10dd9648f44b25d1958837eace22494b2",
+      "df8bdb344cadc79c0d056837eb4cfd5ba29d498b"
+    ]
+  },
+  "acceptance": {
+    "pr": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/118",
+    "review": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/118#pullrequestreview-6165387936",
+    "review_id": 6165387936,
+    "merge": "3a6eeb023a2cea0e8474a1b83132e55bcbbb0ec6",
+    "parents": [
+      "df8bdb344cadc79c0d056837eb4cfd5ba29d498b",
+      "b53edcf18dde6814314e94a078e4e45a30d77da9"
+    ],
+    "tree": "00a842db955e5b980efc324b39986a5c9a99614f",
+    "merged_at_almaty": "2026-12-03T12:31:35+05:00",
+    "ci_jobs_passed": 14
+  },
+  "github": {
+    "run": 47045678660,
+    "attempt": 1,
+    "job": 144044733554,
+    "artifact": 15693726685,
+    "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/47045678660/artifacts/15693726685"
+  },
+  "archive": {
+    "filename": "evidence.zip",
+    "bytes": 41886752,
+    "sha256": "f132ffe25e317616615e667c7d09226f572eee0ad259ccae54af64019a71138e",
+    "files": 197
+  },
+  "source_file": {
+    "member": "evidence/source.json",
+    "sha256": "bde4bb2112edf743e7178987e1815899fa23e22a611f6bb06d1c7a0a63337d71"
+  },
+  "summary": {
+    "filename": "summary.json",
+    "member": "replay.json",
+    "sha256": "281b357b55a1c866e3187825acc21a22331d8852a0214472670bb8c6944a06be"
+  },
+  "renderer": "Linux/X11, Mesa llvmpipe",
+  "hardware_budget_accepted": false,
+  "gpu_time_ms": null
+}
