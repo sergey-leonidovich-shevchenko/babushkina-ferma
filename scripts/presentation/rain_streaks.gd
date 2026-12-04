@@ -2,6 +2,7 @@ extends RefCounted
 
 const WorldProjection := preload("res://scripts/systems/world_projection_system.gd")
 const QUALITY := &"rain_streak_quality"
+const OVERWORLD_META := &"overworld_rain_quality"
 const STANDARD := &"standard"
 const LOW := &"low"
 const OFF := &"off"
@@ -39,9 +40,9 @@ const LAYERS := [
 ]
 
 
-## Профиль принадлежит текущему игровому canvas, как отдельные профили воды и света.
+## Берёт качество дождя из настройки деревни с приоритетом временного профиля замера.
 static func profile(canvas: Node) -> StringName:
-	var value: Variant = canvas.get_meta(QUALITY, STANDARD)
+	var value: Variant = canvas.get_meta(QUALITY, canvas.get_meta(OVERWORLD_META, STANDARD))
 	if value is String or value is StringName:
 		if value == LOW:
 			return LOW
@@ -53,10 +54,9 @@ static func profile(canvas: Node) -> StringName:
 ## Рисует видимые слои дождя на игровом полотне с учётом камеры и масштаба.
 static func draw(canvas: Node2D, seconds: float, darkness: float, storm: bool) -> void:
 	var zoom := WorldProjection.zoom(canvas)
-	var viewport := canvas.get_viewport_rect().size
 	var camera := WorldProjection.screen_to_world(canvas, Vector2.ZERO)
 	for batch: Dictionary in batches(
-		viewport, camera, zoom, seconds, darkness, profile(canvas), storm
+		canvas.get_viewport_rect().size, camera, zoom, seconds, darkness, profile(canvas), storm
 	):
 		var points: PackedVector2Array = batch.points
 		var colors: PackedColorArray = batch.colors
@@ -92,8 +92,7 @@ static func batches(
 		var limit: int = layer.limit
 		if storm:
 			spacing *= 0.82
-			if index != 2:
-				limit += 27
+			limit += 27 if index != 2 else 0
 		if quality == LOW:
 			spacing *= 1.35
 			limit = 70
@@ -150,30 +149,49 @@ static func _layer(
 			var seed := _mix(cell ^ floori(phase) * 2654435761)
 			var lived := age * lifetime
 			var speed := speed_scale * lerpf(0.82, 1.18, _byte(seed, 16))
-			var gust_travel := (
-				wind.y / WIND_OMEGA * (cos((seconds - lived) * WIND_OMEGA) - current_gust)
-			)
+			var birth_gust := cos((seconds - lived) * WIND_OMEGA)
+			var gust_travel := wind.y / WIND_OMEGA * (birth_gust - current_gust)
 			var head := (Vector2(column, row) + Vector2(_byte(seed, 0), _byte(seed, 8))) * spacing
 			head += Vector2(-wind.x * lived - gust_travel, speed * lived)
 			if not clip.has_point(head):
 				continue
 			var tip := (head - view.position) * zoom
 			var length := lerpf(lengths.x, lengths.y, _byte(seed, 24))
-			var direction := Vector2(-wind.z, speed).normalized()
-			points.append(tip - direction * length)
+			points.append(tip - Vector2(-wind.z, speed).normalized() * length)
 			points.append(tip)
 			colors.append(Color(tint, tint.a * fade * lerpf(opacity.x, opacity.y, _byte(seed, 16))))
-	var count := colors.size()
-	if count > limit:
-		# При переполнении оставляем штрихи по всей видимой высоте.
+	if colors.size() > limit:
+		var retained := _closest_to_center(points, colors.size(), view.size * zoom, limit)
 		for i: int in limit:
-			var source := floori(float(i * count) / float(limit))
+			var source := retained[i]
 			points[i * 2] = points[source * 2]
 			points[i * 2 + 1] = points[source * 2 + 1]
 			colors[i] = colors[source]
 		points.resize(limit * 2)
 		colors.resize(limit)
 	return {"points": points, "colors": colors, "width": layer.width}
+
+
+## Прореживает края при достижении лимита и сохраняет порядок оставшихся штрихов.
+static func _closest_to_center(
+	points: PackedVector2Array, count: int, size: Vector2, limit: int
+) -> Array[int]:
+	var retained: Array[int] = []
+	retained.assign(range(count))
+	retained.sort_custom(
+		func(a: int, b: int) -> bool:
+			var left := _edge_distance(points[a * 2 + 1], size)
+			var right := _edge_distance(points[b * 2 + 1], size)
+			return a < b if left == right else left > right
+	)
+	retained.resize(limit)
+	retained.sort()
+	return retained
+
+
+## Считает расстояние до края по экранной позиции нижнего конца штриха.
+static func _edge_distance(head: Vector2, size: Vector2) -> float:
+	return minf(minf(head.x, head.y), minf(size.x - head.x, size.y - head.y))
 
 
 ## Один локальный целочисленный seed на ячейку и рождение, без RNG мира.

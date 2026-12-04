@@ -366,7 +366,7 @@ MultiMesh применяется только после сравнения; г�
 
 ## VPERF-010 — Принять профили качества
 
-Статус: `in_progress` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 Low, standard и high имеют документированные пределы и fallback; ухудшение графики не меняет симуляцию
 
@@ -382,7 +382,7 @@ Low, standard и high имеют документированные предел
 - [scripts/systems/render_pacing_system.gd](../../../../scripts/systems/render_pacing_system.gd)
 - [tools/water_audit.gd](../../../../tools/water_audit.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vperf-010/`.
+Результаты: `docs/reports/visual-overhaul/vperf-010/`.
 
 Критерии:
 
@@ -401,4 +401,4 @@ Low, standard и high имеют документированные предел
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: docs/reports/visual-overhaul/vperf-010/PLAN.md, docs/reports/visual-overhaul/vperf-010/closeout/README.md, docs/reports/visual-overhaul/vperf-010/native-ci-01/archive.json, docs/reports/visual-overhaul/vperf-010/native-ci-01/summary.json.

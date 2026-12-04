@@ -45,6 +45,7 @@ CANDIDATE = COMMON | {
 }
 RENDERER_PATHS = {
     "scripts/systems/atmosphere_renderer.gd",
+    "scripts/presentation/overworld_quality.gd",
     RAIN_SCRIPT,
     RAIN_SCRIPT + ".uid",
 }

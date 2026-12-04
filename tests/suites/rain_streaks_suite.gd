@@ -3,6 +3,7 @@
 extends RefCounted
 
 const Rain := preload("res://scripts/presentation/rain_streaks.gd")
+const Quality := preload("res://scripts/presentation/overworld_quality.gd")
 const Clock := preload("res://scripts/presentation/weather_visual_clock.gd")
 const Fixture := preload("res://tests/suites/post_motion_frame_suite.gd")
 const CAMERA := Vector2(401.25, 552.75)
@@ -12,6 +13,8 @@ const CAMERA := Vector2(401.25, 552.75)
 static func run(context: SceneTree) -> void:
 	_profiles_and_weather(context)
 	_world_projection(context)
+	_capped_pan(context)
+	_boot_low(context)
 	_clock_and_game_state(context)
 
 
@@ -83,6 +86,62 @@ static func _world_projection(c: SceneTree) -> void:
 	c.expect(_has_head(_points(enlarged[1]), middle * 1.2), "zoom reprojects the same rain")
 	var advanced := Rain.batches(size, CAMERA, 1.0, 1.85, 0.4, Rain.STANDARD, false)
 	c.expect(advanced[1].points != original[1].points, "elapsed local time moves the rain")
+
+
+## При сдвиге камеры на шесть пикселей сравнивает одни и те же центральные штрихи грозы.
+static func _capped_pan(c: SceneTree) -> void:
+	var size := Vector2(1152, 648)
+	var phase := 10.0 / 60.0
+	var pan := Vector2(0.0, 6.0)
+	var before := Rain.batches(size, CAMERA, 1.0, phase, 0.0, Rain.STANDARD, true)
+	var after := Rain.batches(size, CAMERA + pan, 1.0, phase, 0.0, Rain.STANDARD, true)
+	var old_points := _points(before[2])
+	var new_points := _points(after[2])
+	var near_depth: float = Rain.LAYERS[2].depth
+	var shift := pan * near_depth
+	var center := Rect2(Vector2(100, 100), size - Vector2(200, 200))
+	c.expect(
+		old_points.size() == 30 and new_points.size() == 30, "storm saturates its 15 near strokes"
+	)
+	var previous := _heads_in(old_points, center, Vector2.ZERO)
+	var current := _heads_in(new_points, center, shift)
+	var equal := previous.size() == current.size() and not previous.is_empty()
+	for head: Vector2 in previous:
+		equal = equal and _has_head(new_points, head - shift)
+	c.expect(equal, "edge culling preserves the same central strokes at a fixed rain phase")
+
+
+## Выбирает концы штрихов в общей области после поправки на параллакс.
+static func _heads_in(
+	points: PackedVector2Array, area: Rect2, offset: Vector2
+) -> PackedVector2Array:
+	var heads := PackedVector2Array()
+	for index: int in range(1, points.size(), 2):
+		var head := points[index] + offset
+		if area.has_point(head):
+			heads.append(head)
+	return heads
+
+
+## Проверяет дождь после штатного запуска с глобальным Low и без метки измерителя.
+static func _boot_low(c: SceneTree) -> void:
+	var previous: Variant = ProjectSettings.get_setting(Quality.SETTING, null)
+	ProjectSettings.set_setting(Quality.SETTING, Quality.LOW)
+	var game := Fixture.fixture()
+	ProjectSettings.set_setting(Quality.SETTING, previous)
+	var selected := Rain.profile(game)
+	var layers := Rain.batches(Vector2(1152, 648), CAMERA, 1.2, 1.83, 0.0, selected, false)
+	c.expect(
+		selected == Rain.LOW and not game.has_meta(Rain.QUALITY), "ordinary boot applies rain Low"
+	)
+	var width: float = layers[0].width if layers.size() == 1 else 0.0
+	c.expect(
+		layers.size() == 1 and is_equal_approx(width, 0.90) and _count(layers) > 0,
+		"ordinary Low renders only the middle rain plane"
+	)
+	game.set_meta(Rain.QUALITY, Rain.OFF)
+	c.expect(Rain.profile(game) == Rain.OFF, "timed rain Off overrides the game profile")
+	game.free()
 
 
 ## Возвращает пары концов дождевых штрихов одного слоя.

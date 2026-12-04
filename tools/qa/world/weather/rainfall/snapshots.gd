@@ -5,6 +5,7 @@ extends SceneTree
 const Cases := preload("res://tools/qa/world/weather/scenarios.gd")
 const Fixture := preload("res://tools/qa/world/weather/game.gd")
 const Points := preload("res://tools/qa/camera/visual_camera_points.gd")
+const Quality := preload("res://scripts/presentation/overworld_quality.gd")
 const Clock := preload("res://scripts/presentation/weather_visual_clock.gd")
 const PLACES := {
 	"plaza": Vector2(1320, 744),
@@ -14,6 +15,10 @@ const PLACES := {
 }
 const LIGHT := {"day": 720.0, "dusk": 1140.0, "night": 1320.0}
 const PROFILE := &"rain_streak_quality"
+const GAME_PROFILE := &"overworld_rain_quality"
+const WINDOW_READY_MS := 12_000
+const WINDOW_RETRY_MS := 500
+const REQUIRED_DRAWS := 3
 
 var output := ""
 var profile := ""
@@ -21,6 +26,7 @@ var variant := ""
 var size := Vector2i(1152, 648)
 var frames: Dictionary = {}
 var failures: Array[String] = []
+var completed_draws := 0
 
 
 func _initialize() -> void:
@@ -58,13 +64,13 @@ func _run() -> void:
 	root.show()
 	root.grab_focus()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
-	if not await _settle_window():
+	var game := Cases.create(root, "rain")
+	current_scene = game
+	if not await _settle_window(game):
 		failures.append("X11 focus, window and framebuffer did not stabilize")
 		_write()
 		quit(1)
 		return
-	var game := Cases.create(root, "rain")
-	current_scene = game
 	for place: String in PLACES:
 		for light: String in LIGHT:
 			_pose(game, PLACES[place], LIGHT[light], 3, "standard")
@@ -86,20 +92,80 @@ func _run() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
-func _settle_window() -> bool:
+## Ждёт отдельные завершённые кадры после настройки окна и повторяет запрос фокуса.
+func _settle_window(game: Fixture) -> bool:
+	var first := _window_state()
+	var started := Time.get_ticks_msec()
+	var next_retry := started + WINDOW_RETRY_MS
+	var last_draws := 0
 	var stable := 0
-	for _draw: int in 180:
+	var ready := false
+	var requested := Points.pair(size)
+	var observed := first
+	completed_draws = 0
+	RenderingServer.frame_post_draw.connect(_record_draw)
+	while Time.get_ticks_msec() - started < WINDOW_READY_MS and not ready:
+		game.queue_redraw()
 		await process_frame
-		await RenderingServer.frame_post_draw
-		var ready := (
-			root.has_focus()
-			and DisplayServer.window_get_size() == size
-			and Vector2i(root.get_texture().get_size()) == size
+		observed = _window_state()
+		var now := Time.get_ticks_msec()
+		var matches: bool = (
+			observed.focus == true
+			and observed.window == requested
+			and observed.framebuffer == requested
 		)
-		stable = stable + 1 if ready else 0
-		if stable >= 3:
-			return true
-	return false
+		if not matches:
+			stable = 0
+		elif completed_draws != last_draws:
+			stable += 1
+			ready = stable >= REQUIRED_DRAWS and now - started < WINDOW_READY_MS
+		last_draws = completed_draws
+		if not ready and now >= next_retry and now - started < WINDOW_READY_MS:
+			if observed.window != requested:
+				DisplayServer.window_set_size(size)
+			if observed.focus != true:
+				root.grab_focus()
+				DisplayServer.window_move_to_foreground()
+			next_retry = now + WINDOW_RETRY_MS
+	RenderingServer.frame_post_draw.disconnect(_record_draw)
+	print(
+		"RAIN WINDOW ",
+		(
+			JSON
+			. stringify(
+				{
+					"requested": requested,
+					"first": first,
+					"last": observed,
+					"elapsed_ms": Time.get_ticks_msec() - started,
+					"callbacks": completed_draws,
+					"stable_draws": stable,
+					"ready": ready,
+				}
+			)
+		)
+	)
+	return ready
+
+
+## Учитывает только завершившуюся отрисовку окна.
+func _record_draw() -> void:
+	completed_draws += 1
+
+
+## Сохраняет наблюдения раздельно по фокусу, окну и буферу.
+func _window_state() -> Dictionary:
+	var texture := root.get_texture()
+	return {
+		"focus": root.has_focus(),
+		"display_focus": DisplayServer.window_is_focused(),
+		"window": Points.pair(DisplayServer.window_get_size()),
+		"root_size": Points.pair(root.size),
+		"framebuffer": null if texture == null else Points.pair(texture.get_size()),
+		"logical_viewport": Points.pair(root.get_visible_rect().size),
+		"mode": root.mode,
+		"visible": root.visible,
+	}
 
 
 func _pose(game: Fixture, position: Vector2, minutes: float, day: int, mode: String) -> void:
@@ -111,7 +177,13 @@ func _pose(game: Fixture, position: Vector2, minutes: float, day: int, mode: Str
 	game.remove_meta(&"camera_reference_zoom")
 	game.settings_state.reduced_motion = false
 	game.settings_state.vsync_enabled = false
-	game.set_meta(PROFILE, mode if mode != "reduced" else "standard")
+	if mode == "low":
+		game.remove_meta(PROFILE)
+		Quality.apply(game, Quality.LOW)
+	else:
+		if game.has_meta(GAME_PROFILE):
+			Quality.apply(game, Quality.STANDARD)
+		game.set_meta(PROFILE, mode if mode != "reduced" else "standard")
 	game.update_camera()
 	Clock.reset(game)
 	Clock.advance(game, 1.83)
@@ -120,6 +192,8 @@ func _pose(game: Fixture, position: Vector2, minutes: float, day: int, mode: Str
 
 func _capture(id: String, game: Fixture, mode: String) -> void:
 	var before := Cases.state(game)
+	if mode == "low" and (game.has_meta(PROFILE) or game.get_meta(GAME_PROFILE, "") != Quality.LOW):
+		failures.append(id + ": stock Low rain was not selected")
 	var start_draw := game.draw_count
 	for _iteration: int in 4:
 		game.queue_redraw()

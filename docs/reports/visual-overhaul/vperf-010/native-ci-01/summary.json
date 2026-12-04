@@ -1,0 +1,1428 @@
+{
+  "task": "VPERF-010",
+  "head": "b53edcf18dde6814314e94a078e4e45a30d77da9",
+  "tree": "00a842db955e5b980efc324b39986a5c9a99614f",
+  "engine_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+  "host": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "logical_cpu_count": 4,
+    "ram_bytes": 16760320000
+  },
+  "runner_id": "47045678660",
+  "runner_attempt": "1",
+  "provenance": "capture and launcher replay; GitHub artifact admission is separate",
+  "renderer": "Linux/X11, Mesa llvmpipe",
+  "display_settings": [
+    "llvmpipe (LLVM 20.1.2, 256 bits)",
+    null,
+    0
+  ],
+  "short_p95_ms": {
+    "standard": {
+      "median": 36.709599999999995,
+      "worst": 37.4535
+    },
+    "low": {
+      "median": 33.7888,
+      "worst": 35.336999999999996
+    },
+    "high": {
+      "median": 36.4645,
+      "worst": 38.5709
+    },
+    "fallback": {
+      "median": 29.746,
+      "worst": 29.818099999999998
+    }
+  },
+  "runs": {
+    "repeat-1": {
+      "standard": {
+        "interval_count": 887,
+        "sample_wall_s": 30.030853,
+        "frame_interval_ms": {
+          "p50": 33.503,
+          "p95": 37.4535,
+          "p99": 39.928419999999996,
+          "max": 127.628
+        },
+        "draw_calls": {
+          "p50": 183.0,
+          "p95": 244.69999999999993,
+          "p99": 247.0,
+          "max": 250.0
+        },
+        "engine_process_ms": {
+          "p50": 28.338,
+          "p95": 118.841,
+          "p99": 321.695,
+          "max": 321.695
+        },
+        "engine_physics_ms": {
+          "p50": 5.114,
+          "p95": 6.537,
+          "p99": 7.411,
+          "max": 7.411
+        },
+        "engine_static_bytes_max": 148830015.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 480,
+        "late_fraction": 0.5411499436302142,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.004102244,
+          "user_cpu_s": 56.97,
+          "system_cpu_s": 0.88,
+          "mean_cpu_cores": 2.313620358590628,
+          "rss_bytes": {
+            "first": 1066999808,
+            "last": 1066999808,
+            "max": 1066999808
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      },
+      "low": {
+        "interval_count": 918,
+        "sample_wall_s": 30.015545,
+        "frame_interval_ms": {
+          "p50": 32.53,
+          "p95": 35.336999999999996,
+          "p99": 38.59868000000001,
+          "max": 124.111
+        },
+        "draw_calls": {
+          "p50": 177.0,
+          "p95": 240.0,
+          "p99": 242.0,
+          "max": 245.0
+        },
+        "engine_process_ms": {
+          "p50": 27.045,
+          "p95": 115.661,
+          "p99": 329.154,
+          "max": 329.154
+        },
+        "engine_physics_ms": {
+          "p50": 5.265,
+          "p95": 6.751,
+          "p99": 7.166,
+          "max": 7.166
+        },
+        "engine_static_bytes_max": 148726981.0,
+        "engine_texture_bytes_max": 631668814.0,
+        "intervals_over_33_4_ms": 216,
+        "late_fraction": 0.23529411764705882,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.002078045,
+          "user_cpu_s": 55.9,
+          "system_cpu_s": 0.83,
+          "mean_cpu_cores": 2.26901139568857,
+          "rss_bytes": {
+            "first": 1066618880,
+            "last": 1066618880,
+            "max": 1066618880
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          }
+        }
+      },
+      "high": {
+        "interval_count": 868,
+        "sample_wall_s": 30.034295,
+        "frame_interval_ms": {
+          "p50": 34.1205,
+          "p95": 38.5709,
+          "p99": 40.79897000000001,
+          "max": 129.763
+        },
+        "draw_calls": {
+          "p50": 183.0,
+          "p95": 244.64999999999998,
+          "p99": 247.0,
+          "max": 250.0
+        },
+        "engine_process_ms": {
+          "p50": 29.171,
+          "p95": 121.111,
+          "p99": 323.068,
+          "max": 323.068
+        },
+        "engine_physics_ms": {
+          "p50": 5.145,
+          "p95": 6.741,
+          "p99": 7.015,
+          "max": 7.015
+        },
+        "engine_static_bytes_max": 148829891.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 622,
+        "late_fraction": 0.716589861751152,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.001865952,
+          "user_cpu_s": 56.32,
+          "system_cpu_s": 0.84,
+          "mean_cpu_cores": 2.286229360230113,
+          "rss_bytes": {
+            "first": 1072041984,
+            "last": 1072041984,
+            "max": 1072041984
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      },
+      "fallback": {
+        "interval_count": 1121,
+        "sample_wall_s": 30.010207,
+        "frame_interval_ms": {
+          "p50": 27.241,
+          "p95": 29.712,
+          "p99": 32.047799999999995,
+          "max": 36.42
+        },
+        "draw_calls": {
+          "p50": 176.0,
+          "p95": 238.0,
+          "p99": 241.0,
+          "max": 244.0
+        },
+        "engine_process_ms": {
+          "p50": 23.224,
+          "p95": 27.758,
+          "p99": 300.92,
+          "max": 300.92
+        },
+        "engine_physics_ms": {
+          "p50": 4.968,
+          "p95": 6.511,
+          "p99": 7.078,
+          "max": 7.39
+        },
+        "engine_static_bytes_max": 148719005.0,
+        "engine_texture_bytes_max": 631505002.0,
+        "intervals_over_33_4_ms": 2,
+        "late_fraction": 0.001784121320249777,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.002786665,
+          "user_cpu_s": 52.57,
+          "system_cpu_s": 0.99,
+          "mean_cpu_cores": 2.142161220572091,
+          "rss_bytes": {
+            "first": 1068740608,
+            "last": 1068740608,
+            "max": 1068740608
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          }
+        }
+      }
+    },
+    "repeat-2": {
+      "low": {
+        "interval_count": 943,
+        "sample_wall_s": 30.004201,
+        "frame_interval_ms": {
+          "p50": 31.929,
+          "p95": 33.7812,
+          "p99": 36.67110000000001,
+          "max": 126.301
+        },
+        "draw_calls": {
+          "p50": 177.0,
+          "p95": 239.89999999999998,
+          "p99": 242.0,
+          "max": 245.0
+        },
+        "engine_process_ms": {
+          "p50": 25.856,
+          "p95": 118.057,
+          "p99": 329.343,
+          "max": 329.343
+        },
+        "engine_physics_ms": {
+          "p50": 5.048,
+          "p95": 6.542,
+          "p99": 6.564,
+          "max": 6.564
+        },
+        "engine_static_bytes_max": 148726981.0,
+        "engine_texture_bytes_max": 631668814.0,
+        "intervals_over_33_4_ms": 75,
+        "late_fraction": 0.07953340402969247,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.003578232,
+          "user_cpu_s": 56.78,
+          "system_cpu_s": 0.89,
+          "mean_cpu_cores": 2.306469876627217,
+          "rss_bytes": {
+            "first": 1065324544,
+            "last": 1065324544,
+            "max": 1065324544
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          }
+        }
+      },
+      "high": {
+        "interval_count": 896,
+        "sample_wall_s": 29.987901,
+        "frame_interval_ms": {
+          "p50": 33.2575,
+          "p95": 36.4645,
+          "p99": 39.5109,
+          "max": 129.49
+        },
+        "draw_calls": {
+          "p50": 183.0,
+          "p95": 245.0,
+          "p99": 247.04999999999995,
+          "max": 250.0
+        },
+        "engine_process_ms": {
+          "p50": 28.064,
+          "p95": 54.903,
+          "p99": 324.464,
+          "max": 324.464
+        },
+        "engine_physics_ms": {
+          "p50": 5.134,
+          "p95": 6.250500000000001,
+          "p99": 7.058,
+          "max": 7.058
+        },
+        "engine_static_bytes_max": 148823939.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 411,
+        "late_fraction": 0.45870535714285715,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.002306936,
+          "user_cpu_s": 57.13,
+          "system_cpu_s": 0.86,
+          "mean_cpu_cores": 2.3193859730000397,
+          "rss_bytes": {
+            "first": 1089228800,
+            "last": 1089228800,
+            "max": 1089228800
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      },
+      "fallback": {
+        "interval_count": 1121,
+        "sample_wall_s": 29.999722,
+        "frame_interval_ms": {
+          "p50": 27.217,
+          "p95": 29.746,
+          "p99": 31.859399999999997,
+          "max": 36.835
+        },
+        "draw_calls": {
+          "p50": 176.0,
+          "p95": 238.0,
+          "p99": 241.0,
+          "max": 244.0
+        },
+        "engine_process_ms": {
+          "p50": 23.217,
+          "p95": 28.694,
+          "p99": 300.82,
+          "max": 300.82
+        },
+        "engine_physics_ms": {
+          "p50": 4.939,
+          "p95": 5.882,
+          "p99": 6.805,
+          "max": 6.805
+        },
+        "engine_static_bytes_max": 148719005.0,
+        "engine_texture_bytes_max": 631505002.0,
+        "intervals_over_33_4_ms": 7,
+        "late_fraction": 0.006244424620874219,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.003076299,
+          "user_cpu_s": 52.65,
+          "system_cpu_s": 1.0,
+          "mean_cpu_cores": 2.145735962984112,
+          "rss_bytes": {
+            "first": 1085235200,
+            "last": 1085235200,
+            "max": 1085235200
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          }
+        }
+      },
+      "standard": {
+        "interval_count": 901,
+        "sample_wall_s": 30.017282,
+        "frame_interval_ms": {
+          "p50": 33.097,
+          "p95": 35.86,
+          "p99": 38.7,
+          "max": 129.283
+        },
+        "draw_calls": {
+          "p50": 183.0,
+          "p95": 244.0,
+          "p99": 247.0,
+          "max": 250.0
+        },
+        "engine_process_ms": {
+          "p50": 27.986,
+          "p95": 121.002,
+          "p99": 321.591,
+          "max": 321.591
+        },
+        "engine_physics_ms": {
+          "p50": 4.884,
+          "p95": 6.395,
+          "p99": 7.667,
+          "max": 7.667
+        },
+        "engine_static_bytes_max": 148830015.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 353,
+        "late_fraction": 0.39178690344062156,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.001474415,
+          "user_cpu_s": 57.53,
+          "system_cpu_s": 0.88,
+          "mean_cpu_cores": 2.336262215197839,
+          "rss_bytes": {
+            "first": 1067847680,
+            "last": 1067847680,
+            "max": 1067847680
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      }
+    },
+    "repeat-3": {
+      "high": {
+        "interval_count": 898,
+        "sample_wall_s": 29.98388,
+        "frame_interval_ms": {
+          "p50": 33.164,
+          "p95": 35.842,
+          "p99": 38.885509999999975,
+          "max": 122.4
+        },
+        "draw_calls": {
+          "p50": 183.0,
+          "p95": 245.0,
+          "p99": 247.02999999999997,
+          "max": 250.0
+        },
+        "engine_process_ms": {
+          "p50": 28.781,
+          "p95": 114.459,
+          "p99": 321.661,
+          "max": 321.661
+        },
+        "engine_physics_ms": {
+          "p50": 4.985,
+          "p95": 6.134,
+          "p99": 6.841,
+          "max": 6.841
+        },
+        "engine_static_bytes_max": 148829891.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 351,
+        "late_fraction": 0.3908685968819599,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.001502297,
+          "user_cpu_s": 57.32,
+          "system_cpu_s": 0.86,
+          "mean_cpu_cores": 2.3270601625799574,
+          "rss_bytes": {
+            "first": 1071161344,
+            "last": 1071161344,
+            "max": 1071161344
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      },
+      "fallback": {
+        "interval_count": 1130,
+        "sample_wall_s": 29.99854,
+        "frame_interval_ms": {
+          "p50": 26.951,
+          "p95": 29.818099999999998,
+          "p99": 30.98711,
+          "max": 35.425
+        },
+        "draw_calls": {
+          "p50": 176.0,
+          "p95": 239.0,
+          "p99": 241.0,
+          "max": 244.0
+        },
+        "engine_process_ms": {
+          "p50": 22.541,
+          "p95": 26.506,
+          "p99": 301.78,
+          "max": 301.78
+        },
+        "engine_physics_ms": {
+          "p50": 4.983499999999999,
+          "p95": 6.337849999999969,
+          "p99": 6.912,
+          "max": 6.912
+        },
+        "engine_static_bytes_max": 148719005.0,
+        "engine_texture_bytes_max": 631505002.0,
+        "intervals_over_33_4_ms": 2,
+        "late_fraction": 0.0017699115044247787,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.001466489,
+          "user_cpu_s": 52.76,
+          "system_cpu_s": 0.92,
+          "mean_cpu_cores": 2.1470740535807296,
+          "rss_bytes": {
+            "first": 1066553344,
+            "last": 1066553344,
+            "max": 1066553344
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          }
+        }
+      },
+      "standard": {
+        "interval_count": 899,
+        "sample_wall_s": 30.001357,
+        "frame_interval_ms": {
+          "p50": 33.093,
+          "p95": 36.709599999999995,
+          "p99": 39.31153999999999,
+          "max": 126.901
+        },
+        "draw_calls": {
+          "p50": 183.0,
+          "p95": 245.0,
+          "p99": 247.0,
+          "max": 250.0
+        },
+        "engine_process_ms": {
+          "p50": 28.58,
+          "p95": 118.491,
+          "p99": 324.643,
+          "max": 324.643
+        },
+        "engine_physics_ms": {
+          "p50": 5.005,
+          "p95": 6.508,
+          "p99": 7.043,
+          "max": 7.043
+        },
+        "engine_static_bytes_max": 148830015.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 351,
+        "late_fraction": 0.39043381535038935,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.002125343,
+          "user_cpu_s": 57.14,
+          "system_cpu_s": 0.87,
+          "mean_cpu_cores": 2.3202027509329888,
+          "rss_bytes": {
+            "first": 1067020288,
+            "last": 1067020288,
+            "max": 1067020288
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      },
+      "low": {
+        "interval_count": 978,
+        "sample_wall_s": 29.998481,
+        "frame_interval_ms": {
+          "p50": 30.808,
+          "p95": 33.7888,
+          "p99": 35.907180000000004,
+          "max": 124.853
+        },
+        "draw_calls": {
+          "p50": 174.0,
+          "p95": 238.14999999999998,
+          "p99": 242.0,
+          "max": 245.0
+        },
+        "engine_process_ms": {
+          "p50": 26.473,
+          "p95": 117.644,
+          "p99": 331.528,
+          "max": 331.528
+        },
+        "engine_physics_ms": {
+          "p50": 4.9,
+          "p95": 6.787,
+          "p99": 6.8,
+          "max": 6.8
+        },
+        "engine_static_bytes_max": 148726981.0,
+        "engine_texture_bytes_max": 631668814.0,
+        "intervals_over_33_4_ms": 58,
+        "late_fraction": 0.05930470347648262,
+        "process": {
+          "sample_count": 6,
+          "sampled_wall_s": 25.002219679,
+          "user_cpu_s": 57.73,
+          "system_cpu_s": 0.83,
+          "mean_cpu_cores": 2.34219204342029,
+          "rss_bytes": {
+            "first": 1066627072,
+            "last": 1066627072,
+            "max": 1066627072
+          }
+        },
+        "observer_buffer_bytes": 20260800,
+        "gpu_time_ms": null,
+        "loops": 1,
+        "maintenance_cycles": 0,
+        "simulation": {
+          "trajectory.csv.gz": "81d69ace2e631043e0c772079a60b4054f6426c69770a333a3375e37897c7bff",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "d8970311f043c0afdb5b87a9c7dc0d9c8cdbe52d2b6754f80293bbaa594ea493",
+          "final_weather": "clear"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          }
+        }
+      }
+    },
+    "long-cycle": {
+      "fallback": {
+        "interval_count": 23540,
+        "sample_wall_s": 600.005811,
+        "frame_interval_ms": {
+          "p50": 25.759,
+          "p95": 29.26,
+          "p99": 31.11061,
+          "max": 96.238
+        },
+        "draw_calls": {
+          "p50": 170.0,
+          "p95": 234.0,
+          "p99": 237.0,
+          "max": 494.0
+        },
+        "engine_process_ms": {
+          "p50": 22.193,
+          "p95": 25.173,
+          "p99": 27.141,
+          "max": 305.075
+        },
+        "engine_physics_ms": {
+          "p50": 5.05,
+          "p95": 6.089,
+          "p99": 6.635,
+          "max": 7.889
+        },
+        "engine_static_bytes_max": 151005911.0,
+        "engine_texture_bytes_max": 631505002.0,
+        "intervals_over_33_4_ms": 48,
+        "late_fraction": 0.0020390824129141887,
+        "process": {
+          "sample_count": 120,
+          "sampled_wall_s": 595.064270119,
+          "user_cpu_s": 1274.27,
+          "system_cpu_s": 21.87,
+          "mean_cpu_cores": 2.178151277240692,
+          "rss_bytes": {
+            "first": 1067388928,
+            "last": 1087705088,
+            "max": 1087705088
+          }
+        },
+        "observer_buffer_bytes": 22176000,
+        "gpu_time_ms": null,
+        "loops": 39,
+        "maintenance_cycles": 19,
+        "simulation": {
+          "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+          "final_weather": "wind"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "off",
+            "rendering_method": "gl_compatibility",
+            "requested": "fallback",
+            "visual_overhaul": true,
+            "water_shader": false,
+            "water_surface": "static",
+            "wind_allowed": false
+          }
+        }
+      },
+      "standard": {
+        "interval_count": 18465,
+        "sample_wall_s": 600.00843,
+        "frame_interval_ms": {
+          "p50": 32.451,
+          "p95": 35.16239999999999,
+          "p99": 38.15252,
+          "max": 125.001
+        },
+        "draw_calls": {
+          "p50": 177.0,
+          "p95": 240.0,
+          "p99": 243.0,
+          "max": 497.0
+        },
+        "engine_process_ms": {
+          "p50": 27.827,
+          "p95": 31.202,
+          "p99": 33.114,
+          "max": 326.372
+        },
+        "engine_physics_ms": {
+          "p50": 4.984,
+          "p95": 6.045,
+          "p99": 7.072,
+          "max": 8.049
+        },
+        "engine_static_bytes_max": 151116921.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 4036,
+        "late_fraction": 0.21857568372596806,
+        "process": {
+          "sample_count": 120,
+          "sampled_wall_s": 595.055539188,
+          "user_cpu_s": 1355.04,
+          "system_cpu_s": 22.38,
+          "mean_cpu_cores": 2.3147755281458227,
+          "rss_bytes": {
+            "first": 1071845376,
+            "last": 1070014464,
+            "max": 1071845376
+          }
+        },
+        "observer_buffer_bytes": 22176000,
+        "gpu_time_ms": null,
+        "loops": 39,
+        "maintenance_cycles": 19,
+        "simulation": {
+          "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+          "final_weather": "wind"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "standard",
+            "rendering_method": "gl_compatibility",
+            "requested": "standard",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      },
+      "low": {
+        "interval_count": 19638,
+        "sample_wall_s": 600.021011,
+        "frame_interval_ms": {
+          "p50": 30.8285,
+          "p95": 33.194,
+          "p99": 35.49345000000002,
+          "max": 122.539
+        },
+        "draw_calls": {
+          "p50": 171.0,
+          "p95": 235.0,
+          "p99": 238.0,
+          "max": 495.0
+        },
+        "engine_process_ms": {
+          "p50": 26.391,
+          "p95": 29.221,
+          "p99": 31.22,
+          "max": 333.222
+        },
+        "engine_physics_ms": {
+          "p50": 5.006,
+          "p95": 6.034,
+          "p99": 6.650610000000048,
+          "max": 8.578
+        },
+        "engine_static_bytes_max": 151013831.0,
+        "engine_texture_bytes_max": 631668814.0,
+        "intervals_over_33_4_ms": 816,
+        "late_fraction": 0.04155209288114879,
+        "process": {
+          "sample_count": 120,
+          "sampled_wall_s": 595.062899112,
+          "user_cpu_s": 1368.64,
+          "system_cpu_s": 20.47,
+          "mean_cpu_cores": 2.334391880375907,
+          "rss_bytes": {
+            "first": 1066594304,
+            "last": 1087434752,
+            "max": 1087434752
+          }
+        },
+        "observer_buffer_bytes": 22176000,
+        "gpu_time_ms": null,
+        "loops": 39,
+        "maintenance_cycles": 19,
+        "simulation": {
+          "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+          "final_weather": "wind"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          },
+          "final": {
+            "decorative_lighting": false,
+            "lighting": "low",
+            "rendering_method": "gl_compatibility",
+            "requested": "low",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "low",
+            "wind_allowed": false
+          }
+        }
+      },
+      "high": {
+        "interval_count": 18002,
+        "sample_wall_s": 600.004414,
+        "frame_interval_ms": {
+          "p50": 33.156,
+          "p95": 36.38295,
+          "p99": 39.443930000000016,
+          "max": 125.052
+        },
+        "draw_calls": {
+          "p50": 177.0,
+          "p95": 240.0,
+          "p99": 243.0,
+          "max": 497.0
+        },
+        "engine_process_ms": {
+          "p50": 28.275,
+          "p95": 31.91,
+          "p99": 34.572,
+          "max": 321.833
+        },
+        "engine_physics_ms": {
+          "p50": 5.076,
+          "p95": 6.226,
+          "p99": 6.962,
+          "max": 9.06
+        },
+        "engine_static_bytes_max": 151116741.0,
+        "engine_texture_bytes_max": 634028110.0,
+        "intervals_over_33_4_ms": 7559,
+        "late_fraction": 0.4198977891345406,
+        "process": {
+          "sample_count": 120,
+          "sampled_wall_s": 595.066036668,
+          "user_cpu_s": 1343.76,
+          "system_cpu_s": 22.61,
+          "mean_cpu_cores": 2.2961653258700876,
+          "rss_bytes": {
+            "first": 1088950272,
+            "last": 1090785280,
+            "max": 1090785280
+          }
+        },
+        "observer_buffer_bytes": 22176000,
+        "gpu_time_ms": null,
+        "loops": 39,
+        "maintenance_cycles": 19,
+        "simulation": {
+          "trajectory.csv.gz": "28e6ebc871a3740dad14e3be5705299acfde8c149fb28345ac2c2af536a9737b",
+          "save-before.json": "e9991f62705d1b3dc65245508ca48ccbf496fbcfb9a0734401fc80e81fe58385",
+          "save-after.json": "c26474ac81c3a6158bc960a65129424194a419760fbc558a66468ac4bb053bac",
+          "final_weather": "wind"
+        },
+        "rendering": {
+          "initial": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          },
+          "final": {
+            "decorative_lighting": true,
+            "lighting": "high",
+            "rendering_method": "gl_compatibility",
+            "requested": "high",
+            "visual_overhaul": true,
+            "water_shader": true,
+            "water_surface": "normal",
+            "wind_allowed": true
+          }
+        }
+      }
+    }
+  },
+  "night": {
+    "captured_stages": 7,
+    "changed_pixels_inside_west_halo": 733,
+    "changed_pixels_outside_west_halo": 0,
+    "gpu_time_ms": null
+  },
+  "paired_deltas": {
+    "repeat-1": {
+      "low": {
+        "frame_interval_ms": {
+          "p50": 0.972999999999999,
+          "p95": 2.116500000000002,
+          "p99": 1.3297399999999868,
+          "max": 3.516999999999996
+        },
+        "draw_calls_p50": 6.0,
+        "mean_cpu_cores": 0.04460896290205829,
+        "rss_peak_bytes": 380928,
+        "gpu_time_ms": null
+      },
+      "high": {
+        "frame_interval_ms": {
+          "p50": -0.6174999999999997,
+          "p95": -1.1174000000000035,
+          "p99": -0.8705500000000157,
+          "max": -2.135000000000005
+        },
+        "draw_calls_p50": 0.0,
+        "mean_cpu_cores": 0.027390998360515173,
+        "rss_peak_bytes": -5042176,
+        "gpu_time_ms": null
+      },
+      "fallback": {
+        "frame_interval_ms": {
+          "p50": 6.2620000000000005,
+          "p95": 7.7414999999999985,
+          "p99": 7.88062,
+          "max": 91.208
+        },
+        "draw_calls_p50": 7.0,
+        "mean_cpu_cores": 0.17145913801853707,
+        "rss_peak_bytes": -1740800,
+        "gpu_time_ms": null
+      }
+    },
+    "repeat-2": {
+      "low": {
+        "frame_interval_ms": {
+          "p50": 1.1680000000000028,
+          "p95": 2.078800000000001,
+          "p99": 2.028899999999993,
+          "max": 2.981999999999985
+        },
+        "draw_calls_p50": 6.0,
+        "mean_cpu_cores": 0.029792338570622245,
+        "rss_peak_bytes": 2523136,
+        "gpu_time_ms": null
+      },
+      "high": {
+        "frame_interval_ms": {
+          "p50": -0.16049999999999898,
+          "p95": -0.6045000000000016,
+          "p99": -0.8108999999999966,
+          "max": -0.20700000000002206
+        },
+        "draw_calls_p50": 0.0,
+        "mean_cpu_cores": 0.016876242197799485,
+        "rss_peak_bytes": -21381120,
+        "gpu_time_ms": null
+      },
+      "fallback": {
+        "frame_interval_ms": {
+          "p50": 5.880000000000003,
+          "p95": 6.114000000000001,
+          "p99": 6.840600000000006,
+          "max": 92.44799999999998
+        },
+        "draw_calls_p50": 7.0,
+        "mean_cpu_cores": 0.190526252213727,
+        "rss_peak_bytes": -17387520,
+        "gpu_time_ms": null
+      }
+    },
+    "repeat-3": {
+      "low": {
+        "frame_interval_ms": {
+          "p50": 2.2850000000000037,
+          "p95": 2.9207999999999927,
+          "p99": 3.4043599999999827,
+          "max": 2.048000000000002
+        },
+        "draw_calls_p50": 9.0,
+        "mean_cpu_cores": -0.021989292487301082,
+        "rss_peak_bytes": 393216,
+        "gpu_time_ms": null
+      },
+      "high": {
+        "frame_interval_ms": {
+          "p50": -0.07099999999999795,
+          "p95": 0.8675999999999959,
+          "p99": 0.42603000000001146,
+          "max": 4.500999999999991
+        },
+        "draw_calls_p50": 0.0,
+        "mean_cpu_cores": -0.006857411646968625,
+        "rss_peak_bytes": -4141056,
+        "gpu_time_ms": null
+      },
+      "fallback": {
+        "frame_interval_ms": {
+          "p50": 6.142000000000003,
+          "p95": 6.891499999999997,
+          "p99": 8.324429999999985,
+          "max": 91.476
+        },
+        "draw_calls_p50": 7.0,
+        "mean_cpu_cores": 0.17312869735225922,
+        "rss_peak_bytes": 466944,
+        "gpu_time_ms": null
+      }
+    },
+    "long-cycle": {
+      "low": {
+        "frame_interval_ms": {
+          "p50": 1.6225000000000023,
+          "p95": 1.9683999999999884,
+          "p99": 2.6590699999999856,
+          "max": 2.4620000000000033
+        },
+        "draw_calls_p50": 6.0,
+        "mean_cpu_cores": -0.01961635223008429,
+        "rss_peak_bytes": -15589376,
+        "gpu_time_ms": null
+      },
+      "high": {
+        "frame_interval_ms": {
+          "p50": -0.7049999999999983,
+          "p95": -1.22055000000001,
+          "p99": -1.2914100000000133,
+          "max": -0.05100000000000193
+        },
+        "draw_calls_p50": 0.0,
+        "mean_cpu_cores": 0.018610202275735066,
+        "rss_peak_bytes": -18939904,
+        "gpu_time_ms": null
+      },
+      "fallback": {
+        "frame_interval_ms": {
+          "p50": 6.692,
+          "p95": 5.902399999999989,
+          "p99": 7.0419100000000014,
+          "max": 28.763000000000005
+        },
+        "draw_calls_p50": 7.0,
+        "mean_cpu_cores": 0.13662425090513075,
+        "rss_peak_bytes": -15859712,
+        "gpu_time_ms": null
+      }
+    }
+  },
+  "hardware_budget_accepted": false,
+  "gpu_time_ms": null
+}
