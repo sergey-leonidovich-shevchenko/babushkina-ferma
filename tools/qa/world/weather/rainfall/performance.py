@@ -18,7 +18,8 @@ TASK = "VWEATHER-002"
 SCRIPT = snapshots.PREFIX + "measure.gd"
 PROFILES = ("off", "standard", "low")
 FRAME_SIZE = (1152, 648)
-RAIN_START = 660
+# The trajectory stores minutes from the beginning of day 1; rain starts on day 3.
+RAIN_START = (3 - 1) * 1440 + 660
 REFERENCE_START = 1200
 SEQUENCE = (
     ("repeat-1", 30, ("off", "standard", "low")),
@@ -98,6 +99,14 @@ def collect(output: Path, base: str, head: str) -> None:
     snapshots.write(output / "source.json", manifest)
 
 
+def check_timed_trajectory(
+    trajectory: list[tuple[float, ...]], data: dict[str, Any], route: dict[str, Any]
+) -> None:
+    reader.check_trajectory(
+        [(*row[:-1], row[-1] + REFERENCE_START - RAIN_START) for row in trajectory], data, route
+    )
+
+
 def run_summary(
     path: Path, duration: int, profile: str, route: dict[str, Any], head: str
 ) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -161,9 +170,7 @@ def run_summary(
     monotonic_delta = (data["sample_end_usec"] - data["sample_start_usec"]) / 1e6
     snapshots.need(abs(clock_delta - monotonic_delta) < 0.2, "sampling clocks disagree")
     trajectory = reader.csv_rows(path / "trajectory.csv.gz", contract.ROUTE_FIELDS)
-    reader.check_trajectory(
-        [(*row[:-1], row[-1] + REFERENCE_START - RAIN_START) for row in trajectory], data, route
-    )
+    check_timed_trajectory(trajectory, data, route)
     draws = reader.csv_rows(path / "frames.csv.gz", contract.FRAME_FIELDS)
     reader.check_render_camera(draws, trajectory, tuple(route["route_start"]))
     return data, {

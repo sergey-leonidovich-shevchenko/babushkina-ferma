@@ -22,7 +22,7 @@ from tools.common.git import git_environment
 from tools.qa.world.weather import contract as c
 from tools.qa.world.weather.archive import unpack
 from tools.qa.world.weather.collect import write
-from tools.qa.world.weather.rainfall import receipts, snapshots
+from tools.qa.world.weather.rainfall import performance, receipts, snapshots
 from tools.qa.world.weather.verify import Evidence, check_run, verify
 
 FIXTURE = c.ROOT / "docs/reports/visual-overhaul/vweather-001/failures/ci-01-artifact.zip"
@@ -392,6 +392,24 @@ class RainfallSnapshotsTests(unittest.TestCase):
         write(target, capture)
         with self.assertRaisesRegex(ValueError, "wrong logical viewport"):
             self.verify_matrix()
+
+
+class RainfallTimedClockTests(unittest.TestCase):
+    def test_campaign_time_distinguishes_rain_day_and_clock_drift(self) -> None:
+        route = {"route_start": [480, 270], "route_targets": [[800, 270]] * 16}
+        data = {"seconds": 1, "tick_count": 60, "checkpoints": [], "route_start_end": 0}
+        trajectory: list[tuple[float, ...]] = [
+            (tick, 0, 480 + tick, 270, tick, 0, 3540 + tick / 60) for tick in range(1, 61)
+        ]
+        performance.check_timed_trajectory(trajectory, data, route)
+
+        another_day = [(*row[:-1], row[-1] - 2880) for row in trajectory]
+        drift = trajectory.copy()
+        drift[29] = (*drift[29][:-1], drift[29][-1] + 0.1)
+        for name, rows in (("another day", another_day), ("mid-route drift", drift)):
+            with self.subTest(control=name):
+                with self.assertRaisesRegex(ValueError, "world time stopped or drifted"):
+                    performance.check_timed_trajectory(rows, data, route)
 
 
 if __name__ == "__main__":
