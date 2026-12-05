@@ -5386,7 +5386,7 @@
       "id": "VWEATHER-002",
       "epic": "VWEATHER",
       "title": "Перерисовать дождевые штрихи",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "P2",
       "phase": "pilot",
       "kind": "engineering",
@@ -5426,7 +5426,8 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vweather-002-visual-task",
-      "evidence": []
+      "evidence": [],
+      "result": "На доработке после независимого ревью [PR №123](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123). На проверенном head 12e0b92cf10ba6523a542914978b2180513a5711 локальные проверки прошли. Оба первых X11 остановились до съёмки базового окна 1280×720. Для приёмки нужны повторное ревью нового SHA, неподвижные пары в двух окнах, маршрут с двумя мостами и замеры Off/Standard/Low."
     },
     {
       "id": "VWEATHER-003",

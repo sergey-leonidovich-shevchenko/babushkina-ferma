@@ -52,10 +52,16 @@ class Evidence:
         return image.convert("RGBA").tobytes()
 
 
-def check_run(store: Evidence, folder: str, candidate: bool, width: int) -> dict[str, Any]:
+def check_run(
+    store: Evidence, folder: str, candidate: bool, width: int, capture_schema: int
+) -> dict[str, Any]:
     """Сравнивает wall-time пары; фиксированные метаданные без одинаковых PNG не принимаются."""
     run = store.document(folder + "capture.json")
-    c.need(run["task"] == "VWEATHER-001" and run["schema"] == 1, "capture task differs")
+    c.need(run["task"] == "VWEATHER-001", "capture task differs")
+    c.need(
+        type(run.get("schema")) is int and run["schema"] == capture_schema,
+        "capture schema differs from producer",
+    )
     c.need(run["display"] == "X11" and run["renderer"] == "gl_compatibility", "not native X11")
     c.need(run["engine"] == "4.7.1-stable (official)", "engine differs")
     c.need(run["window"] == [width, width * 9 // 16], "physical window differs")
@@ -126,6 +132,19 @@ def check_run(store: Evidence, folder: str, candidate: bool, width: int) -> dict
                 and frames[f"{weather}-return"]["before"]["phase"] == 0,
                 "return revived old weather visit",
             )
+            if capture_schema == 2:
+                cold = frames[f"{weather}-cold"]["before"]
+                returned = frames[f"{weather}-return"]["before"]
+                camera = cold["camera"]
+                c.need(
+                    cold["phase"] == 0
+                    and isinstance(camera, list)
+                    and len(camera) == 2
+                    and all(type(axis) in (float, int) and math.isfinite(axis) for axis in camera)
+                    and camera == returned["camera"]
+                    and cold["zoom"] == returned["zoom"],
+                    "cold and return need the same camera, zoom and zero phase",
+                )
             c.need(
                 images[f"{weather}-cold"] == images[f"{weather}-return"],
                 "destination retains old particle phase",
@@ -257,6 +276,10 @@ def verify(output: Path, expected_head: str | None = None, current: bool = False
             c.digest(raw) == sha and raw == c.git("show", source["head"] + ":" + name),
             "QA bytes differ from captured Git: " + name,
         )
+    producer = store.read("inputs/" + c.PREFIX + "capture.gd")
+    declared = re.search(rb"(?m)^const CAPTURE_SCHEMA := ([0-9]+)$", producer)
+    capture_schema = int(declared[1]) if declared else 1
+    c.need(capture_schema in (1, 2), "unsupported capture producer schema")
     for name, sha in source["artifacts"].items():
         c.need(c.digest(store.read(name)) == sha, "artifact hash differs: " + name)
     if current:
@@ -316,7 +339,7 @@ def verify(output: Path, expected_head: str | None = None, current: bool = False
                 "missing native profile or window argv",
             )
             results[label, width] = check_run(
-                store, f"{label}/{width}/", label == "candidate", width
+                store, f"{label}/{width}/", label == "candidate", width, capture_schema
             )
     c.need(len(set(profiles)) == 4, "native profiles reused")
     for width in c.WIDTHS:
