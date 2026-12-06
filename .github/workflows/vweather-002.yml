@@ -1,0 +1,99 @@
+name: VWEATHER-002 rain strokes
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    paths:
+      - '.github/workflows/vweather-002.yml'
+      - 'scripts/presentation/rain_streaks.gd*'
+      - 'scripts/systems/atmosphere_renderer.gd'
+      - 'tools/qa/world/weather/rainfall/**'
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Exact accepted parent for the comparison
+        required: true
+        type: string
+      extended:
+        description: Capture movement and timed overhead after the static comparison
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  rain-x11:
+    name: Rain strokes X11 comparison
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      VWEATHER_BASE: ${{ github.event.pull_request.base.sha || inputs.baseline }}
+      VWEATHER_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      VWEATHER_EXTENDED: ${{ inputs.extended || contains(github.event.pull_request.body, format('<!-- vweather-002:extended:{0} -->', github.event.pull_request.head.sha)) }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Set external paths
+        run: |
+          echo "FARM_GODOT_BIN=$RUNNER_TEMP/vweather-002/Godot_v4.7.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+          echo "VWEATHER_OUTPUT=$RUNNER_TEMP/vweather-002/snapshots" >> "$GITHUB_ENV"
+      - name: Install the remote X11 reader and runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation openbox xvfb xauth ffmpeg libgl1-mesa-dri libglx-mesa0
+          python -m pip install Pillow==11.3.0 imageio-ffmpeg==0.6.0
+      - name: Download official pinned Godot 4.7.1
+        run: |
+          mkdir -p "$(dirname "$FARM_GODOT_BIN")"
+          curl -fsSL -o "${FARM_GODOT_BIN}.zip" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "${FARM_GODOT_BIN}.zip" | sha256sum -c
+          unzip -q "${FARM_GODOT_BIN}.zip" -d "$(dirname "$FARM_GODOT_BIN")"
+          chmod +x "$FARM_GODOT_BIN"
+      - name: Capture baseline and candidate with the same game state
+        run: |
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1600x900x24' bash -euc '
+            openbox > "$RUNNER_TEMP/vweather-002/openbox.txt" 2>&1 &
+            manager=$!
+            trap "kill $manager 2>/dev/null || true" EXIT
+            args=(--output "$VWEATHER_OUTPUT" --expected-base "$VWEATHER_BASE" --expected-head "$VWEATHER_HEAD")
+            if [ "$VWEATHER_EXTENDED" = true ]; then args+=(--with-motion); fi
+            python tools/run.py qa.world.weather.rainfall.snapshots collect "${args[@]}"
+          ' 2>&1 | tee "$RUNNER_TEMP/vweather-002/capture.txt"
+      - name: Verify match, PNG and reduced-motion controls
+        run: |
+          args=(--output "$VWEATHER_OUTPUT" --expected-base "$VWEATHER_BASE" --expected-head "$VWEATHER_HEAD")
+          if [ "$VWEATHER_EXTENDED" = true ]; then args+=(--with-motion); fi
+          python tools/run.py qa.world.weather.rainfall.snapshots verify "${args[@]}"
+      - name: Measure off, standard and low on the same stock route
+        if: env.VWEATHER_EXTENDED == 'true'
+        run: |
+          set -o pipefail
+          export VWEATHER_TIMED="$RUNNER_TEMP/vweather-002/timed"
+          xvfb-run -a -s '-screen 0 1600x900x24' bash -euc '
+            openbox >> "$RUNNER_TEMP/vweather-002/openbox.txt" 2>&1 &
+            manager=$!
+            trap "kill $manager 2>/dev/null || true" EXIT
+            python tools/run.py qa.world.weather.rainfall.performance collect --output "$VWEATHER_TIMED" --expected-base "$VWEATHER_BASE" --expected-head "$VWEATHER_HEAD"
+          ' 2>&1 | tee "$RUNNER_TEMP/vweather-002/timed-capture.txt"
+          python tools/run.py qa.world.weather.rainfall.performance verify --output "$VWEATHER_TIMED" --expected-base "$VWEATHER_BASE" --expected-head "$VWEATHER_HEAD" | tee "$RUNNER_TEMP/vweather-002/timed-summary.json"
+      - name: Retain original evidence and partial failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vweather-002-native
+          path: |
+            ${{ env.VWEATHER_OUTPUT }}
+            ${{ runner.temp }}/vweather-002/timed
+            ${{ runner.temp }}/vweather-002/timed-summary.json
+            ${{ runner.temp }}/vweather-002/*.txt
+          if-no-files-found: error
+          retention-days: 14

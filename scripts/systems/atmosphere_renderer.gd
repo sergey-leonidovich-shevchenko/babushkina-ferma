@@ -12,6 +12,8 @@ const Caves := preload("res://scripts/systems/cave_room_data.gd")
 const Lamp := preload("res://scripts/presentation/village_lamp_visual.gd")
 const WeatherClock := preload("res://scripts/presentation/weather_visual_clock.gd")
 const LightQuality := preload("res://scripts/presentation/lighting_quality.gd")
+const RainStreaks := preload("res://scripts/presentation/rain_streaks.gd")
+const VisualVersion := preload("res://scripts/presentation/visual_version.gd")
 
 
 ## Рисует поверх мира освещение, осадки и небесное событие, не затрагивая интерфейс.
@@ -39,7 +41,7 @@ static func draw(game: Node2D) -> void:
 		draw_lights(game, darkness)
 	var weather := WorldEvents.weather(game)
 	if weather in ["rain", "storm"]:
-		draw_rain(game, weather == "storm")
+		draw_rain(game, weather == "storm", darkness)
 	elif weather == "snow":
 		draw_snow(game)
 	if eclipse:
@@ -73,17 +75,30 @@ static func draw_lights(game: Node2D, darkness: float) -> void:
 		game.draw_circle(portal_screen, 76.0 * WorldSpace.zoom(game), Color(0.28, 0.62, 1.0, 0.16))
 
 
-## Рисует детерминированные диагональные дождевые полосы без создания узлов на каждом кадре.
-static func draw_rain(game: Node2D, storm: bool) -> void:
+## Сохраняет прежнюю вспышку грозы; новые штрихи принадлежат первой карте.
+static func draw_rain(game: Node2D, storm: bool, darkness: float) -> void:
 	var size := game.get_viewport_rect().size
 	var seconds := WeatherClock.seconds(game)
+	var reduced: bool = game.settings_state.reduced_motion
+	if game.current_location == "overworld":
+		if not reduced:
+			if VisualVersion.enabled(game):
+				RainStreaks.draw(game, seconds, darkness, storm)
+			else:
+				_draw_legacy_rain(game, size, seconds)
+	else:
+		_draw_legacy_rain(game, size, seconds)
+	if storm and not reduced and fposmod(seconds, 4.2) < 0.08:
+		game.draw_rect(Rect2(Vector2.ZERO, size), Color(0.85, 0.9, 1.0, 0.25))
+
+
+## Рисует прежние экранные полосы дождя вне нового профиля первой карты.
+static func _draw_legacy_rain(game: Node2D, size: Vector2, seconds: float) -> void:
 	var phase := seconds * 1000.0 / 18.0
 	for index in 64:
 		var x := fposmod(index * 97 + phase, size.x + 80) - 40.0
 		var y := fposmod(index * 53 + phase * 2, size.y + 80) - 40.0
 		game.draw_line(Vector2(x, y), Vector2(x - 9, y + 20), Color(0.62, 0.82, 1.0, 0.55), 2.0)
-	if storm and not game.settings_state.reduced_motion and fposmod(seconds, 4.2) < 0.08:
-		game.draw_rect(Rect2(Vector2.ZERO, size), Color(0.85, 0.9, 1.0, 0.25))
 
 
 ## Рисует мягкий снег как лёгкий экранный слой.
