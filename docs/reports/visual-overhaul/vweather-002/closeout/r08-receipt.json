@@ -1,0 +1,22 @@
+{
+  "source_head": "c25ae6779dc16c0a0336a38d0f4c03f532decb09",
+  "source_tree": "ae3283359c75eaa910d452c2b5570605f3588f57",
+  "source_base": "af0336b4c68a577218de778cbf571f0e3058488d",
+  "run_id": 47599802053,
+  "job_id": 145925165339,
+  "artifact_id": 15966269305,
+  "artifact_size": 12673201,
+  "artifact_sha256": "4d5ea749cb7b3ce980af201c65ee3a473578262d0a96972625f775469e1111ff",
+  "packet_sha256": "01ad0a648db0d0926af568b9d2a05ed9d1c5a942324732a2946661337ae14ddf",
+  "zip_crc_verified": true,
+  "build_lock_sha256": "c2bff0e185f25bc4be463efeed9fadb7f7d92a58afea00c3220373b644be2aa7",
+  "loaded_extension_sha256": "8df32df5cd2cc01b1e3679a71a33656c185417836d5db5b228a8d4016d01e438",
+  "external_anchor_log_lines": [
+    "2026-12-06T02:48:05.7487364Z c2bff0e185f25bc4be463efeed9fadb7f7d92a58afea00c3220373b644be2aa7  /home/runner/work/_temp/vweather002-diagnostic/evidence/build-lock.json",
+    "2026-12-06T02:51:54.6721011Z R08_BUILD_OUTPUT_SHA256 8df32df5cd2cc01b1e3679a71a33656c185417836d5db5b228a8d4016d01e438",
+    "2026-12-06T02:56:54.5467531Z SHA256 digest of uploaded artifact zip is 4d5ea749cb7b3ce980af201c65ee3a473578262d0a96972625f775469e1111ff"
+  ],
+  "replayed_sha256": "c27da84f9c2c4418ade680990e8650a7731fe1bc7980de0d66c9c3b4a44f9068",
+  "replay_bytewise_matches": true,
+  "scope": "Linux/X11 llvmpipe. Calling-thread CPU for RainStreaks.draw plus diagnostic mask instrumentation. No GPU measurement."
+}

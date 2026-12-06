@@ -1,0 +1,24 @@
+{
+  "task": "VWEATHER-002",
+  "pull_request": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123",
+  "review": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123#pullrequestreview-6208386471",
+  "history": {
+    "merge": "cd226544710ddd5d640e2c5b6690f86dad3c2467",
+    "head": "c25ae6779dc16c0a0336a38d0f4c03f532decb09",
+    "first_parent": "af0336b4c68a577218de778cbf571f0e3058488d",
+    "tree": "ae3283359c75eaa910d452c2b5570605f3588f57",
+    "merged_at_utc": "2026-12-06T04:29:36Z",
+    "version": "0.0.543"
+  },
+  "github": {
+    "accepted_tree_matches_exact_reviewed_head": true,
+    "exact_merge_parents_verified": true,
+    "remote_main_verified_after_merge": true,
+    "resolved_review_threads": 8,
+    "open_review_threads": 0,
+    "successful_pr_workflows": 9,
+    "successful_pr_jobs": 12,
+    "successful_push_jobs": 4
+  },
+  "accounting": "pending"
+}

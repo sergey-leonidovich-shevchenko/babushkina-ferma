@@ -1,0 +1,59 @@
+{
+  "run": 47489522355,
+  "job": 145578809059,
+  "artifact": 15920674958,
+  "archive_bytes": 1554482805,
+  "archive_sha256": "8a39c73dd1ec80769bcc3e887fb9485137093531016a08b016e5bb2117a999a2",
+  "archive_crc": "pass",
+  "git": {
+    "baseline": "af0336b4c68a577218de778cbf571f0e3058488d",
+    "candidate": "c25ae6779dc16c0a0336a38d0f4c03f532decb09"
+  },
+  "trees": {
+    "baseline": "d60956f7be503dc2b4bb2adec2ba9ce019afdd31",
+    "candidate": "ae3283359c75eaa910d452c2b5570605f3588f57"
+  },
+  "windows": [
+    [
+      1152,
+      648
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "snapshot_pngs": 1312,
+  "motion": [
+    {
+      "case": "baseline/motion-1152",
+      "ticks": 900,
+      "pngs": 311
+    },
+    {
+      "case": "baseline/motion-1280",
+      "ticks": 900,
+      "pngs": 311
+    },
+    {
+      "case": "candidate/motion-1152",
+      "ticks": 900,
+      "pngs": 311
+    },
+    {
+      "case": "candidate/motion-1280",
+      "ticks": 900,
+      "pngs": 311
+    }
+  ],
+  "timed_cases": 12,
+  "timed_replay_matches_archived_summary": true,
+  "timed_summary_sha256": "9d58a0a988e7ed0558ccfa9b18fc2174b131ba782ab363921b05ecc077d2844e",
+  "long_frame_p95_ms": {
+    "off": 21.618199999999995,
+    "standard": 22.861449999999998,
+    "low": 22.276899999999994
+  },
+  "gpu_time_ms": null,
+  "verified_at": "2026-12-05T07:38:09.742320+00:00"
+}

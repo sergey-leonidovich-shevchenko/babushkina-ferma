@@ -44,7 +44,7 @@
 
 ## VWEATHER-002 — Перерисовать дождевые штрихи
 
-Статус: `in_progress` · P2 · этап `pilot` · `engineering`
+Статус: `done` · P2 · этап `pilot` · `engineering`
 
 Заменить одинаковые толстые полосы тонким живописным дождём с глубиной, согласованным ветром и движением относительно мира; герой и действия остаются читаемыми.
 
@@ -59,7 +59,7 @@
 - [scripts/world_background.gd](../../../../scripts/world_background.gd)
 - [docs/epics/rainfall/DESIGN.md](../../../../docs/epics/rainfall/DESIGN.md)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vweather-002/`.
+Результаты: `docs/reports/visual-overhaul/vweather-002/`.
 
 Критерии:
 
@@ -80,7 +80,7 @@
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: [PR №123](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123), [Итоговое независимое ревью](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123#pullrequestreview-6208386471), [Воспроизведение приёмки](../../../reports/visual-overhaul/vweather-002/closeout/README.md), [Приёмка точного head и merge](../../../reports/visual-overhaul/vweather-002/closeout/acceptance.json).
 
 <a id="vweather-003"></a>
 

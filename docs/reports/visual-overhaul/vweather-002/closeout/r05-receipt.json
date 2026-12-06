@@ -1,0 +1,74 @@
+{
+  "run_id": 47601452382,
+  "job_id": 145930363955,
+  "artifact_id": 15967408057,
+  "artifact_sha256": "d5f197988c9a4efeee733ee902c84ec4353204f3f2c2d8f76fcd2c4dee1fe4bd",
+  "artifact_bytes": 7906706,
+  "archive_crc_checked": true,
+  "head": "c25ae6779dc16c0a0336a38d0f4c03f532decb09",
+  "tree": "ae3283359c75eaa910d452c2b5570605f3588f57",
+  "base": "af0336b4c68a577218de778cbf571f0e3058488d",
+  "packet_sha256": "257c3496357a8f4fd851ff12e9eabcfc08a1edbad54aebf84cb9af199d9e86a7",
+  "result_sha256": "61cfc6e2bc82a1b71c02e9a69bc688f6ae56b1e67b0de5cbf759987a6350e326",
+  "bytewise_matches": true,
+  "results": {
+    "1152": {
+      "transitions": 50,
+      "witnesses": [
+        1,
+        2,
+        49,
+        50
+      ],
+      "nodes": {
+        "cottage_interior": 20,
+        "overworld": 20
+      }
+    },
+    "1280": {
+      "transitions": 50,
+      "witnesses": [
+        1,
+        2,
+        49,
+        50
+      ],
+      "nodes": {
+        "cottage_interior": 20,
+        "overworld": 20
+      }
+    }
+  },
+  "native": {
+    "1152": {
+      "framebuffer": [
+        1152,
+        648
+      ],
+      "pid": 4220,
+      "profile": "Codex-VWEATHER-001-eb4afc183a5c40c1b39a9bf180e08296",
+      "same_map_load_success": true,
+      "load_phases": [
+        0.0,
+        0.08,
+        0.0,
+        0.02
+      ]
+    },
+    "1280": {
+      "framebuffer": [
+        1280,
+        720
+      ],
+      "pid": 4280,
+      "profile": "Codex-VWEATHER-001-ff4cb30086e04fad9fae5a2870b65438",
+      "same_map_load_success": true,
+      "load_phases": [
+        0.0,
+        0.08,
+        0.0,
+        0.02
+      ]
+    }
+  }
+}
