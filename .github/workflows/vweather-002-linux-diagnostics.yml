@@ -1,0 +1,157 @@
+name: VWEATHER-002 R05 and R08 diagnostics
+run-name: VWEATHER-002 native diagnostics
+
+on:
+  push:
+    branches: [codex/vweather-002-linux-diagnostics]
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    name: ${{ matrix.mode }} Linux X11
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [lifecycle, draw]
+    env:
+      SOURCE_HEAD: c25ae6779dc16c0a0336a38d0f4c03f532decb09
+      SOURCE_TREE: ae3283359c75eaa910d452c2b5570605f3588f57
+      SOURCE_BASE: af0336b4c68a577218de778cbf571f0e3058488d
+      PACK_SHA256: 01ad0a648db0d0926af568b9d2a05ed9d1c5a942324732a2946661337ae14ddf
+      GODOT_ZIP_SHA256: c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba
+      BINDINGS_SHA: 507ed9d840c01a3c5b2a39af8bb4000bfac30bf5
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      DIAGNOSTIC_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Verify transport and check out the original source
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/vweather002-diagnostic"
+          mkdir -p "$work/pack" "$work/evidence"
+          packet=tools/qa/world/weather/rainfall/diagnostics/strict-types-r3.zip
+          printf '%s  %s\n' "$PACK_SHA256" "$packet" | sha256sum -c
+          unzip -tq "$packet"
+          unzip -q "$packet" -d "$work/pack"
+          test "$(git rev-parse HEAD^)" = "$SOURCE_HEAD"
+          git checkout --detach "$SOURCE_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          git merge-base --is-ancestor "$SOURCE_BASE" HEAD
+          test -z "$(git status --porcelain)"
+          printf '%s\n' "WORK=$work" "PACK=$work/pack" "EVIDENCE=$work/evidence" >> "$GITHUB_ENV"
+          printf '%s\n' "$SOURCE_HEAD" "$SOURCE_TREE" "$SOURCE_BASE" "$PACK_SHA256" > "$work/evidence/source-anchors.txt"
+      - name: Install the native runner and verify the official engine archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk fonts-liberation openbox xvfb xauth ffmpeg libgl1-mesa-dri libglx-mesa0 g++ cmake
+          python -m pip install Pillow==11.3.0 imageio-ffmpeg==0.6.0
+          engine="$WORK/Godot_v4.7.1-stable_linux.x86_64"
+          curl --retry 3 -fsSL -o "$engine.zip" "https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip"
+          printf '%s  %s\n' "$GODOT_ZIP_SHA256" "$engine.zip" | sha256sum -c
+          unzip -q "$engine.zip" -d "$WORK"
+          chmod +x "$engine"
+          sha256sum "$engine" | tee "$EVIDENCE/engine.sha256"
+          printf '%s\n' "FARM_GODOT_BIN=$engine" "ENGINE_SHA256=$(sha256sum "$engine" | cut -d ' ' -f 1)" >> "$GITHUB_ENV"
+      - name: Record Linux build inputs
+        if: matrix.mode == 'draw'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/api" "$WORK/godot-cpp"
+          git -C "$WORK/godot-cpp" init -q
+          git -C "$WORK/godot-cpp" fetch --depth=1 https://github.com/godotengine/godot-cpp.git "$BINDINGS_SHA"
+          git -C "$WORK/godot-cpp" checkout --detach FETCH_HEAD
+          test "$(git -C "$WORK/godot-cpp" rev-parse HEAD)" = "$BINDINGS_SHA"
+          (
+            cd "$WORK/api"
+            "$FARM_GODOT_BIN" --headless --dump-extension-api > "$EVIDENCE/api.log" 2>&1
+            "$FARM_GODOT_BIN" --headless --dump-gdextension-interface-json > "$EVIDENCE/interface.log" 2>&1
+          )
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          work = Path(os.environ["WORK"])
+          toolchain = {
+              "compiler": Path(shutil.which("c++")).resolve(strict=True),
+              "cmake": Path(shutil.which("cmake")).resolve(strict=True),
+          }
+          files = {
+              **toolchain,
+              "api": work / "api/extension_api.json",
+              "interface": work / "api/gdextension_interface.json",
+              "engine": Path(os.environ["FARM_GODOT_BIN"]),
+          }
+          lock = {"godot_cpp_commit": os.environ["BINDINGS_SHA"]}
+          for name, path in files.items():
+              with path.open("rb") as stream:
+                  lock[f"{name}_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
+          for name, path in toolchain.items():
+              lock[f"{name}_version"] = subprocess.check_output(
+                  [path, "--version"], text=True
+              ).splitlines()[0]
+          if lock["engine_sha256"] != os.environ["ENGINE_SHA256"]:
+              raise SystemExit("Engine differs from the verified archive")
+          (Path(os.environ["EVIDENCE"]) / "build-lock.json").write_text(
+              json.dumps(lock, sort_keys=True, indent=2) + "\n"
+          )
+          PY
+          sha256sum "$EVIDENCE/build-lock.json" | tee "$EVIDENCE/build-lock.sha256"
+      - name: Build Linux thread-clock extension and anchor its output
+        if: matrix.mode == 'draw'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lock_sha="$(cut -d ' ' -f 1 "$EVIDENCE/build-lock.sha256")"
+          python "$PACK/build_probe.py" "$EVIDENCE/build-lock.json" "$WORK/godot-cpp" \
+            "$WORK/api/extension_api.json" "$WORK/api/gdextension_interface.json" \
+            "$FARM_GODOT_BIN" "$WORK/clock" --lock-sha256 "$lock_sha"
+          sha256sum "$WORK/clock/librain_qa_clock.so" | tee "$EVIDENCE/clock-output.sha256"
+          cp "$WORK/clock/build-receipt.json" "$EVIDENCE"
+      - name: Run the original diagnostic driver under X11
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE"
+          xvfb-run -a -s '-screen 0 1600x900x24' bash -euc '
+            openbox > "$EVIDENCE/openbox.log" 2>&1 &
+            manager=$!
+            trap "kill $manager 2>/dev/null || true" EXIT
+            args=(--engine-sha256 "$ENGINE_SHA256")
+            if [ "$DIAGNOSTIC_MODE" = draw ]; then
+              args+=(--clock-build-dir "$WORK/clock"
+                     --clock-lock-sha256 "$(cut -d " " -f 1 "$EVIDENCE/build-lock.sha256")"
+                     --expected-library-sha256 "$(cut -d " " -f 1 "$EVIDENCE/clock-output.sha256")"
+                     --launch-root "$WORK/draw-projects")
+            fi
+            python "$PACK/run_native.py" "$DIAGNOSTIC_MODE" "$EVIDENCE/native" "${args[@]}"
+          ' 2>&1 | tee "$EVIDENCE/driver.log"
+      - name: Retain diagnostic inputs, logs and raw evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vweather002-r05-r08-${{ matrix.mode }}
+          path: |
+            ${{ runner.temp }}/vweather002-diagnostic/evidence
+            ${{ runner.temp }}/vweather002-diagnostic/clock/build.log
+          if-no-files-found: error
+          retention-days: 14
