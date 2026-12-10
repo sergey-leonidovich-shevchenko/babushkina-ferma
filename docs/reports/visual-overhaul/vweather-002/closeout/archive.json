@@ -1,0 +1,59 @@
+{
+  "task": "VWEATHER-002",
+  "archive_format": 1,
+  "extended_original": {
+    "current_local_path": "tmp/vweather002-recovery-20261203.Gq8xc45I/x11-47489522355/native.zip",
+    "github_artifact": 15920674958,
+    "bytes": 1554482805,
+    "sha256": "8a39c73dd1ec80769bcc3e887fb9485137093531016a08b016e5bb2117a999a2",
+    "permanent_location": null,
+    "url": "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/47489522355/artifacts/15920674958",
+    "expires_at": "2026-12-19T12:24:12+05:00"
+  },
+  "files": {
+    "acceptance.json": {
+      "bytes": 887,
+      "sha256": "02a6cf9e94dedb54abae61c371ba716889da33fb4e6ccfa090e7a82b1acac46c"
+    },
+    "r05-native.zip": {
+      "bytes": 7906706,
+      "sha256": "d5f197988c9a4efeee733ee902c84ec4353204f3f2c2d8f76fcd2c4dee1fe4bd"
+    },
+    "r05-reader.zip": {
+      "bytes": 42092,
+      "sha256": "257c3496357a8f4fd851ff12e9eabcfc08a1edbad54aebf84cb9af199d9e86a7"
+    },
+    "r05-receipt.json": {
+      "bytes": 1620,
+      "sha256": "6745f851928d3fcc56914fa795d54908c1723dbe70163c29735f42d6b300db28"
+    },
+    "r08-native.zip": {
+      "bytes": 12673201,
+      "sha256": "4d5ea749cb7b3ce980af201c65ee3a473578262d0a96972625f775469e1111ff"
+    },
+    "r08-reader.zip": {
+      "bytes": 42079,
+      "sha256": "01ad0a648db0d0926af568b9d2a05ed9d1c5a942324732a2946661337ae14ddf"
+    },
+    "r08-receipt.json": {
+      "bytes": 1423,
+      "sha256": "56d968afc2114886e73973d757d03574154fce8c7b5680a3ab962eb52ff88958"
+    },
+    "extended-receipt.json": {
+      "bytes": 1350,
+      "sha256": "e611f3024d042361e4e385fa546132a50bd4040d6aa8b79bdb6bd734f618dce3"
+    },
+    "extended-timed-summary.json": {
+      "bytes": 19841,
+      "sha256": "9d58a0a988e7ed0558ccfa9b18fc2174b131ba782ab363921b05ecc077d2844e"
+    },
+    "timed-evidence.zip": {
+      "bytes": 31145275,
+      "sha256": "caf0a44564c340fb593d4804be2d6fa28a7fda57c4ddcdae6367150fee7b2e6e",
+      "source_artifact": 15920674958,
+      "raw_members": 134,
+      "summary_member": "timed-summary.json",
+      "scope": "Byte-identical timed members of the original ZIP, repacked without static or motion captures"
+    }
+  }
+}

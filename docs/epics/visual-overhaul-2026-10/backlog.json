@@ -5386,7 +5386,7 @@
       "id": "VWEATHER-002",
       "epic": "VWEATHER",
       "title": "Перерисовать дождевые штрихи",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P2",
       "phase": "pilot",
       "kind": "engineering",
@@ -5398,7 +5398,9 @@
         "docs/epics/rainfall/DESIGN.md"
       ],
       "proposed_outputs": [
-        "docs/reports/visual-overhaul/vweather-002/"
+        "docs/reports/visual-overhaul/vweather-002/",
+        "docs/reports/visual-overhaul/vweather-002/closeout/README.md",
+        "docs/reports/visual-overhaul/vweather-002/closeout/acceptance.json"
       ],
       "depends_on": [
         "VWEATHER-001"
@@ -5426,8 +5428,13 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vweather-002-visual-task",
-      "evidence": [],
-      "result": "На доработке после независимого ревью [PR №123](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123). На проверенном head 12e0b92cf10ba6523a542914978b2180513a5711 локальные проверки прошли. Оба первых X11 остановились до съёмки базового окна 1280×720. Для приёмки нужны повторное ревью нового SHA, неподвижные пары в двух окнах, маршрут с двумя мостами и замеры Off/Standard/Low."
+      "evidence": [
+        "[PR №123](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123)",
+        "[Итоговое независимое ревью](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/123#pullrequestreview-6208386471)",
+        "[Воспроизведение приёмки](../../../reports/visual-overhaul/vweather-002/closeout/README.md)",
+        "[Приёмка точного head и merge](../../../reports/visual-overhaul/vweather-002/closeout/acceptance.json)"
+      ],
+      "result": "6 декабря 2026 принят рисунок дождевых штрихов первой локации. Точный head c25ae6779dc16c0a0336a38d0f4c03f532decb09, обычный merge cd226544710ddd5d640e2c5b6690f86dad3c2467, дерево ae3283359c75eaa910d452c2b5570605f3588f57, версия 0.0.543. Оба окна Linux/X11, 68 статических PNG, четыре маршрута, 12 временных прогонов, по 50 переходов и загрузка сохранения на каждом размере. На llvmpipe p95 CPU вызывающего потока для Standard 0,304 мс, добавка к Off 0,296 мс. Полный кадр измерен отдельно, GPU-время отсутствует. Локальные Game 54 260/0, две серии Redraw по 90/0, Wiki 185/185, девять PR workflow прошли. Идентификаторы исходных архивов, ограничения и команды повтора в отчёте."
     },
     {
       "id": "VWEATHER-003",
