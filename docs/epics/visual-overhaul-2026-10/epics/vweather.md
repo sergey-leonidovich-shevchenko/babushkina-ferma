@@ -59,7 +59,7 @@
 - [scripts/world_background.gd](../../../../scripts/world_background.gd)
 - [docs/epics/rainfall/DESIGN.md](../../../../docs/epics/rainfall/DESIGN.md)
 
-Результаты: `docs/reports/visual-overhaul/vweather-002/`.
+Результаты: `docs/reports/visual-overhaul/vweather-002/`, `docs/reports/visual-overhaul/vweather-002/closeout/README.md`, `docs/reports/visual-overhaul/vweather-002/closeout/acceptance.json`.
 
 Критерии:
 

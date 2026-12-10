@@ -5398,7 +5398,9 @@
         "docs/epics/rainfall/DESIGN.md"
       ],
       "proposed_outputs": [
-        "docs/reports/visual-overhaul/vweather-002/"
+        "docs/reports/visual-overhaul/vweather-002/",
+        "docs/reports/visual-overhaul/vweather-002/closeout/README.md",
+        "docs/reports/visual-overhaul/vweather-002/closeout/acceptance.json"
       ],
       "depends_on": [
         "VWEATHER-001"
