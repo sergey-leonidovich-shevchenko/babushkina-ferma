@@ -45,8 +45,19 @@ func test_blocked_return_preserves_manual_item() -> void:
 		key_event(KEY_E, KEY_E, true), joypad_button_event(JOY_BUTTON_A, true), tap
 	]
 	var devices := PackedStringArray(["E", "A", "touch"])
+	var locales := PackedStringArray(["ru", "en", "zh"])
+	var messages := PackedStringArray(
+		["Место прибытия занято.", "The arrival point is blocked.", "到达点被挡住了。"]
+	)
+	var prior_locale: String = GameScript.LocaleSystem.current
 	for index: int in range(actions.size()):
+		GameScript.LocaleSystem.set_locale(locales[index], false)
+		game.message = "previous message"
 		_dispatch_action(game, actions[index])
+		expect(
+			game.message == messages[index],
+			"%s explains blocked arrival in %s" % [devices[index], locales[index]]
+		)
 		expect(
 			game.current_location == "forest" and game.player == forest_approach,
 			"%s leaves the hero at the source when village arrival is blocked" % devices[index]
@@ -56,6 +67,8 @@ func test_blocked_return_preserves_manual_item() -> void:
 			"%s handles blocked arrival without applying the potion" % devices[index]
 		)
 
+	GameScript.LocaleSystem.set_locale(prior_locale, false)
+	game.message = "previous message"
 	var automatic_approach := game.world_gate_position + Vector2(-16, 0)
 	game.player = automatic_approach
 	game.location_transition_armed = true
@@ -69,6 +82,7 @@ func test_blocked_return_preserves_manual_item() -> void:
 			not GameScript.LocationTransitionSystem.update(game, 0.0)
 			and game.current_location == "forest"
 			and game.player == automatic_approach
+			and game.message == "previous message"
 			and not game.location_transition_armed
 			and (
 				game.location_transition_cooldown
@@ -78,6 +92,14 @@ func test_blocked_return_preserves_manual_item() -> void:
 		"blocked automatic arrival reports no transfer and keeps the reentry delay"
 	)
 	_check_manual_item_controls(game, actions, devices, forest_approach, original_hazards)
+	chapter["bridge_repaired"] = false
+	expect(
+		(
+			not GameScript.LocationTransitionSystem.interact_world_gate(game)
+			and game.message == Chapter.word(game, "gate_locked")
+		),
+		"unavailable world gate keeps the first-chapter message and false result"
+	)
 	game.free()
 
 

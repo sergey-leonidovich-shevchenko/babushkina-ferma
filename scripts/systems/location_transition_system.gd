@@ -16,6 +16,17 @@ const REENTRY_DELAY := 0.45
 const CavePassages := preload("res://scripts/systems/cave_passage_system.gd")
 const CaveArena := preload("res://scripts/systems/cave_boss_arena_system.gd")
 const VillageRegions := preload("res://scripts/systems/village_region_system.gd")
+const WORLD_GATE_MESSAGES := {
+	"arrival_blocked":
+	[
+		"Место прибытия занято.",
+		"The arrival point is blocked.",
+		"El punto de llegada está bloqueado.",
+		"Der Ankunftspunkt ist versperrt.",
+		"Le point d’arrivée est bloqué.",
+		"到达点被挡住了。",
+	],
+}
 
 
 ## Обновляет автоматический переход и повторно взводит его только после выхода героя из
@@ -128,7 +139,10 @@ static func activate(game: Node, transition: String) -> bool:
 
 ## Считает ручное действие обработанным, если ворота приняли попытку перехода.
 static func interact_world_gate(game: Node) -> bool:
-	return _try_world_gate(game) != WorldGateResult.UNAVAILABLE
+	var result := _try_world_gate(game)
+	if result == WorldGateResult.ARRIVAL_BLOCKED:
+		game.message = game.LocaleSystem.translated(WORLD_GATE_MESSAGES, "arrival_blocked")
+	return result != WorldGateResult.UNAVAILABLE
 
 
 ## Отличает недоступные ворота от разрешённого перехода с занятой точкой прибытия.
