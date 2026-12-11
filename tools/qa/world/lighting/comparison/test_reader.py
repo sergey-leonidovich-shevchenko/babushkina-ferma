@@ -65,22 +65,49 @@ class ReaderTests(unittest.TestCase):
                 env=environment,
                 check=True,
             )
+            source = json.loads((REPORT / "source.json").read_bytes())
+            git = [
+                "git",
+                "--no-replace-objects",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "-C",
+                str(project),
+            ]
+            paths = (
+                "/scripts/",
+                "/assets/game/",
+                "/main.tscn",
+                "/project.godot",
+                "/VERSION",
+                "/.gitignore",
+                *("/" + name for name in sorted(source["qa_inputs"])),
+            )
             subprocess.run(
-                [
-                    "git",
-                    "-c",
-                    "core.hooksPath=/dev/null",
-                    "-C",
-                    str(project),
-                    "checkout",
-                    "--quiet",
-                    "--detach",
-                    contract.BASE,
-                ],
+                [*git, "sparse-checkout", "set", "--no-cone", "--stdin"],
+                input="".join(path + "\n" for path in paths).encode(),
                 env=environment,
                 check=True,
             )
-            source = json.loads((REPORT / "source.json").read_bytes())
+            subprocess.run(
+                [*git, "checkout", "--quiet", "--detach", contract.BASE],
+                env=environment,
+                check=True,
+            )
+            protected = ("scripts", "assets/game", "main.tscn")
+            tracked = subprocess.check_output(
+                [*git, "ls-tree", "-rz", "--name-only", contract.BASE, "--", *protected],
+                env=environment,
+            )
+            # Sparse mode can hide the on-disk skip-worktree flag for present files.
+            flags = subprocess.check_output(
+                [*git, "-c", "core.sparseCheckout=false", "ls-files", "-vz", "--", *protected],
+                env=environment,
+            )
+            self.assertCountEqual(
+                [row for row in flags.split(b"\0") if row],
+                [b"H " + name for name in tracked.split(b"\0") if name],
+            )
             for name in source["qa_inputs"]:
                 path = project / name
                 path.parent.mkdir(parents=True, exist_ok=True)
