@@ -1,0 +1,405 @@
+"""Repeat the fresh D2-04 CLI with synthetic observations. Never runs Godot."""
+
+import argparse
+import base64
+import json
+import subprocess
+import sys
+import tempfile
+from copy import deepcopy
+from pathlib import Path
+
+from tools.qa.compatibility.cold_continue import fresh as f
+from tools.qa.compatibility.cold_continue import projection as p
+from tools.qa.compatibility.cold_continue import runner
+from tools.qa.compatibility.cold_continue.semantics import STARTER_FEED, raw_name
+
+BACKUP, URI, SETTINGS = f.BACKUP, "user://" + f.SLOT, f.sem.SETTINGS
+ROLES = p.ROLES
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9f8AAAAASUVORK5CYII="
+)
+
+BASELINE = {
+    "title": True,
+    "language_screen": False,
+    "focus": True,
+    "slot": 1,
+    "coins": 10,
+    "location": "overworld",
+    "player": [400, 300],
+    "day": 1,
+    "hp": 100,
+    "energy": 10,
+    "counts": {"wood": 1, "apple": 0, "axe": 1, "animal_feed": 4},
+    "slots": ["wood", "apple", "axe", "animal_feed"],
+    "hotbar": ["hoe", "water", "hand", "", "", "", "", "", "", ""],
+    "equipment": {"head": "", "body": "", "legs": "", "hands": "", "offhand": "", "ring": ""},
+    "storage": {},
+    "qualities": {},
+    "contracts": {
+        "day": 0,
+        "completed": 0,
+        "statuses": {"farmer": "available", "hunter": "available", "miner": "available"},
+    },
+}
+
+
+def synthesize(
+    role: str, source: dict[str, bytes], expected: p.JsonObject
+) -> tuple[dict[str, bytes], list[p.JsonObject]]:
+    profile_id = ROLES.index(role) + 1
+    nonce = f"{profile_id:032x}"
+    backup = BACKUP in source
+    files = source.copy()
+    rows: list[p.JsonObject] = []
+    state: p.JsonObject = deepcopy(BASELINE)
+
+    def event(phase: str, detail: p.JsonObject) -> None:
+        sequence = len(rows) + 1
+        rows.append(
+            {
+                "seq": sequence,
+                "us": 10_000 + 10 * sequence,
+                "phase": phase,
+                "owner": "33554433",
+                "viewport": "50331650",
+                "id": "-9223372036821221375" if phase != "origin" else "",
+                "state": deepcopy(state),
+                "detail": detail,
+            }
+        )
+
+    event(
+        "origin",
+        {
+            "capture": "model",
+            "role": role,
+            "pid": 2100 + profile_id,
+            "profile": f"Codex-D2-433-{role}-{nonce}",
+            "nonce": nonce,
+            "backup_present": backup,
+            "settings_sha256": SETTINGS,
+        },
+    )
+    event("title-key", {"key": "Enter", "pressed": True, "echo": False})
+    event("continue-request", {"path": URI, "backup_present": backup, "settings_sha256": SETTINGS})
+    for number, attempt in enumerate(expected["attempts"], 1):
+        path = attempt["path"]
+        kind = "primary" if number == 1 else "fallback"
+        data = source[path.removeprefix("user://")]
+        name = raw_name(number)
+        files[name] = data
+        raw = {"name": name, "size": len(data), "sha256": p.sha(data)}
+        event(f"{kind}-attempt", {"path": path})
+        event("read", {"path": path, "opened": True, "parsed": True, "raw": raw})
+        apply = {"path": path, "source": kind}
+        event("apply-start", apply)
+        accepted = attempt["apply_accepted"]
+        if accepted:
+            loaded = json.loads(data)
+            state.update(expected["snapshot_projection"])
+            state["counts"] = state["counts"] | {"animal_feed": STARTER_FEED}
+            state.update(
+                {
+                    key: loaded[key]
+                    for key in ("location", "player", "day", "hp", "energy", "hotbar")
+                }
+            )
+            state["slots"] = loaded["slots"] + ["animal_feed", "axe"]
+            state["equipment"] = BASELINE["equipment"] | loaded["equipment"]
+        event("apply-end", apply | {"accepted": accepted})
+    state["title"] = False
+    event("continue-end", {"path": URI, "accepted": True, "chosen": apply | {"raw": raw}})
+    return files, rows
+
+
+def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
+    evidence = run / "evidence"
+    raw, expected = f.inputs(stock, role)
+    intent = {
+        "scope": "d204-fresh-v1",
+        "source": f.SOURCE,
+        "role": role,
+        "mode": "model",
+        "nonce": f"{ROLES.index(role) + 1:032x}",
+        "boot": "12345678-1234-1234-1234-123456789012",
+        "display": ":99",
+        "ppid": 21,
+        "engine": str(run / "engine-not-invoked"),
+        "runtime": str(run / "runtime-not-materialized"),
+        "evidence": str(evidence),
+    }
+    p.write(run / "authority/intent.json", intent)
+    profile, specs = f.layout(intent)
+    files, rows = synthesize(role, raw, expected)
+    rows[0]["detail"]["pid"] = 23
+    for name, data in raw.items():
+        f.put(evidence / "seed" / name, data)
+    for name, data in files.items():
+        f.put(evidence / "raw" / name, data)
+    f.put(
+        evidence / "raw" / f.TRACE,
+        b"".join(f.encode(row).replace(b"\n", b"") + b"\n" for row in rows),
+    )
+    for stage, pid, begin, end in (("probe", 22, 100, 200), ("window", 23, 300, 600)):
+        spec = specs[stage]
+        proc = {
+            "origin": "model-proc",
+            "pid": pid,
+            "ppid": 21,
+            "ticks": pid,
+            "argv": spec["argv"],
+            "cwd": spec["cwd"],
+            "elf": intent["engine"],
+            "sha256": p.ELF,
+            "env": spec["env"],
+        }
+        place = evidence / stage
+        p.write(
+            place / "invocation.json",
+            {
+                "pid": pid,
+                "spec": spec,
+                "proc": proc,
+                "exit": 0,
+                "issue": None,
+                "boot": intent["boot"],
+                "begin_ns": begin,
+                "end_ns": end,
+            },
+        )
+        f.put(place / "engine.log", f.BANNER + b"\n")
+        f.put(place / "stdout.log", (str(profile) + "\n").encode() if stage == "probe" else b"")
+        f.put(place / "stderr.log", b"")
+    p.write(evidence / "seed/installed.json", {"pid": 22, "profile": str(profile), "ns": 250})
+    p.write(evidence / "post.json", {"pid": 23, "profile": str(profile), "ns": 650})
+    for stage, stamp in zip(f.MARKS, (310, 350, 400), strict=True):
+        frame = stage + "-01"
+        folder = evidence / "x11"
+        f.put(folder / (frame + ".png"), PNG)
+        text = b"Choose language" if stage == "before-one" else b"Continue / New Game"
+        f.put(folder / (frame + ".txt"), text)
+        p.write(
+            folder / (stage + ".json"),
+            {
+                "pid": 23,
+                "xid": "4242",
+                "label": f.SCREENS[stage],
+                "monotonic_ns": stamp,
+                "png": frame + ".png",
+                "png_sha256": p.sha(PNG),
+            },
+        )
+        f.put(evidence / "marks" / (stage + ".cfg"), f.SETTINGS)
+        p.write(evidence / "marks" / (stage + ".json"), {"pid": 23, "monotonic_ns": stamp + 1})
+    for key, stamp in (("1", 330), ("Return", 450)):
+        p.write(
+            evidence / "x11" / ("key-" + key + ".json"),
+            {
+                "pid": 23,
+                "xid": "4242",
+                "monotonic_ns": stamp,
+                "argv": ["xdotool", "key", "--clearmodifiers", key],
+            },
+        )
+    p.write(
+        evidence / "x11/close.json",
+        {"pid": 23, "monotonic_ns": 500, "argv": ["wmctrl", "-i", "-c", hex(4242)]},
+    )
+    f.put(evidence / "x11/after-continue.png", PNG)
+    return raw
+
+
+def mutate(run: Path, name: str) -> None:
+    evidence = run / "evidence"
+    window = evidence / "window/invocation.json"
+    doc = f.sem.parse(window.read_bytes())
+    if name == "foreign_pid":
+        doc["proc"]["pid"] += 1
+    elif name == "foreign_nonce":
+        doc["proc"]["env"]["D2_433_NONCE"] = "7" * 32
+    elif name == "foreign_argv":
+        doc["proc"]["argv"].append("--headless")
+    elif name == "model_relabelled_native":
+        intent = run / "authority/intent.json"
+        source = f.sem.parse(intent.read_bytes())
+        intent.write_bytes(f.encode(source | {"mode": "native"}))
+    elif name == "foreign_return":
+        key = evidence / "x11/key-Return.json"
+        key.write_bytes(key.read_bytes().replace(b'"Return"', b'"F8"'))
+    elif name in ("foreign_primary", "foreign_backup"):
+        leaf = f.SLOT if name.endswith("primary") else f.BACKUP
+        (evidence / "raw" / leaf).write_bytes(b'{"coins":42}\n')
+    elif name == "foreign_file":
+        f.put(evidence / "raw/foreign.txt", b"unlisted model data")
+    elif name == "wrong_choice":
+        trace = evidence / "raw" / f.TRACE
+        rows = [json.loads(line) for line in trace.read_bytes().splitlines()]
+        rows[-1]["detail"]["chosen"]["path"] = f.sem.URI
+        trace.write_bytes(b"".join(json.dumps(row).encode() + b"\n" for row in rows))
+    window.write_bytes(f.encode(doc))
+
+
+def cli(
+    run: Path, stock: Path, role: str, mode: str, intent: str, seal: str
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-m",
+            "tools.qa.compatibility.cold_continue.fresh",
+            "--run",
+            str(run),
+            "--stock",
+            str(stock),
+            "--role",
+            role,
+            "--mode",
+            mode,
+            "--intent-sha",
+            intent,
+            "--seal-sha",
+            seal,
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=p.HERE.parents[3],
+    )
+
+
+CONTROLS = {
+    "old_host_seal": "foreign fresh seal or changed raw",
+    "foreign_pid": "foreign process PID, nonce, argv, cwd or ELF",
+    "foreign_nonce": "foreign process PID, nonce, argv, cwd or ELF",
+    "foreign_argv": "foreign process PID, nonce, argv, cwd or ELF",
+    "foreign_role": "foreign intent or model offered as native",
+    "foreign_primary": "foreign installed or post-wait farm-save.json",
+    "foreign_backup": "foreign installed or post-wait farm-save.json.bak",
+    "model_as_native": "foreign intent or model offered as native",
+    "model_relabelled_native": "foreign process PID, nonce, argv, cwd or ELF",
+    "foreign_file": "foreign evidence file",
+    "foreign_return": "foreign key delivery",
+    "wrong_choice": "Continue chose an unproven slot or buffer",
+    "changed_raw": "foreign fresh seal or changed raw",
+}
+
+
+def strict_refusal(root: Path) -> p.JsonObject:
+    work = root / "strict-model"
+    work.mkdir()
+    log = work / "engine.log"
+    writer = (
+        "from pathlib import Path; import sys; "
+        "Path(sys.argv[2]).write_text('SCRIPT ERROR: synthetic strict refusal')"
+    )
+    argv = [sys.executable, "-B", "-c", writer, "--log-file", str(log)]
+    env = runner.isolated_env(work / "profile")
+    output = work / "output"
+    result = runner.command_logs(argv, work, env, 5, output)
+    row = json.loads((output / "invocation.json").read_bytes())
+    p.need(
+        result == 1
+        and row["exit"] == 0
+        and not row["accepted"]
+        and (output / "engine.log").read_bytes().startswith(b"SCRIPT ERROR:"),
+        "strict error in engine.log was admitted",
+    )
+    return {"direct_exit": 0, "accepted": False}
+
+
+def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonObject:
+    verdicts = {}
+    for role in ROLES:
+        run = root / role
+        raw = model(run, stock, role)
+        pins = f.seal_run(run, raw)
+        result = cli(run, stock, role, "model", *pins)
+        p.need(result.returncode == 0 and not result.stderr, result.stderr)
+        moved = run.rename(root / ("downloaded-" + role))
+        repeat = cli(moved, stock, role, "model", *pins)
+        p.need(
+            (repeat.returncode, repeat.stdout, repeat.stderr) == (0, result.stdout, ""),
+            "external archive relocation changed the verdict",
+        )
+        doc = json.loads(result.stdout)
+        verdicts[role] = {
+            "native": doc["native"],
+            "events": doc["result"]["events"],
+            "chosen": doc["result"]["chosen"]["source"],
+        }
+    refusals = {}
+    for name, reason in CONTROLS.items():
+        run = root / name
+        role = ROLES[1]
+        raw = model(run, stock, role)
+        if name != "changed_raw":
+            mutate(run, name)
+        if name == "foreign_file":
+            authority = run / "authority"
+            intent = p.digest(authority / "intent.json")
+            evidence = run / "evidence"
+            members = {
+                file.relative_to(evidence).as_posix(): p.digest(file)
+                for file in evidence.rglob("*")
+                if file.is_file()
+            }
+            p.write(
+                authority / "seal.json",
+                {"scope": "d204-fresh-seal-v1", "intent": intent, "files": members},
+            )
+            seal = p.digest(authority / "seal.json")
+        else:
+            intent, seal = f.seal_run(run, raw)
+        if name == "old_host_seal":
+            path = run / "authority/seal.json"
+            path.write_bytes(
+                legacy if legacy else f.encode({"lane": role + "/first", "early": "0" * 64})
+            )
+            seal = p.digest(path)
+        if name == "changed_raw":
+            (run / "evidence/window/stdout.log").write_bytes(b"late raw change")
+        asked = ROLES[0] if name == "foreign_role" else role
+        result = cli(
+            run,
+            stock,
+            asked,
+            "native" if name in ("model_as_native", "model_relabelled_native") else "model",
+            intent,
+            seal,
+        )
+        p.need(
+            result.returncode == 2
+            and not result.stdout
+            and result.stderr == f"D2-04 fresh: {reason}\n",
+            f"{name}: {result.stderr}",
+        )
+        refusals[name] = result.returncode
+    return {
+        "model": True,
+        "roles": verdicts,
+        "refusals": refusals,
+        "old_seal_supplied": legacy is not None,
+        "relocated_readbacks_match": True,
+        "strict_engine_log_only": strict_refusal(root),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stock", type=Path, required=True)
+    parser.add_argument("--legacy-seal", type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="d204 fresh generated model ") as folder:
+        result = run_models(
+            Path(folder).resolve(),
+            args.stock.resolve(strict=True),
+            args.legacy_seal.read_bytes() if args.legacy_seal else None,
+        )
+    print(f.encode(result).decode(), end="")
+
+
+if __name__ == "__main__":
+    main()
