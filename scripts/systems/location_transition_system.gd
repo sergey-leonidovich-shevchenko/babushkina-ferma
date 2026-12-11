@@ -9,6 +9,8 @@
 )
 extends RefCounted
 
+enum WorldGateResult { UNAVAILABLE, ARRIVAL_BLOCKED, TRAVELED }
+
 const TRIGGER_RADIUS := 38.0
 const REENTRY_DELAY := 0.45
 const CavePassages := preload("res://scripts/systems/cave_passage_system.gd")
@@ -118,19 +120,29 @@ static func activate(game: Node, transition: String) -> bool:
 		game.exit_cave()
 		return true
 	if transition == "world_gate":
-		if not CaveArena.can_exit(game):
-			return false
-		if (
-			CavePassages.Rooms.is_cave(game.current_location)
-			and not CavePassages.Rooms.has_world_exit(game.current_location)
-		):
-			return false
-		if not game.FirstChapterSystem.can_use_world_gate(game):
-			return false
-		if not game.WorldSystem.travel(game):
-			return false
-		game.FirstChapterSystem.on_location_changed(game)
-		return true
+		return _try_world_gate(game) == WorldGateResult.TRAVELED
 	if transition == "moon_portal":
 		return game.WorldEventSystem.use_portal(game)
 	return false
+
+
+## Считает ручное действие обработанным, если ворота приняли попытку перехода.
+static func interact_world_gate(game: Node) -> bool:
+	return _try_world_gate(game) != WorldGateResult.UNAVAILABLE
+
+
+## Отличает недоступные ворота от разрешённого перехода с занятой точкой прибытия.
+static func _try_world_gate(game: Node) -> WorldGateResult:
+	if not CaveArena.can_exit(game):
+		return WorldGateResult.UNAVAILABLE
+	if (
+		CavePassages.Rooms.is_cave(game.current_location)
+		and not CavePassages.Rooms.has_world_exit(game.current_location)
+	):
+		return WorldGateResult.UNAVAILABLE
+	if not game.FirstChapterSystem.can_use_world_gate(game):
+		return WorldGateResult.UNAVAILABLE
+	if not game.WorldSystem.travel(game):
+		return WorldGateResult.ARRIVAL_BLOCKED
+	game.FirstChapterSystem.on_location_changed(game)
+	return WorldGateResult.TRAVELED

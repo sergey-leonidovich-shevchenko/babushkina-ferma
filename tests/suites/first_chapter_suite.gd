@@ -9,6 +9,7 @@ func run() -> void:
 	test_five_day_route_uses_real_events_in_order()
 	test_bridge_repair_gates_only_first_forest_departure()
 	test_ship_and_cave_return_keep_their_routes()
+	preload("res://tests/suites/world_gate_input_suite.gd").new(context).run()
 	test_guardian_secret_and_reward_complete_chapter()
 	test_chapter_copy_and_state_survive_locale_and_save()
 

@@ -235,20 +235,48 @@ class ReaderTests(unittest.TestCase):
                 env=environment,
                 check=True,
             )
+            git = [
+                "git",
+                "--no-replace-objects",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "-C",
+                str(project),
+            ]
+            head = self.source["head"]
+            paths = (
+                "/scripts/",
+                "/assets/game/",
+                "/main.tscn",
+                "/project.godot",
+                "/VERSION",
+                "/.gitignore",
+                *("/" + name for name in c.INPUTS),
+            )
             subprocess.run(
-                [
-                    "git",
-                    "-c",
-                    "core.hooksPath=/dev/null",
-                    "-C",
-                    str(project),
-                    "checkout",
-                    "--quiet",
-                    "--detach",
-                    self.source["head"],
-                ],
+                [*git, "sparse-checkout", "set", "--no-cone", "--stdin"],
+                input="".join(path + "\n" for path in paths).encode(),
                 env=environment,
                 check=True,
+            )
+            subprocess.run(
+                [*git, "checkout", "--quiet", "--detach", head],
+                env=environment,
+                check=True,
+            )
+            protected = (*c.PRODUCTION, *c.INPUTS, ".gitignore")
+            tracked = subprocess.check_output(
+                [*git, "ls-tree", "-rz", "--name-only", head, "--", *protected],
+                env=environment,
+            )
+            # Inspect stored flags without sparse mode masking skip-worktree for present files.
+            flags = subprocess.check_output(
+                [*git, "-c", "core.sparseCheckout=false", "ls-files", "-vz", "--", *protected],
+                env=environment,
+            )
+            self.assertCountEqual(
+                [row for row in flags.split(b"\0") if row],
+                [b"H " + name for name in tracked.split(b"\0") if name],
             )
             with patch.object(shared, "ROOT", project), patch.object(c, "ROOT", project):
                 self.assertEqual(verify(REPORT, current=True)["head"], self.source["head"])
