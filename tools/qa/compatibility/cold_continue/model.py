@@ -1,6 +1,7 @@
 """Repeat the fresh D2-04 CLI with synthetic observations. Never runs Godot."""
 
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -11,9 +12,10 @@ import tempfile
 import time
 from copy import deepcopy
 from pathlib import Path
+from typing import Never
 from unittest import mock
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from tools.qa.compatibility.cold_continue import fresh as f
 from tools.qa.compatibility.cold_continue import operator_x11 as x11
@@ -26,16 +28,29 @@ ROLES = p.ROLES
 FRAME_TEXT = {
     "language": "Choose language",
     "title": "Continue\nNew Game",
-    "world-41": "HP 90 / 100 • 41 Grandma's cottage",
-    "world-71": "HP 90 / 100 • 71 Grandma's cottage",
 }
-FRAME_RED = dict(zip(FRAME_TEXT, (40, 80, 120, 160), strict=True))
+FRAME_RED = dict(zip(FRAME_TEXT, (40, 80), strict=True))
+WORLD_FIELDS = {
+    "world-41": ("HP", "Grandma's cottage", "41"),
+    "world-71": ("HP", "Grandma's cottage", "71"),
+    "world-10": ("HP", "Grandma's cottage", "10"),
+    "world-unreadable": ("HP", "Grandma's cottage", "7?"),
+    "world-no-hp": ("", "Grandma's cottage", "71"),
+    "world-no-location": ("HP", "", "71"),
+}
+
+
+def observation(label: str) -> str:
+    if label not in WORLD_FIELDS:
+        return FRAME_TEXT[label]
+    fields = WORLD_FIELDS[label]
+    return "\n".join(fields) if all(fields) else ""
 
 
 def frame_png(label: str) -> bytes:
     title = label in ("title", "wrong-title")
     key = "title" if title else label
-    canvas = Image.new("RGB", (640, 360), (FRAME_RED[key], 10, 10))
+    canvas = Image.new("RGB", (640, 360), (FRAME_RED.get(key, 120), 10, 10))
     draw = ImageDraw.Draw(canvas)
     if title:
         fills = x11.TITLE_FILLS if label == "title" else x11.TITLE_FILLS[::-1]
@@ -45,6 +60,19 @@ def frame_png(label: str) -> bytes:
                 (493, round((y + 12) * 5 / 9)),
                 text,
                 fill="white" if fill == x11.TITLE_FILLS[0] else "black",
+            )
+    elif label in WORLD_FIELDS:
+        # Synthetic text sits on the same three viewport fields as the real HUD.
+        for box in ((18, 14, 238, 84), (248, 16, 348, 44), (552, 17, 664, 42)):
+            draw.rectangle(tuple(round(v * 5 / 9) for v in box), fill=x11.HUD_FILL)
+        for (x, y), value in zip(
+            ((29, 22), (561, 22), (263, 22)), WORLD_FIELDS[label], strict=True
+        ):
+            draw.text(
+                (round(x * 5 / 9), round(y * 5 / 9)),
+                value,
+                font=ImageFont.load_default(size=6),
+                fill=(71, 59, 45),
             )
     else:
         draw.text((10, 10), FRAME_TEXT[label], fill="white")
@@ -59,17 +87,28 @@ def model_ocr(root: Path) -> Path:
     # The model recognizer reads real decodeable input from stdin. No production reader
     # switch can substitute an OCR transcript or admit a model as native.
     labels = {FRAME_RED[key]: value for key, value in FRAME_TEXT.items()}
+    layouts = {}
+    for key in WORLD_FIELDS:
+        with Image.open(io.BytesIO(frame_png(key))) as image:
+            labelled = x11.world_labels(image)
+        if labelled is not None:
+            layouts[hashlib.sha256(labelled.tobytes()).hexdigest()] = observation(key)
     script = (
         "from PIL import Image\nimport sys\n"
-        "import os, time\n"
+        "import hashlib, os, time\n"
         "from io import BytesIO\n"
         "assert os.environ['OMP_THREAD_LIMIT'] == os.environ['OMP_NUM_THREADS'] == '1'\n"
         "assert sys.argv[1:-1] == ['stdin', 'stdout', '-l', 'rus+eng', '--psm']\n"
         "if os.environ.get('D204_MODEL_HANG'): time.sleep(10)\n"
         "image = Image.open(BytesIO(sys.stdin.buffer.read())).convert('RGB')\n"
         "if sys.argv[-1] == '6':\n"
-        "    assert image.getpixel((0, 0)) == (255, 255, 255) and image.getextrema()[0][0] < 80\n"
-        "    print('Continue\\nNew Game')\n"
+        f"    layouts = {layouts!r}\n"
+        "    digest = hashlib.sha256(image.convert('L').tobytes()).hexdigest()\n"
+        "    if digest in layouts:\n"
+        "        print(layouts[digest])\n"
+        "    else:\n"
+        "        assert image.getpixel((0, 0)) == (255, 255, 255) and image.getextrema()[0][0] < 80\n"
+        "        print('Continue\\nNew Game')\n"
         "else:\n"
         "    assert sys.argv[-1] == '11'\n"
         f"    print({labels!r}[image.getpixel((0, 0))[0]])\n"
@@ -242,7 +281,7 @@ def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
         picture = f"world-{expected['snapshot_projection']['coins']}" if label == "world" else label
         png = frame_png(picture)
         f.put(folder / (frame + ".png"), png)
-        f.put(folder / (frame + ".txt"), (FRAME_TEXT[picture] + "\n").encode())
+        f.put(folder / (frame + ".txt"), (observation(picture) + "\n").encode())
         boundary = {}
         if stage == f.POST_SCREEN:
             boundary = {"continue_seen_ns": 465, "continue_sha256": p.sha(trace.splitlines()[-1])}
@@ -318,6 +357,11 @@ def mutate(run: Path, name: str) -> None:
         "title_instead_of_world",
         "foreign_ocr",
         "old_gameplay_frame",
+        "old_wallet_frame",
+        "mixed_world_frames",
+        "unreadable_wallet",
+        "no_world_hp",
+        "no_world_location",
         "language_instead_of_title",
         "wrong_title_selection",
     ):
@@ -338,25 +382,34 @@ def mutate(run: Path, name: str) -> None:
             Image.new("RGB", (1, 1)).save(tiny, format="PNG")
             png = tiny.getvalue()
             hit["size"] = [1, 1]
+        elif name == "foreign_ocr":
+            file.with_suffix(".txt").write_text(observation("world-41") + "\n")
         else:
             picture = {
                 "old_gameplay_frame": "world-41",
+                "old_wallet_frame": "world-10",
+                "mixed_world_frames": "world-41",
+                "unreadable_wallet": "world-unreadable",
+                "no_world_hp": "world-no-hp",
+                "no_world_location": "world-no-location",
                 "language_instead_of_title": "language",
                 "wrong_title_selection": "wrong-title",
             }.get(name, "title")
             png = frame_png(picture)
-            if title:
+            if title or name == "title_instead_of_world":
                 file.with_suffix(".txt").write_text("\n")
-            elif name != "foreign_ocr":
-                file.with_suffix(".txt").write_text(FRAME_TEXT[picture] + "\n")
+            elif name != "mixed_world_frames":
+                file.with_suffix(".txt").write_text(observation(picture) + "\n")
         file.write_bytes(png)
         hit["png_sha256"] = p.sha(png)
         record.write_bytes(f.encode(hit))
-    elif name in ("foreign_post_xid", "early_frame", "foreign_continue_end"):
+    elif name in ("foreign_post_pid", "foreign_post_xid", "early_frame", "foreign_continue_end"):
         record = evidence / "x11/after-continue.json"
         hit = f.sem.parse(record.read_bytes())
         if name == "foreign_post_xid":
             hit["xid"] = "4243"
+        elif name == "foreign_post_pid":
+            hit["pid"] += 1
         elif name == "early_frame":
             hit["capture_ns"] = 464
         else:
@@ -430,9 +483,15 @@ CONTROLS = {
     "tiny_png": "foreign X11 PNG dimensions",
     "title_instead_of_world": "foreign world screen content",
     "old_gameplay_frame": "foreign world screen content",
+    "old_wallet_frame": "foreign world screen content",
+    "mixed_world_frames": "foreign frame dimensions or OCR transcript",
+    "unreadable_wallet": "foreign world screen content",
+    "no_world_hp": "foreign world screen content",
+    "no_world_location": "foreign world screen content",
     "language_instead_of_title": "foreign title screen content",
     "wrong_title_selection": "foreign title screen content",
     "foreign_ocr": "foreign frame dimensions or OCR transcript",
+    "foreign_post_pid": "foreign screenshot or window PID",
     "foreign_post_xid": "foreign screenshot or window PID",
     "early_frame": "foreign input order",
     "foreign_continue_end": "foreign post-Continue trace or window dimensions",
@@ -500,6 +559,70 @@ def timeout_without_return(root: Path, ocr: Path) -> p.JsonObject:
     )
     p.need(not x11.screen_text("New Game\nContinue", "title"), "reversed labels accepted")
     return {"ocr_timeouts": 1, "selected_title": False, "return_sent": False}
+
+
+def timeout_after_return(root: Path) -> p.JsonObject:
+    profile = root / "timeout-world-profile"
+    profile.mkdir()
+    terminal = {"phase": "continue-end", "detail": {"accepted": True}, "state": {"title": False}}
+    f.put(profile / f.TRACE, (json.dumps(terminal) + "\n").encode())
+    operator = x11.Operator(root / "timeout-world-x11", profile, 41)
+    operator.window = "4242"
+    operator.sent.append("1")
+    elapsed = 0.0
+    keys: list[str] = []
+    timeouts: list[float] = []
+
+    def advance(seconds: float) -> None:
+        nonlocal elapsed
+        elapsed += seconds
+
+    def owned_x11(*args: str, deadline: float | None = None) -> str:
+        if args[0] == "import":
+            p.need(deadline == 130.0 and args[2] == operator.window, "wrong world capture boundary")
+            Path(args[-1]).write_bytes(frame_png("world-41"))
+        elif args[1] == "getwindowpid":
+            return str(child.pid)
+        elif args[1] == "getwindowfocus":
+            return operator.window
+        else:
+            p.need(args == ("xdotool", "key", "--clearmodifiers", "Return"), "unexpected X11 call")
+            keys.append(args[-1])
+        return ""
+
+    def hanging_ocr(argv: list[str], *, timeout: float, **_kwargs: object) -> Never:
+        p.need(argv[-1] == "6" and 0 < timeout <= min(4.0, 30.0 - elapsed), "unbounded world OCR")
+        timeouts.append(timeout)
+        advance(timeout)
+        raise subprocess.TimeoutExpired(argv, timeout)
+
+    with subprocess.Popen([sys.executable, "-B", "-c", "import time; time.sleep(10)"]) as child:
+        try:
+            with (
+                mock.patch.object(operator, "call", owned_x11),
+                mock.patch.object(x11.time, "monotonic", lambda: 100.0 + elapsed),
+                mock.patch.object(x11.time, "monotonic_ns", lambda: int((100.0 + elapsed) * 1e9)),
+                mock.patch.object(x11.subprocess, "run", hanging_ocr),
+            ):
+                try:
+                    operator.confirm("pre-enter", child)
+                except ValueError as error:
+                    p.need("8 attempts, 8 OCR timeouts" in str(error), str(error))
+                else:
+                    raise ValueError("hanging world OCR published a readback")
+        finally:
+            child.terminate()
+    p.need(
+        keys == ["Return"]
+        and operator.sent == ["1", "Return"]
+        and elapsed == 30.0
+        and timeouts == [4.0] * 7 + [2.0]
+        and not (operator.folder / "after-continue.json").exists()
+        and not (operator.folder / "close.json").exists()
+        and len(list(operator.folder.glob("after-continue-*.png"))) == 8,
+        "timeout did not preserve the one Return or absence of an accepted HUD frame",
+    )
+    return {"ocr_timeouts": timeouts, "return_count": len(keys), "readback": False}
 
 
 def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonObject:
@@ -579,6 +702,7 @@ def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonOb
         "relocated_readbacks_match": True,
         "strict_engine_log_only": strict_refusal(root),
         "ocr_timeout": timeout_without_return(root, ocr),
+        "post_return_ocr_timeout": timeout_after_return(root),
     }
 
 

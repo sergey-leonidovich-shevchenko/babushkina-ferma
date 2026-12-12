@@ -14,11 +14,13 @@ from tools.qa.compatibility.cold_continue.projection import need, sha, write
 
 LABELS = {
     "language": (("выберите язык",), ("choose language",)),
-    "world": (("hp", "дом бабушки"), ("hp", "grandma s cottage")),
 }
 TITLE_LABELS = (("продолжить", "новая игра"), ("continue", "new game"))
 TITLE_ROWS = (329, 381)
 TITLE_FILLS = ((100, 116, 81), (223, 208, 167))
+WORLD_LOCATIONS = {"дом бабушки", "grandma's cottage"}
+HP_LETTERS = str.maketrans("нр", "hp")
+HUD_FILL = (238, 225, 191)
 OCR_SECONDS = 4.0
 SCREEN_ATTEMPTS = 12
 SCREEN_POLL_SECONDS = 0.20
@@ -27,12 +29,20 @@ PNG_END = bytes.fromhex("0000000049454e44ae426082")
 
 
 def screen_text(raw: str, screen: str, coins: int | None = None) -> bool:
+    if screen == "world":
+        rows = [" ".join(line.split()) for line in raw.splitlines() if line.strip()]
+        return (
+            coins is not None
+            and len(rows) == 3
+            # The Latin HUD glyphs HP are identical to Cyrillic НР in this font.
+            and rows[0].casefold().translate(HP_LETTERS) == "hp"
+            and rows[1].casefold().replace("’", "'") in WORLD_LOCATIONS
+            and rows[2] == str(coins)
+        )
     if screen == "title":
         lines = tuple(" ".join(re.findall(r"\w+", line.casefold())) for line in raw.splitlines())
         return tuple(line for line in lines if line) in TITLE_LABELS
     text = " ".join(re.findall(r"\w+", raw.casefold()))
-    if screen == "world" and str(coins) not in text.split():
-        return False
     return any(all(f" {label} " in f" {text} " for label in group) for group in LABELS[screen])
 
 
@@ -79,6 +89,63 @@ def title_labels(image: Image.Image) -> Image.Image | None:
     return result
 
 
+def world_labels(image: Image.Image) -> Image.Image | None:
+    # MoonHudRenderer paints these three fields in the 1152x648 letterboxed viewport.
+    width, height = image.size
+    scale = min(width / 1152, height / 648)
+    margin_x, margin_y = (width - 1152 * scale) / 2, (height - 648 * scale) / 2
+    rgb = image.convert("RGB")
+
+    def crop(left: int, top: int, right: int, bottom: int) -> Image.Image:
+        return rgb.crop(
+            (
+                round(left * scale + margin_x),
+                round(top * scale + margin_y),
+                round(right * scale + margin_x),
+                round(bottom * scale + margin_y),
+            )
+        )
+
+    for box in ((60, 23, 70, 28), (312, 24, 326, 30)):
+        if tuple(ImageStat.Stat(crop(*box)).median) != HUD_FILL:
+            return None
+
+    # The name badge is centred and sizes itself to its localized text. On its
+    # first interior row, use only the opaque panel run containing the centre.
+    lane = crop(364, 20, 852, 39)
+    left = right = lane.width // 2
+    if lane.getpixel((left, 0)) != HUD_FILL:
+        return None
+    while left > 0 and lane.getpixel((left - 1, 0)) == HUD_FILL:
+        left -= 1
+    while right < lane.width and lane.getpixel((right, 0)) == HUD_FILL:
+        right += 1
+    margin = round(6 * scale)
+    if right - left < round(48 * scale):
+        return None
+
+    labels = []
+    for item in (
+        crop(28, 20, 54, 39),
+        lane.crop((left + margin, 0, right - margin, lane.height)),
+        crop(260, 21, 339, 38),
+    ):
+        label = ImageOps.autocontrast(item.convert("L"))
+        if label.getextrema()[0] == label.getextrema()[1]:
+            return None
+        labels.append(label.resize((label.width * 4, label.height * 4), Image.Resampling.LANCZOS))
+    result = Image.new(
+        "L",
+        (max(label.width for label in labels) + 32, sum(label.height for label in labels) + 64),
+        255,
+    )
+    y = 16
+    for label in labels:
+        result.paste(label, ((result.width - label.width) // 2, y))
+        y += label.height + 16
+    return result
+
+
 def budget(deadline: float | None, cap: float, command: str | tuple[str, ...]) -> float:
     seconds = cap if deadline is None else min(cap, deadline - time.monotonic())
     if seconds <= 0:
@@ -98,19 +165,12 @@ def recognize(
         with Image.open(io.BytesIO(raw), formats=["PNG"]) as png:
             need(png.n_frames == 1, "foreign animated X11 PNG")
             png.load()
-            if screen == "title":
-                prepared = title_labels(png)
+            if screen in ("title", "world"):
+                prepared = title_labels(png) if screen == "title" else world_labels(png)
                 if prepared is None:
                     return size, ""
                 buffer = io.BytesIO()
                 prepared.save(buffer, format="PNG")
-                raw = buffer.getvalue()
-            elif screen == "world":
-                # The stock HUD puts HP and the localized loaded location at the top.
-                image = png.crop((0, 0, width, height // 5)).convert("RGB")
-                image = image.resize((width * 2, height // 5 * 2), Image.Resampling.LANCZOS)
-                buffer = io.BytesIO()
-                image.save(buffer, format="PNG")
                 raw = buffer.getvalue()
     except (OSError, SyntaxError, Image.DecompressionBombError) as error:
         raise ValueError("invalid X11 PNG") from error
@@ -122,7 +182,7 @@ def recognize(
             "-l",
             "rus+eng",
             "--psm",
-            "6" if screen == "title" else "11",
+            "11" if screen == "language" else "6",
         ],
         input=raw,
         capture_output=True,
