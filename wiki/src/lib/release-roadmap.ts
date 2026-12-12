@@ -88,6 +88,16 @@ function mapCard([map, title, final]: (typeof releaseMaps)[number]): RoadmapCard
   }
 }
 
+/** Предметы своей партии входят в счётчик карточки вместе с её приёмкой. */
+function equipmentCardKeys(tasks: PlanTask[], gateId: 'EQUIP-09' | 'EQUIP-10') {
+  const gateKey = 'modular-equipment--' + gateId
+  const gate = tasks.find(({ key }) => key === gateKey)
+  const itemIds = (gate?.dependencies ?? []).filter(
+    (id) => id.startsWith('EQ') && !id.startsWith('EQUIP-')
+  )
+  return [...itemIds.map((id) => 'modular-equipment--' + id), gateKey]
+}
+
 /** Три шага демо, затем полный продукт и обслуживание; существующая очередь первой карты сохранена. */
 export function roadmapStages(tasks: PlanTask[], pilotKeys: readonly string[]): RoadmapStage[] {
   const first = locationPortions(tasks, pilotKeys)[0]!
@@ -119,6 +129,12 @@ export function roadmapStages(tasks: PlanTask[], pilotKeys: readonly string[]): 
           'Границы демо и комплект ресурсов',
           'Проверить все выходы, расписания жителей, услуги и награды. Ни одного доступного недорисованного места.',
           ['release--DEMO-001', 'release--DEMO-002']
+        ),
+        card(
+          'demo-equipment',
+          'Одежда и оружие для демо',
+          '36 предметов, по три в каждом семействе. Модели Blender, хват, два образа и получение в игре.',
+          equipmentCardKeys(tasks, 'EQUIP-09')
         ),
         card(
           'heroes',
@@ -209,6 +225,12 @@ export function roadmapStages(tasks: PlanTask[], pilotKeys: readonly string[]): 
           'Следы на мокрой земле',
           'Одобренный небольшой визуальный выпуск IDEA-192 после демо. Ограниченный слой, без новой механики грязи.',
           ['idea-192--IDEA-192-01', 'idea-192--IDEA-192-02', 'idea-192--IDEA-192-03']
+        ),
+        card(
+          'full-equipment',
+          'Расширенный каталог одежды и оружия',
+          'Ещё 84 предмета после демо. Всего 120 вариантов, с балансом и переносом сохранений.',
+          equipmentCardKeys(tasks, 'EQUIP-10')
         ),
         card(
           'full-release',

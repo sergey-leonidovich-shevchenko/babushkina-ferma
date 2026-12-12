@@ -1709,6 +1709,14 @@
       "expected": 13
     },
     {
+      "id": "modular-equipment",
+      "title": "Одежда и оружие героев",
+      "format": "json",
+      "file": "docs/epics/modular-equipment/backlog.json",
+      "group": "items-equipment",
+      "expected": 131
+    },
+    {
       "id": "hero",
       "title": "Два образа героя и живая анимация",
       "format": "json",
