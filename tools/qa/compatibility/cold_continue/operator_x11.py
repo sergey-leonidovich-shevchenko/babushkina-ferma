@@ -21,6 +21,7 @@ TITLE_ROWS = (329, 381)
 TITLE_FILLS = ((100, 116, 81), (223, 208, 167))
 OCR_SECONDS = 4.0
 SCREEN_ATTEMPTS = 12
+SCREEN_POLL_SECONDS = 0.20
 PNG_LIMIT = 4 * 1024 * 1024
 PNG_END = bytes.fromhex("0000000049454e44ae426082")
 
@@ -185,7 +186,7 @@ class Operator:
                     "xdotool", "search", "--onlyvisible", "--pid", str(child.pid), deadline=deadline
                 )
             except subprocess.CalledProcessError:
-                time.sleep(0.12)
+                time.sleep(max(0.0, min(0.12, deadline - time.monotonic())))
                 continue
             windows = list(dict.fromkeys(candidates.splitlines()))
             if len(windows) == 1 and windows[0].isdigit():
@@ -193,7 +194,7 @@ class Operator:
                 self.call("xdotool", "windowactivate", "--sync", self.window, deadline=deadline)
                 self.owned(child, deadline)
                 return
-            time.sleep(0.12)
+            time.sleep(max(0.0, min(0.12, deadline - time.monotonic())))
         raise ValueError("no unique owned visible X11 window")
 
     def screen(
@@ -206,10 +207,35 @@ class Operator:
     ) -> None:
         attempt = 0
         ocr_timeouts = 0
-        while attempt < SCREEN_ATTEMPTS and child.poll() is None and time.monotonic() < deadline:
+        started = time.monotonic()
+        # Spread the retained startup frames across the remaining shared deadline.
+        # A quick OCR result on the splash must not exhaust the startup budget.
+        startup_period = (deadline - started) / SCREEN_ATTEMPTS if stage == "before-one" else None
+        while (
+            (startup_period is not None or attempt < SCREEN_ATTEMPTS)
+            and child.poll() is None
+            and time.monotonic() < deadline
+        ):
+            if startup_period is not None and attempt:
+                now = time.monotonic()
+                delay = (
+                    started + attempt * startup_period - now
+                    if attempt < SCREEN_ATTEMPTS
+                    else SCREEN_POLL_SECONDS
+                )
+                time.sleep(max(0.0, min(delay, deadline - now)))
+                if time.monotonic() >= deadline:
+                    break
             self.owned(child, deadline)
             attempt += 1
-            png = self.folder / f"{stage}-{attempt:02}.png"
+            slot = min(attempt, SCREEN_ATTEMPTS)
+            png = self.folder / f"{stage}-{slot:02}.png"
+            transcript = png.with_suffix(".txt")
+            if attempt > SCREEN_ATTEMPTS:
+                # Keep the first eleven startup captures. Reusing slot 12 cannot
+                # leave an old PNG or transcript in place if the new capture fails.
+                png.unlink()
+                transcript.unlink()
             captured = time.monotonic_ns()
             self.call(
                 "import",
@@ -222,7 +248,6 @@ class Operator:
             )
             with png.open("rb") as stream:
                 raw = stream.read(PNG_LIMIT + 1)
-            transcript = png.with_suffix(".txt")
             try:
                 size, text = recognize(raw, expected, deadline=deadline)
             except subprocess.TimeoutExpired:
@@ -234,6 +259,9 @@ class Operator:
                 break
             self.owned(child, deadline)
             if screen_text(text, expected, self.coins):
+                observed_ns = time.monotonic_ns()
+                if observed_ns >= deadline * 1_000_000_000:
+                    break
                 write(
                     self.folder / f"{stage}.json",
                     {
@@ -241,7 +269,7 @@ class Operator:
                         "pid": child.pid,
                         "xid": self.window,
                         "capture_ns": captured,
-                        "monotonic_ns": time.monotonic_ns(),
+                        "monotonic_ns": observed_ns,
                         "png": png.name,
                         "png_sha256": sha(raw),
                         "size": list(size),
@@ -249,7 +277,8 @@ class Operator:
                     | (boundary or {}),
                 )
                 return
-            time.sleep(max(0.0, min(0.20, deadline - time.monotonic())))
+            if startup_period is None:
+                time.sleep(max(0.0, min(SCREEN_POLL_SECONDS, deadline - time.monotonic())))
         raise ValueError(
             f"could not read the {expected} screen in the owned window "
             f"({attempt} attempts, {ocr_timeouts} OCR timeouts)"
