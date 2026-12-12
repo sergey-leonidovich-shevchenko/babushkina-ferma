@@ -8,12 +8,15 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import time
 from copy import deepcopy
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image, ImageDraw
 
 from tools.qa.compatibility.cold_continue import fresh as f
+from tools.qa.compatibility.cold_continue import operator_x11 as x11
 from tools.qa.compatibility.cold_continue import projection as p
 from tools.qa.compatibility.cold_continue import runner
 from tools.qa.compatibility.cold_continue.semantics import STARTER_FEED, raw_name
@@ -22,7 +25,7 @@ BACKUP, URI, SETTINGS = f.BACKUP, "user://" + f.SLOT, f.sem.SETTINGS
 ROLES = p.ROLES
 FRAME_TEXT = {
     "language": "Choose language",
-    "title": "Continue / New Game",
+    "title": "Continue\nNew Game",
     "world-41": "HP 90 / 100 • 41 Grandma's cottage",
     "world-71": "HP 90 / 100 • 71 Grandma's cottage",
 }
@@ -30,8 +33,21 @@ FRAME_RED = dict(zip(FRAME_TEXT, (40, 80, 120, 160), strict=True))
 
 
 def frame_png(label: str) -> bytes:
-    canvas = Image.new("RGB", (640, 360), (FRAME_RED[label], 10, 10))
-    ImageDraw.Draw(canvas).text((10, 10), FRAME_TEXT[label], fill="white")
+    title = label in ("title", "wrong-title")
+    key = "title" if title else label
+    canvas = Image.new("RGB", (640, 360), (FRAME_RED[key], 10, 10))
+    draw = ImageDraw.Draw(canvas)
+    if title:
+        fills = x11.TITLE_FILLS if label == "title" else x11.TITLE_FILLS[::-1]
+        for y, fill, text in zip(x11.TITLE_ROWS, fills, FRAME_TEXT[key].splitlines(), strict=True):
+            draw.rectangle(tuple(round(v * 5 / 9) for v in (814, y, 1036, y + 43)), fill=fill)
+            draw.text(
+                (493, round((y + 12) * 5 / 9)),
+                text,
+                fill="white" if fill == x11.TITLE_FILLS[0] else "black",
+            )
+    else:
+        draw.text((10, 10), FRAME_TEXT[label], fill="white")
     output = io.BytesIO()
     canvas.save(output, format="PNG")
     return output.getvalue()
@@ -45,10 +61,18 @@ def model_ocr(root: Path) -> Path:
     labels = {FRAME_RED[key]: value for key, value in FRAME_TEXT.items()}
     script = (
         "from PIL import Image\nimport sys\n"
+        "import os, time\n"
         "from io import BytesIO\n"
-        "assert sys.argv[1:] == ['stdin', 'stdout', '-l', 'rus+eng', '--psm', '11']\n"
+        "assert os.environ['OMP_THREAD_LIMIT'] == os.environ['OMP_NUM_THREADS'] == '1'\n"
+        "assert sys.argv[1:-1] == ['stdin', 'stdout', '-l', 'rus+eng', '--psm']\n"
+        "if os.environ.get('D204_MODEL_HANG'): time.sleep(10)\n"
         "image = Image.open(BytesIO(sys.stdin.buffer.read())).convert('RGB')\n"
-        f"print({labels!r}[image.getpixel((0, 0))[0]])\n"
+        "if sys.argv[-1] == '6':\n"
+        "    assert image.getpixel((0, 0)) == (255, 255, 255) and image.getextrema()[0][0] < 80\n"
+        "    print('Continue\\nNew Game')\n"
+        "else:\n"
+        "    assert sys.argv[-1] == '11'\n"
+        f"    print({labels!r}[image.getpixel((0, 0))[0]])\n"
     )
     binary = path / "tesseract"
     binary.write_text(
@@ -165,6 +189,7 @@ def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
         "display": ":99",
         "ppid": 21,
         "engine": str(run / "engine-not-invoked"),
+        "window_audio_driver": f.WINDOW_AUDIO_DRIVER,
         "runtime": str(run / "runtime-not-materialized"),
         "evidence": str(evidence),
     }
@@ -266,10 +291,23 @@ def mutate(run: Path, name: str) -> None:
         doc["proc"]["env"]["D2_433_NONCE"] = "7" * 32
     elif name == "foreign_argv":
         doc["proc"]["argv"].append("--headless")
-    elif name == "model_relabelled_native":
+    elif name == "missing_window_audio":
+        del doc["proc"]["argv"][-2:]
+        del doc["spec"]["argv"][-2:]
+    elif name in ("foreign_audio_intent", "model_relabelled_native"):
         intent = run / "authority/intent.json"
         source = f.sem.parse(intent.read_bytes())
-        intent.write_bytes(f.encode(source | {"mode": "native"}))
+        changes = (
+            {"mode": "native"}
+            if name == "model_relabelled_native"
+            else {
+                "window_audio_driver": "ALSA",
+            }
+        )
+        intent.write_bytes(f.encode(source | changes))
+    elif name == "strict_window_audio_error":
+        log = evidence / "window/engine.log"
+        log.write_bytes(log.read_bytes() + b"ERROR: ERR_CANT_OPEN\n")
     elif name == "foreign_return":
         key = evidence / "x11/key-Return.json"
         key.write_bytes(key.read_bytes().replace(b'"Return"', b'"F8"'))
@@ -280,9 +318,12 @@ def mutate(run: Path, name: str) -> None:
         "title_instead_of_world",
         "foreign_ocr",
         "old_gameplay_frame",
+        "language_instead_of_title",
+        "wrong_title_selection",
     ):
         folder = evidence / "x11"
-        record = folder / "after-continue.json"
+        title = name in ("language_instead_of_title", "wrong_title_selection")
+        record = folder / ("pre-enter.json" if title else "after-continue.json")
         hit = f.sem.parse(record.read_bytes())
         file = folder / hit["png"]
         png = file.read_bytes()
@@ -298,9 +339,15 @@ def mutate(run: Path, name: str) -> None:
             png = tiny.getvalue()
             hit["size"] = [1, 1]
         else:
-            picture = "world-41" if name == "old_gameplay_frame" else "title"
+            picture = {
+                "old_gameplay_frame": "world-41",
+                "language_instead_of_title": "language",
+                "wrong_title_selection": "wrong-title",
+            }.get(name, "title")
             png = frame_png(picture)
-            if name != "foreign_ocr":
+            if title:
+                file.with_suffix(".txt").write_text("\n")
+            elif name != "foreign_ocr":
                 file.with_suffix(".txt").write_text(FRAME_TEXT[picture] + "\n")
         file.write_bytes(png)
         hit["png_sha256"] = p.sha(png)
@@ -368,6 +415,9 @@ CONTROLS = {
     "foreign_pid": "foreign process PID, nonce, argv, cwd or ELF",
     "foreign_nonce": "foreign process PID, nonce, argv, cwd or ELF",
     "foreign_argv": "foreign process PID, nonce, argv, cwd or ELF",
+    "missing_window_audio": "foreign process invocation or exit",
+    "foreign_audio_intent": "foreign intent or model offered as native",
+    "strict_window_audio_error": "engine log is missing the pinned banner or contains errors",
     "foreign_role": "foreign intent or model offered as native",
     "foreign_primary": "foreign installed or post-wait farm-save.json",
     "foreign_backup": "foreign installed or post-wait farm-save.json.bak",
@@ -380,6 +430,8 @@ CONTROLS = {
     "tiny_png": "foreign X11 PNG dimensions",
     "title_instead_of_world": "foreign world screen content",
     "old_gameplay_frame": "foreign world screen content",
+    "language_instead_of_title": "foreign title screen content",
+    "wrong_title_selection": "foreign title screen content",
     "foreign_ocr": "foreign frame dimensions or OCR transcript",
     "foreign_post_xid": "foreign screenshot or window PID",
     "early_frame": "foreign input order",
@@ -410,6 +462,44 @@ def strict_refusal(root: Path) -> p.JsonObject:
         "strict error in engine.log was admitted",
     )
     return {"direct_exit": 0, "accepted": False}
+
+
+def timeout_without_return(root: Path, ocr: Path) -> p.JsonObject:
+    operator = x11.Operator(root / "timeout-x11", root / "profile-unused", 41)
+    operator.window = "4242"
+    operator.sent.append("1")
+
+    def x11_model(*args: str, deadline: float | None = None) -> str:
+        p.need(deadline is not None, "missing screen deadline")
+        if args[0] == "import":
+            Path(args[-1]).write_bytes(frame_png("title"))
+            return ""
+        if args[1] == "getwindowpid":
+            return str(child.pid)
+        p.need(args[1] == "getwindowfocus", "unexpected key or X11 operation")
+        return operator.window
+
+    env = {"PATH": f"{ocr}{os.pathsep}{os.environ.get('PATH', os.defpath)}", "D204_MODEL_HANG": "1"}
+    with subprocess.Popen([sys.executable, "-B", "-c", "import time; time.sleep(10)"]) as child:
+        try:
+            with mock.patch.dict(os.environ, env), mock.patch.object(operator, "call", x11_model):
+                try:
+                    operator.mark("pre-enter", child, time.monotonic() + 0.45)
+                except ValueError as error:
+                    p.need("1 attempts, 1 OCR timeouts" in str(error), str(error))
+                else:
+                    raise ValueError("hanging OCR advanced to Return")
+        finally:
+            child.terminate()
+    p.need(
+        operator.sent == ["1"]
+        and not (operator.folder / "pre-enter.json").exists()
+        and not (operator.folder / "key-Return.json").exists()
+        and (operator.folder / "pre-enter-01.txt").read_text() == "OCR timeout\n",
+        "OCR timeout published a screen or a Return",
+    )
+    p.need(not x11.screen_text("New Game\nContinue", "title"), "reversed labels accepted")
+    return {"ocr_timeouts": 1, "selected_title": False, "return_sent": False}
 
 
 def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonObject:
@@ -488,6 +578,7 @@ def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonOb
         "old_seal_supplied": legacy is not None,
         "relocated_readbacks_match": True,
         "strict_engine_log_only": strict_refusal(root),
+        "ocr_timeout": timeout_without_return(root, ocr),
     }
 
 

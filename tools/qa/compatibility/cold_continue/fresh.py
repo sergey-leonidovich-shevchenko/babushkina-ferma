@@ -41,7 +41,8 @@ LOGS = ("stdout.log", "stderr.log", "engine.log")
 MARKS = ("before-one", "after-one", "pre-enter")
 SCREENS = dict(zip(MARKS, ("language", "title", "title"), strict=True))
 POST_SCREEN = "after-continue"
-SCOPE, SEAL_SCOPE = "d204-fresh-v2", "d204-fresh-seal-v2"
+SCOPE, SEAL_SCOPE = "d204-fresh-v3", "d204-fresh-seal-v3"
+WINDOW_AUDIO_DRIVER = "Dummy"
 BANNER = b"Godot Engine v4.7.1.stable.official.a13da4feb"
 ERROR = re.compile(rb"SCRIPT ERROR:|ERROR:|Parse Error|Compile Error")
 FIXTURE = "tests/fixtures/saves/v1-core.json"
@@ -171,7 +172,14 @@ def layout(intent: p.JsonObject) -> tuple[Path, dict[str, p.JsonObject]]:
         if stage == "probe":
             argv += ["--script", "res://" + PROFILE, "--", basename]
         else:
-            argv += ["--display-driver", "x11", "--rendering-method", "gl_compatibility"]
+            argv += [
+                "--display-driver",
+                "x11",
+                "--rendering-method",
+                "gl_compatibility",
+                "--audio-driver",
+                intent["window_audio_driver"],
+            ]
         specs[stage] = {"argv": argv, "cwd": runtime, "env": env}
     return profile, specs
 
@@ -411,11 +419,13 @@ def verify(
             "display",
             "ppid",
             "engine",
+            "window_audio_driver",
             "runtime",
             "evidence",
         }
         and (intent["scope"], intent["source"], intent["role"], intent["mode"])
         == (SCOPE, SOURCE, role, mode)
+        and intent["window_audio_driver"] == WINDOW_AUDIO_DRIVER
         and re.fullmatch("[a-f0-9]{32}", intent["nonce"])
         and str(uuid.UUID(intent["boot"])) == intent["boot"]
         and re.fullmatch(r":[0-9]+(?:\.[0-9]+)?", intent["display"])
@@ -611,6 +621,7 @@ def capture(runtime: Path, engine: Path, role: str, run: Path, stock: Path) -> N
         "display": os.environ["DISPLAY"],
         "ppid": os.getpid(),
         "engine": str(engine),
+        "window_audio_driver": WINDOW_AUDIO_DRIVER,
         "runtime": str(runtime),
         "evidence": str(evidence),
     }

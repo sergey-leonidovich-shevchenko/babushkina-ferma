@@ -2,32 +2,92 @@
 
 import io
 import json
+import os
 import re
 import subprocess
 import time
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps, ImageStat
 
 from tools.qa.compatibility.cold_continue.projection import need, sha, write
 
 LABELS = {
     "language": (("выберите язык",), ("choose language",)),
-    "title": (("продолжить", "новая игра"), ("continue", "new game")),
     "world": (("hp", "дом бабушки"), ("hp", "grandma s cottage")),
 }
+TITLE_LABELS = (("продолжить", "новая игра"), ("continue", "new game"))
+TITLE_ROWS = (329, 381)
+TITLE_FILLS = ((100, 116, 81), (223, 208, 167))
+OCR_SECONDS = 4.0
+SCREEN_ATTEMPTS = 12
 PNG_LIMIT = 4 * 1024 * 1024
 PNG_END = bytes.fromhex("0000000049454e44ae426082")
 
 
 def screen_text(raw: str, screen: str, coins: int | None = None) -> bool:
+    if screen == "title":
+        lines = tuple(" ".join(re.findall(r"\w+", line.casefold())) for line in raw.splitlines())
+        return tuple(line for line in lines if line) in TITLE_LABELS
     text = " ".join(re.findall(r"\w+", raw.casefold()))
     if screen == "world" and str(coins) not in text.split():
         return False
     return any(all(f" {label} " in f" {text} " for label in group) for group in LABELS[screen])
 
 
-def recognize(raw: bytes, screen: str) -> tuple[tuple[int, int], str]:
+def title_labels(image: Image.Image) -> Image.Image | None:
+    # Match MenuRenderer.title_item_rect in the 1152x648 letterboxed viewport.
+    width, height = image.size
+    scale = min(width / 1152, height / 648)
+    margin_x, margin_y = (width - 1152 * scale) / 2, (height - 648 * scale) / 2
+    rgb = image.convert("RGB")
+
+    def crop(left: int, top: int, right: int, bottom: int) -> Image.Image:
+        return rgb.crop(
+            (
+                round(left * scale + margin_x),
+                round(top * scale + margin_y),
+                round(right * scale + margin_x),
+                round(bottom * scale + margin_y),
+            )
+        )
+
+    labels = []
+    for index, (y, fill) in enumerate(zip(TITLE_ROWS, TITLE_FILLS, strict=True)):
+        # Confirm enabled selection on Continue and ordinary fill on New Game.
+        for x in (827, 1011):
+            sample = ImageStat.Stat(crop(x, y + 14, x + 12, y + 29)).median
+            if any(
+                abs(actual - expected) > 8 for actual, expected in zip(sample, fill, strict=True)
+            ):
+                return None
+        label = crop(842, y + 8, 1008, y + 35).convert("L")
+        if index == 0:
+            label = ImageOps.invert(label)
+        label = ImageOps.autocontrast(label)
+        labels.append(label.resize((label.width * 3, label.height * 3), Image.Resampling.LANCZOS))
+    result = Image.new(
+        "L",
+        (max(label.width for label in labels) + 32, sum(label.height for label in labels) + 48),
+        255,
+    )
+    y = 16
+    for label in labels:
+        result.paste(label, ((result.width - label.width) // 2, y))
+        y += label.height + 16
+    return result
+
+
+def budget(deadline: float | None, cap: float, command: str | tuple[str, ...]) -> float:
+    seconds = cap if deadline is None else min(cap, deadline - time.monotonic())
+    if seconds <= 0:
+        raise subprocess.TimeoutExpired(command, 0)
+    return seconds
+
+
+def recognize(
+    raw: bytes, screen: str, *, deadline: float | None = None
+) -> tuple[tuple[int, int], str]:
     need(len(raw) <= PNG_LIMIT and raw.endswith(PNG_END), "truncated or oversized X11 PNG")
     try:
         with Image.open(io.BytesIO(raw), formats=["PNG"]) as png:
@@ -37,7 +97,14 @@ def recognize(raw: bytes, screen: str) -> tuple[tuple[int, int], str]:
         with Image.open(io.BytesIO(raw), formats=["PNG"]) as png:
             need(png.n_frames == 1, "foreign animated X11 PNG")
             png.load()
-            if screen == "world":
+            if screen == "title":
+                prepared = title_labels(png)
+                if prepared is None:
+                    return size, ""
+                buffer = io.BytesIO()
+                prepared.save(buffer, format="PNG")
+                raw = buffer.getvalue()
+            elif screen == "world":
                 # The stock HUD puts HP and the localized loaded location at the top.
                 image = png.crop((0, 0, width, height // 5)).convert("RGB")
                 image = image.resize((width * 2, height // 5 * 2), Image.Resampling.LANCZOS)
@@ -47,11 +114,20 @@ def recognize(raw: bytes, screen: str) -> tuple[tuple[int, int], str]:
     except (OSError, SyntaxError, Image.DecompressionBombError) as error:
         raise ValueError("invalid X11 PNG") from error
     result = subprocess.run(
-        ["tesseract", "stdin", "stdout", "-l", "rus+eng", "--psm", "11"],
+        [
+            "tesseract",
+            "stdin",
+            "stdout",
+            "-l",
+            "rus+eng",
+            "--psm",
+            "6" if screen == "title" else "11",
+        ],
         input=raw,
         capture_output=True,
         check=True,
-        timeout=4,
+        timeout=budget(deadline, OCR_SECONDS, "tesseract"),
+        env=os.environ | {"OMP_THREAD_LIMIT": "1", "OMP_NUM_THREADS": "1"},
     )
     return size, result.stdout.decode("utf-8").strip()
 
@@ -81,20 +157,32 @@ class Operator:
         self.continue_ns: int | None = None
 
     @staticmethod
-    def call(*words: str, seconds: float = 4) -> str:
-        result = subprocess.run(words, capture_output=True, text=True, check=True, timeout=seconds)
+    def call(*words: str, seconds: float = 4, deadline: float | None = None) -> str:
+        result = subprocess.run(
+            words,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=budget(deadline, seconds, words),
+        )
         return result.stdout.strip()
 
-    def owned(self, child: subprocess.Popen[bytes]) -> None:
+    def owned(self, child: subprocess.Popen[bytes], deadline: float | None = None) -> None:
         need(child.poll() is None and self.window, "owned X11 child disappeared")
-        need(int(self.call("xdotool", "getwindowpid", self.window)) == child.pid, "foreign X11 PID")
-        need(self.call("xdotool", "getwindowfocus") == self.window, "foreign X11 focus")
+        need(
+            int(self.call("xdotool", "getwindowpid", self.window, deadline=deadline)) == child.pid,
+            "foreign X11 PID",
+        )
+        need(
+            self.call("xdotool", "getwindowfocus", deadline=deadline) == self.window,
+            "foreign X11 focus",
+        )
 
     def find(self, child: subprocess.Popen[bytes], deadline: float) -> None:
         while child.poll() is None and time.monotonic() < deadline:
             try:
                 candidates = self.call(
-                    "xdotool", "search", "--onlyvisible", "--pid", str(child.pid)
+                    "xdotool", "search", "--onlyvisible", "--pid", str(child.pid), deadline=deadline
                 )
             except subprocess.CalledProcessError:
                 time.sleep(0.12)
@@ -102,8 +190,8 @@ class Operator:
             windows = list(dict.fromkeys(candidates.splitlines()))
             if len(windows) == 1 and windows[0].isdigit():
                 self.window = windows[0]
-                self.call("xdotool", "windowactivate", "--sync", self.window)
-                self.owned(child)
+                self.call("xdotool", "windowactivate", "--sync", self.window, deadline=deadline)
+                self.owned(child, deadline)
                 return
             time.sleep(0.12)
         raise ValueError("no unique owned visible X11 window")
@@ -117,17 +205,34 @@ class Operator:
         boundary: dict[str, int | str] | None = None,
     ) -> None:
         attempt = 0
-        while attempt < 12 and child.poll() is None and time.monotonic() < deadline:
-            self.owned(child)
+        ocr_timeouts = 0
+        while attempt < SCREEN_ATTEMPTS and child.poll() is None and time.monotonic() < deadline:
+            self.owned(child, deadline)
             attempt += 1
             png = self.folder / f"{stage}-{attempt:02}.png"
             captured = time.monotonic_ns()
-            self.call("import", "-window", self.window, "-resize", "1280x720>", str(png))
+            self.call(
+                "import",
+                "-window",
+                self.window,
+                "-resize",
+                "1280x720>",
+                str(png),
+                deadline=deadline,
+            )
             with png.open("rb") as stream:
                 raw = stream.read(PNG_LIMIT + 1)
-            size, text = recognize(raw, expected)
-            (self.folder / f"{stage}-{attempt:02}.txt").write_text(text + "\n")
-            self.owned(child)
+            transcript = png.with_suffix(".txt")
+            try:
+                size, text = recognize(raw, expected, deadline=deadline)
+            except subprocess.TimeoutExpired:
+                ocr_timeouts += 1
+                transcript.write_text("OCR timeout\n")
+                continue
+            transcript.write_text(text + "\n")
+            if time.monotonic() >= deadline:
+                break
+            self.owned(child, deadline)
             if screen_text(text, expected, self.coins):
                 write(
                     self.folder / f"{stage}.json",
@@ -144,8 +249,11 @@ class Operator:
                     | (boundary or {}),
                 )
                 return
-            time.sleep(0.20)
-        raise ValueError(f"could not read the {expected} screen in the owned window")
+            time.sleep(max(0.0, min(0.20, deadline - time.monotonic())))
+        raise ValueError(
+            f"could not read the {expected} screen in the owned window "
+            f"({attempt} attempts, {ocr_timeouts} OCR timeouts)"
+        )
 
     def key(self, child: subprocess.Popen[bytes], key: str) -> int:
         self.owned(child)
