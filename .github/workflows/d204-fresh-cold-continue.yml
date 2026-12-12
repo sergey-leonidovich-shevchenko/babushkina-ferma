@@ -52,6 +52,7 @@ jobs:
           df -B1 "$work" > "$setup/entry-df.txt"
           sudo apt-get update > "$setup/apt.log" 2>&1
           sudo apt-get install --no-install-recommends -y xvfb xauth openbox xdotool wmctrl imagemagick tesseract-ocr-rus tesseract-ocr-eng libgl1-mesa-dri libglx-mesa0 fonts-liberation fonts-noto-cjk unzip >> "$setup/apt.log" 2>&1
+          python3.11 -m pip install --only-binary=:all: Pillow==11.3.0 > "$setup/pillow.log" 2>&1
           zip="$work/godot.zip"
           curl -fsSL -o "$zip" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
           printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$zip" | sha256sum -c - > "$setup/engine-archive.txt"

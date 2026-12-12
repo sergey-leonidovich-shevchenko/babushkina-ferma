@@ -75,7 +75,13 @@ def command_logs(
 
 
 def make_quality(
-    runtime: Path, mirror: Path, entries: p.Inventory, ref: p.JsonObject, engine: Path, output: Path
+    objects: Path,
+    runtime: Path,
+    mirror: Path,
+    entries: p.Inventory,
+    ref: p.JsonObject,
+    engine: Path,
+    output: Path,
 ) -> Callable[[], None]:
     # Stock mirror transforms only GDScript and creates new config files. Other tracked
     # files can share temporary inodes until the source is removed, before Godot starts.
@@ -98,15 +104,42 @@ def make_quality(
             "foreign Quality Python imports or source bytes",
         )
         legacy = selection.baseline(runtime)
+        legacy_dependencies = ref["quality_legacy_dependencies"]
+        targets = ref["targets"]
+        strict_sources = [name for name in targets if name not in legacy_dependencies]
+        # Classify these three dependencies on exact stock bytes using the existing baseline.
+        # Reinstall only the pinned observation overlay before import and all six check-only calls.
+        legacy_sources: dict[str, tuple[bytes, bytes]] = {}
+        for name, pin in legacy_dependencies.items():
+            stock = p.git(objects, "show", f"{p.BASE}:{name}")
+            source = runtime / name
+            observed = source.read_bytes()
+            p.need(
+                name in targets
+                and p.sha(stock) == pin == legacy.get(name)
+                and p.sha(observed) == ref["projection_sha256"][name],
+                f"foreign stock dependency or observer overlay: {name}",
+            )
+            legacy_sources[name] = (stock, observed)
+            source.write_bytes(stock)
         mirror.mkdir(mode=0o700)
         with (
             patch.object(godot, "git_paths", return_value=[rel.as_posix() for rel in entries]),
             patch.object(godot, "shutil", SimpleNamespace(copyfile=os.link)),
         ):
-            godot.mirror(runtime, mirror, ref["targets"], legacy)
+            godot.mirror(runtime, mirror, strict_sources, legacy)
+        prefix = godot.IGNORE.encode()
+        for name, (stock, observed) in legacy_sources.items():
+            target = mirror / name
+            p.need(
+                target.read_bytes() == prefix + stock, f"stock Quality treatment differs: {name}"
+            )
+            target.write_bytes(prefix + observed)
         p.need(
             all(
-                p.digest(mirror / name) == ref["projection_sha256"][name]
+                (mirror / name).read_bytes() == prefix + legacy_sources[name][1]
+                if name in legacy_sources
+                else p.digest(mirror / name) == ref["projection_sha256"][name]
                 for name in ref["quality_mirror"]
             ),
             "strict targets or projection bytes changed",
@@ -114,6 +147,15 @@ def make_quality(
         p.need(
             p.digest(mirror / "override.cfg") == ref["quality_override_sha256"],
             "foreign Quality settings",
+        )
+        p.write(
+            output / "mirror.json",
+            {
+                "check_only": targets,
+                "strict_sources": strict_sources,
+                "stock_legacy_dependencies": legacy_dependencies,
+                "mirror_sha256": {name: p.digest(mirror / name) for name in ref["quality_mirror"]},
+            },
         )
 
     def analyze() -> None:
@@ -155,7 +197,7 @@ def quality(
         owner = Path(temp)
         source, mirror = owner / "source", owner / "Quality mirror"
         p.stream(objects, source, entries)
-        analyze = make_quality(source, mirror, entries, ref, engine, output)
+        analyze = make_quality(objects, source, mirror, entries, ref, engine, output)
         p.cleanup(source, owner)
         estimate = ref["space"]
         p.gate(

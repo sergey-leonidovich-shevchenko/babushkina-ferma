@@ -4,7 +4,7 @@
   "elf_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
   "git_inventory": {
     "listed_paths": 30772,
-    "sha256": "3b6e52474c954f19db9cafeebe7798245a50c7e351ebc3dff592decb7819fd91"
+    "sha256": "3a5fdb928725c6b1dd851f1a9a56856bf621c7fe8648280c00b3946f78233759"
   },
   "head": "4b6ce2a66a7df08c136748b17408c5675783409d",
   "import": {
@@ -32,7 +32,7 @@
     "tools/__init__.py": "252c9a2caa3c572ad7485fec22f3bc4089d840df37bfa39eac91b0f408915808",
     "tools/common/__init__.py": "ad275bf238234f8de8900fdf500cd557ad6f536be4ba1020136107523b52ec01",
     "tools/common/git.py": "4387c77bad0fb536b9391e05b2a8aa31c3701fcb2385f14f320d256ed202e6c8",
-    "tools/qa/fair_save/load_observer.gd": "7c13c7643fcd3509f367b3547ff5edcd9f1f4ad5477e4dbd2e7f5ee121512eac",
+    "tools/qa/fair_save/load_observer.gd": "286e6300a23e3ec6726348881d3299703d22a7eb21897ad14c186456a8907309",
     "tools/qa/world/rollback/profile.gd": "59000799364f1da458cb02b0e33b444cc3bea32349a5fdd4811e2b4b182d5123",
     "tools/quality/__init__.py": "f24e743c9785ac1fab68675e81942ed5e800df17a488c3f88ae6180e6a4cd10b",
     "tools/quality/godot.py": "17765e04589b37c863dfcab5125c56471356a2468a397057cae92ac230459e35",
@@ -138,6 +138,11 @@
       "timeout": 90
     }
   ],
+  "quality_legacy_dependencies": {
+    "scripts/systems/atomic_json_store.gd": "f0ad6faad3a8d94b64b594c24b2fcb5238d5faadb77973d3da6ff3b76ed2ce74",
+    "scripts/systems/menu_system.gd": "2aee097f06fd726744790f4e74fde7197c8721451e01582e009a423babcc354d",
+    "scripts/systems/save_system.gd": "1fa54fd78cbfcba2188d22b78f05c0270808069b2223237145a116e061d86e10"
+  },
   "quality_mirror": [
     "main.tscn",
     "project.godot",
@@ -167,5 +172,5 @@
     "tools/qa/fair_save/load_observer.gd",
     "tools/qa/world/rollback/profile.gd"
   ],
-  "tree": "6808d19b75eb9865ad9ccc667e39dd2d8d4cdfad"
+  "tree": "75c437554060464f91483ad665e8df5f78af4a54"
 }

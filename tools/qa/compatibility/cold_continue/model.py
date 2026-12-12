@@ -1,13 +1,17 @@
 """Repeat the fresh D2-04 CLI with synthetic observations. Never runs Godot."""
 
 import argparse
-import base64
+import io
 import json
+import os
+import shlex
 import subprocess
 import sys
 import tempfile
 from copy import deepcopy
 from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 from tools.qa.compatibility.cold_continue import fresh as f
 from tools.qa.compatibility.cold_continue import projection as p
@@ -16,9 +20,43 @@ from tools.qa.compatibility.cold_continue.semantics import STARTER_FEED, raw_nam
 
 BACKUP, URI, SETTINGS = f.BACKUP, "user://" + f.SLOT, f.sem.SETTINGS
 ROLES = p.ROLES
-PNG = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9f8AAAAASUVORK5CYII="
-)
+FRAME_TEXT = {
+    "language": "Choose language",
+    "title": "Continue / New Game",
+    "world-41": "HP 90 / 100 • 41 Grandma's cottage",
+    "world-71": "HP 90 / 100 • 71 Grandma's cottage",
+}
+FRAME_RED = dict(zip(FRAME_TEXT, (40, 80, 120, 160), strict=True))
+
+
+def frame_png(label: str) -> bytes:
+    canvas = Image.new("RGB", (640, 360), (FRAME_RED[label], 10, 10))
+    ImageDraw.Draw(canvas).text((10, 10), FRAME_TEXT[label], fill="white")
+    output = io.BytesIO()
+    canvas.save(output, format="PNG")
+    return output.getvalue()
+
+
+def model_ocr(root: Path) -> Path:
+    path = root / "model-bin"
+    path.mkdir()
+    # The model recognizer reads real decodeable input from stdin. No production reader
+    # switch can substitute an OCR transcript or admit a model as native.
+    labels = {FRAME_RED[key]: value for key, value in FRAME_TEXT.items()}
+    script = (
+        "from PIL import Image\nimport sys\n"
+        "from io import BytesIO\n"
+        "assert sys.argv[1:] == ['stdin', 'stdout', '-l', 'rus+eng', '--psm', '11']\n"
+        "image = Image.open(BytesIO(sys.stdin.buffer.read())).convert('RGB')\n"
+        f"print({labels!r}[image.getpixel((0, 0))[0]])\n"
+    )
+    binary = path / "tesseract"
+    binary.write_text(
+        "#!/bin/sh\nexec " + shlex.join([sys.executable, "-B", "-c", script]) + ' "$@"\n'
+    )
+    binary.chmod(0o700)
+    return path
+
 
 BASELINE = {
     "title": True,
@@ -118,7 +156,7 @@ def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
     evidence = run / "evidence"
     raw, expected = f.inputs(stock, role)
     intent = {
-        "scope": "d204-fresh-v1",
+        "scope": f.SCOPE,
         "source": f.SOURCE,
         "role": role,
         "mode": "model",
@@ -138,10 +176,8 @@ def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
         f.put(evidence / "seed" / name, data)
     for name, data in files.items():
         f.put(evidence / "raw" / name, data)
-    f.put(
-        evidence / "raw" / f.TRACE,
-        b"".join(f.encode(row).replace(b"\n", b"") + b"\n" for row in rows),
-    )
+    trace = b"".join(f.encode(row).replace(b"\n", b"") + b"\n" for row in rows)
+    f.put(evidence / "raw" / f.TRACE, trace)
     for stage, pid, begin, end in (("probe", 22, 100, 200), ("window", 23, 300, 600)):
         spec = specs[stage]
         proc = {
@@ -174,23 +210,33 @@ def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
         f.put(place / "stderr.log", b"")
     p.write(evidence / "seed/installed.json", {"pid": 22, "profile": str(profile), "ns": 250})
     p.write(evidence / "post.json", {"pid": 23, "profile": str(profile), "ns": 650})
-    for stage, stamp in zip(f.MARKS, (310, 350, 400), strict=True):
+    for stage, stamp in zip((*f.MARKS, f.POST_SCREEN), (310, 350, 400, 480), strict=True):
         frame = stage + "-01"
         folder = evidence / "x11"
-        f.put(folder / (frame + ".png"), PNG)
-        text = b"Choose language" if stage == "before-one" else b"Continue / New Game"
-        f.put(folder / (frame + ".txt"), text)
+        label = "world" if stage == f.POST_SCREEN else f.SCREENS[stage]
+        picture = f"world-{expected['snapshot_projection']['coins']}" if label == "world" else label
+        png = frame_png(picture)
+        f.put(folder / (frame + ".png"), png)
+        f.put(folder / (frame + ".txt"), (FRAME_TEXT[picture] + "\n").encode())
+        boundary = {}
+        if stage == f.POST_SCREEN:
+            boundary = {"continue_seen_ns": 465, "continue_sha256": p.sha(trace.splitlines()[-1])}
         p.write(
             folder / (stage + ".json"),
             {
                 "pid": 23,
                 "xid": "4242",
-                "label": f.SCREENS[stage],
+                "label": label,
+                "capture_ns": stamp - 1,
                 "monotonic_ns": stamp,
                 "png": frame + ".png",
-                "png_sha256": p.sha(PNG),
-            },
+                "png_sha256": p.sha(png),
+                "size": [640, 360],
+            }
+            | boundary,
         )
+        if stage == f.POST_SCREEN:
+            continue
         f.put(evidence / "marks" / (stage + ".cfg"), f.SETTINGS)
         p.write(evidence / "marks" / (stage + ".json"), {"pid": 23, "monotonic_ns": stamp + 1})
     for key, stamp in (("1", 330), ("Return", 450)):
@@ -205,9 +251,8 @@ def model(run: Path, stock: Path, role: str) -> dict[str, bytes]:
         )
     p.write(
         evidence / "x11/close.json",
-        {"pid": 23, "monotonic_ns": 500, "argv": ["wmctrl", "-i", "-c", hex(4242)]},
+        {"pid": 23, "xid": "4242", "monotonic_ns": 500, "argv": ["wmctrl", "-i", "-c", hex(4242)]},
     )
-    f.put(evidence / "x11/after-continue.png", PNG)
     return raw
 
 
@@ -228,6 +273,48 @@ def mutate(run: Path, name: str) -> None:
     elif name == "foreign_return":
         key = evidence / "x11/key-Return.json"
         key.write_bytes(key.read_bytes().replace(b'"Return"', b'"F8"'))
+    elif name in (
+        "truncated_png",
+        "broken_idat",
+        "tiny_png",
+        "title_instead_of_world",
+        "foreign_ocr",
+        "old_gameplay_frame",
+    ):
+        folder = evidence / "x11"
+        record = folder / "after-continue.json"
+        hit = f.sem.parse(record.read_bytes())
+        file = folder / hit["png"]
+        png = file.read_bytes()
+        if name == "truncated_png":
+            png = png[:-1]
+        elif name == "broken_idat":
+            # Preserve a valid-looking IEND so the decoder must validate the body.
+            pos = png.index(b"IDAT") + 5
+            png = png[:pos] + bytes([png[pos] ^ 1]) + png[pos + 1 :]
+        elif name == "tiny_png":
+            tiny = io.BytesIO()
+            Image.new("RGB", (1, 1)).save(tiny, format="PNG")
+            png = tiny.getvalue()
+            hit["size"] = [1, 1]
+        else:
+            picture = "world-41" if name == "old_gameplay_frame" else "title"
+            png = frame_png(picture)
+            if name != "foreign_ocr":
+                file.with_suffix(".txt").write_text(FRAME_TEXT[picture] + "\n")
+        file.write_bytes(png)
+        hit["png_sha256"] = p.sha(png)
+        record.write_bytes(f.encode(hit))
+    elif name in ("foreign_post_xid", "early_frame", "foreign_continue_end"):
+        record = evidence / "x11/after-continue.json"
+        hit = f.sem.parse(record.read_bytes())
+        if name == "foreign_post_xid":
+            hit["xid"] = "4243"
+        elif name == "early_frame":
+            hit["capture_ns"] = 464
+        else:
+            hit["continue_sha256"] = "0" * 64
+        record.write_bytes(f.encode(hit))
     elif name in ("foreign_primary", "foreign_backup"):
         leaf = f.SLOT if name.endswith("primary") else f.BACKUP
         (evidence / "raw" / leaf).write_bytes(b'{"coins":42}\n')
@@ -237,12 +324,17 @@ def mutate(run: Path, name: str) -> None:
         trace = evidence / "raw" / f.TRACE
         rows = [json.loads(line) for line in trace.read_bytes().splitlines()]
         rows[-1]["detail"]["chosen"]["path"] = f.sem.URI
-        trace.write_bytes(b"".join(json.dumps(row).encode() + b"\n" for row in rows))
+        encoded = [json.dumps(row).encode() for row in rows]
+        trace.write_bytes(b"\n".join(encoded) + b"\n")
+        record = evidence / "x11/after-continue.json"
+        hit = f.sem.parse(record.read_bytes())
+        hit["continue_sha256"] = p.sha(encoded[-1])
+        record.write_bytes(f.encode(hit))
     window.write_bytes(f.encode(doc))
 
 
 def cli(
-    run: Path, stock: Path, role: str, mode: str, intent: str, seal: str
+    run: Path, stock: Path, role: str, mode: str, intent: str, seal: str, ocr: Path
 ) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [
@@ -267,6 +359,7 @@ def cli(
         capture_output=True,
         text=True,
         cwd=p.HERE.parents[3],
+        env=os.environ | {"PATH": f"{ocr}{os.pathsep}{os.environ.get('PATH', os.defpath)}"},
     )
 
 
@@ -282,6 +375,15 @@ CONTROLS = {
     "model_relabelled_native": "foreign process PID, nonce, argv, cwd or ELF",
     "foreign_file": "foreign evidence file",
     "foreign_return": "foreign key delivery",
+    "truncated_png": "truncated or oversized X11 PNG",
+    "broken_idat": "invalid X11 PNG",
+    "tiny_png": "foreign X11 PNG dimensions",
+    "title_instead_of_world": "foreign world screen content",
+    "old_gameplay_frame": "foreign world screen content",
+    "foreign_ocr": "foreign frame dimensions or OCR transcript",
+    "foreign_post_xid": "foreign screenshot or window PID",
+    "early_frame": "foreign input order",
+    "foreign_continue_end": "foreign post-Continue trace or window dimensions",
     "wrong_choice": "Continue chose an unproven slot or buffer",
     "changed_raw": "foreign fresh seal or changed raw",
 }
@@ -311,15 +413,16 @@ def strict_refusal(root: Path) -> p.JsonObject:
 
 
 def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonObject:
+    ocr = model_ocr(root)
     verdicts = {}
     for role in ROLES:
         run = root / role
         raw = model(run, stock, role)
         pins = f.seal_run(run, raw)
-        result = cli(run, stock, role, "model", *pins)
+        result = cli(run, stock, role, "model", *pins, ocr)
         p.need(result.returncode == 0 and not result.stderr, result.stderr)
         moved = run.rename(root / ("downloaded-" + role))
-        repeat = cli(moved, stock, role, "model", *pins)
+        repeat = cli(moved, stock, role, "model", *pins, ocr)
         p.need(
             (repeat.returncode, repeat.stdout, repeat.stderr) == (0, result.stdout, ""),
             "external archive relocation changed the verdict",
@@ -348,7 +451,7 @@ def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonOb
             }
             p.write(
                 authority / "seal.json",
-                {"scope": "d204-fresh-seal-v1", "intent": intent, "files": members},
+                {"scope": f.SEAL_SCOPE, "intent": intent, "files": members},
             )
             seal = p.digest(authority / "seal.json")
         else:
@@ -369,6 +472,7 @@ def run_models(root: Path, stock: Path, legacy: bytes | None = None) -> p.JsonOb
             "native" if name in ("model_as_native", "model_relabelled_native") else "model",
             intent,
             seal,
+            ocr,
         )
         p.need(
             result.returncode == 2

@@ -1,28 +1,81 @@
 """Observe the owned X11 window and send stock keys only at observed screen boundaries."""
 
+import io
+import json
 import re
 import subprocess
 import time
 from pathlib import Path
+
+from PIL import Image
 
 from tools.qa.compatibility.cold_continue.projection import need, sha, write
 
 LABELS = {
     "language": (("выберите язык",), ("choose language",)),
     "title": (("продолжить", "новая игра"), ("continue", "new game")),
+    "world": (("hp", "дом бабушки"), ("hp", "grandma s cottage")),
 }
+PNG_LIMIT = 4 * 1024 * 1024
+PNG_END = bytes.fromhex("0000000049454e44ae426082")
 
 
-def screen_text(raw: str, screen: str) -> bool:
+def screen_text(raw: str, screen: str, coins: int | None = None) -> bool:
     text = " ".join(re.findall(r"\w+", raw.casefold()))
-    return any(all(label in text for label in group) for group in LABELS[screen])
+    if screen == "world" and str(coins) not in text.split():
+        return False
+    return any(all(f" {label} " in f" {text} " for label in group) for group in LABELS[screen])
+
+
+def recognize(raw: bytes, screen: str) -> tuple[tuple[int, int], str]:
+    need(len(raw) <= PNG_LIMIT and raw.endswith(PNG_END), "truncated or oversized X11 PNG")
+    try:
+        with Image.open(io.BytesIO(raw), formats=["PNG"]) as png:
+            width, height = size = png.size
+            need(640 <= width <= 1280 and 360 <= height <= 720, "foreign X11 PNG dimensions")
+            png.verify()
+        with Image.open(io.BytesIO(raw), formats=["PNG"]) as png:
+            need(png.n_frames == 1, "foreign animated X11 PNG")
+            png.load()
+            if screen == "world":
+                # The stock HUD puts HP and the localized loaded location at the top.
+                image = png.crop((0, 0, width, height // 5)).convert("RGB")
+                image = image.resize((width * 2, height // 5 * 2), Image.Resampling.LANCZOS)
+                buffer = io.BytesIO()
+                image.save(buffer, format="PNG")
+                raw = buffer.getvalue()
+    except (OSError, SyntaxError, Image.DecompressionBombError) as error:
+        raise ValueError("invalid X11 PNG") from error
+    result = subprocess.run(
+        ["tesseract", "stdin", "stdout", "-l", "rus+eng", "--psm", "11"],
+        input=raw,
+        capture_output=True,
+        check=True,
+        timeout=4,
+    )
+    return size, result.stdout.decode("utf-8").strip()
+
+
+def continue_end(raw: bytes) -> bytes | None:
+    if not raw.endswith(b"\n"):
+        return None
+    line = raw.splitlines()[-1]
+    row = json.loads(line)
+    if row["phase"] != "continue-end":
+        return None
+    need(
+        row["detail"]["accepted"] is True and row["state"]["title"] is False,
+        "owned Continue did not reach the world",
+    )
+    return line
 
 
 class Operator:
-    def __init__(self, folder: Path, profile: Path) -> None:
+    def __init__(self, folder: Path, profile: Path, coins: int) -> None:
         self.folder = folder
         folder.mkdir(mode=0o700, parents=True)
         self.profile = profile
+        self.coins = coins
         self.window = ""
         self.sent: list[str] = []
         self.continue_ns: int | None = None
@@ -56,33 +109,39 @@ class Operator:
         raise ValueError("no unique owned visible X11 window")
 
     def screen(
-        self, stage: str, expected: str, child: subprocess.Popen[bytes], deadline: float
+        self,
+        stage: str,
+        expected: str,
+        child: subprocess.Popen[bytes],
+        deadline: float,
+        boundary: dict[str, int | str] | None = None,
     ) -> None:
         attempt = 0
         while attempt < 12 and child.poll() is None and time.monotonic() < deadline:
             self.owned(child)
             attempt += 1
             png = self.folder / f"{stage}-{attempt:02}.png"
+            captured = time.monotonic_ns()
             self.call("import", "-window", self.window, "-resize", "1280x720>", str(png))
-            need(
-                png.stat().st_size <= 4 * 1024 * 1024
-                and png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"),
-                "missing or oversized X11 screenshot",
-            )
-            text = self.call("tesseract", str(png), "stdout", "-l", "rus+eng", "--psm", "11")
+            with png.open("rb") as stream:
+                raw = stream.read(PNG_LIMIT + 1)
+            size, text = recognize(raw, expected)
             (self.folder / f"{stage}-{attempt:02}.txt").write_text(text + "\n")
             self.owned(child)
-            if screen_text(text, expected):
+            if screen_text(text, expected, self.coins):
                 write(
                     self.folder / f"{stage}.json",
                     {
                         "label": expected,
                         "pid": child.pid,
                         "xid": self.window,
+                        "capture_ns": captured,
                         "monotonic_ns": time.monotonic_ns(),
                         "png": png.name,
-                        "png_sha256": sha(png.read_bytes()),
-                    },
+                        "png_sha256": sha(raw),
+                        "size": list(size),
+                    }
+                    | (boundary or {}),
                 )
                 return
             time.sleep(0.20)
@@ -126,15 +185,19 @@ class Operator:
         deadline = time.monotonic() + 30
         trace = self.profile / "d2-433-events.jsonl"
         while child.poll() is None and time.monotonic() < deadline:
-            if trace.is_file() and b'"continue-end"' in trace.read_bytes()[-262144:]:
-                self.owned(child)
-                self.call(
-                    "import",
-                    "-window",
-                    self.window,
-                    "-resize",
-                    "1280x720>",
-                    str(self.folder / "after-continue.png"),
+            row = None
+            if trace.is_file():
+                with trace.open("rb") as stream:
+                    raw = stream.read(4_000_001)
+                need(len(raw) <= 4_000_000, "oversized live Continue trace")
+                row = continue_end(raw)
+            if row is not None:
+                self.screen(
+                    "after-continue",
+                    "world",
+                    child,
+                    deadline,
+                    {"continue_seen_ns": time.monotonic_ns(), "continue_sha256": sha(row)},
                 )
                 self.owned(child)
                 command = ["wmctrl", "-i", "-c", hex(int(self.window))]
@@ -143,6 +206,7 @@ class Operator:
                     {
                         "argv": command,
                         "pid": child.pid,
+                        "xid": self.window,
                         "monotonic_ns": time.monotonic_ns(),
                     },
                 )

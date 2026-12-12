@@ -15,7 +15,13 @@ from pathlib import Path
 
 from tools.qa.compatibility.cold_continue import projection as p
 from tools.qa.compatibility.cold_continue import semantics as sem
-from tools.qa.compatibility.cold_continue.operator_x11 import Operator, screen_text
+from tools.qa.compatibility.cold_continue.operator_x11 import (
+    PNG_LIMIT,
+    Operator,
+    continue_end,
+    recognize,
+    screen_text,
+)
 
 SLOT, BACKUP, CFG, TRACE = sem.SLOT, sem.BACKUP, "farm-settings.cfg", sem.TRACE
 PROFILE = "tools/qa/world/rollback/profile.gd"
@@ -34,6 +40,8 @@ XDG = (
 LOGS = ("stdout.log", "stderr.log", "engine.log")
 MARKS = ("before-one", "after-one", "pre-enter")
 SCREENS = dict(zip(MARKS, ("language", "title", "title"), strict=True))
+POST_SCREEN = "after-continue"
+SCOPE, SEAL_SCOPE = "d204-fresh-v2", "d204-fresh-seal-v2"
 BANNER = b"Godot Engine v4.7.1.stable.official.a13da4feb"
 ERROR = re.compile(rb"SCRIPT ERROR:|ERROR:|Parse Error|Compile Error")
 FIXTURE = "tests/fixtures/saves/v1-core.json"
@@ -319,9 +327,11 @@ def inventory(evidence: Path, raw: dict[str, bytes]) -> dict[str, str]:
     if BACKUP in raw:
         static.add("raw/d2-433-read-02.json")
     static |= {f"marks/{stage}.{ext}" for stage in MARKS for ext in ("cfg", "json")}
-    static |= {f"x11/{key}.json" for key in (*MARKS, "key-1", "key-Return", "close")}
-    static |= {"x11/after-continue.png", "seed/installed.json", "post.json"}
-    dynamic = re.compile(r"x11/(?:before-one|after-one|pre-enter)-(?:0[1-9]|1[0-2])\.(?:png|txt)")
+    static |= {f"x11/{key}.json" for key in (*MARKS, POST_SCREEN, "key-1", "key-Return", "close")}
+    static |= {"seed/installed.json", "post.json"}
+    dynamic = re.compile(
+        rf"x11/(?:{'|'.join((*MARKS, POST_SCREEN))})-(?:0[1-9]|1[0-2])\.(?:png|txt)"
+    )
     found = {}
     for path in sorted(evidence.rglob("*")):
         rel = path.relative_to(evidence).as_posix()
@@ -336,6 +346,37 @@ def inventory(evidence: Path, raw: dict[str, bytes]) -> dict[str, str]:
         found[rel] = p.sha(get(path))
     p.need(static <= found.keys(), "missing evidence file")
     return found
+
+
+def verify_screen(
+    evidence: Path, stage: str, pid: int, xid: str, coins: int | None = None
+) -> p.JsonObject:
+    folder = evidence / "x11"
+    hit: p.JsonObject = sem.parse(get(folder / f"{stage}.json"))
+    label = "world" if stage == POST_SCREEN else SCREENS[stage]
+    fields = {"pid", "xid", "label", "capture_ns", "monotonic_ns", "png", "png_sha256", "size"}
+    if stage == POST_SCREEN:
+        fields |= {"continue_seen_ns", "continue_sha256"}
+    p.need(
+        set(hit) == fields
+        and hit["pid"] == pid
+        and hit["label"] == label
+        and re.fullmatch(r"[1-9][0-9]*", hit["xid"])
+        and xid in ("", hit["xid"])
+        and re.fullmatch(stage + r"-(?:0[1-9]|1[0-2])\.png", hit["png"])
+        and 0 < hit["capture_ns"] < hit["monotonic_ns"],
+        "foreign screenshot or window PID",
+    )
+    png = folder / hit["png"]
+    raw = get(png, PNG_LIMIT)
+    p.need(p.sha(raw) == hit["png_sha256"], "foreign screenshot SHA")
+    size, text = recognize(raw, label)
+    p.need(
+        list(size) == hit["size"] and get(png.with_suffix(".txt")) == (text + "\n").encode(),
+        "foreign frame dimensions or OCR transcript",
+    )
+    p.need(screen_text(text, label, coins), f"foreign {label} screen content")
+    return hit
 
 
 def verify(
@@ -374,7 +415,7 @@ def verify(
             "evidence",
         }
         and (intent["scope"], intent["source"], intent["role"], intent["mode"])
-        == ("d204-fresh-v1", SOURCE, role, mode)
+        == (SCOPE, SOURCE, role, mode)
         and re.fullmatch("[a-f0-9]{32}", intent["nonce"])
         and str(uuid.UUID(intent["boot"])) == intent["boot"]
         and re.fullmatch(r":[0-9]+(?:\.[0-9]+)?", intent["display"])
@@ -399,7 +440,7 @@ def verify(
     current = inventory(evidence, raw)
     # The caller supplies these pins externally. A producer-generated file is not its own trust root.
     p.need(
-        seal == {"scope": "d204-fresh-seal-v1", "intent": intent_sha, "files": current},
+        seal == {"scope": SEAL_SCOPE, "intent": intent_sha, "files": current},
         "foreign fresh seal or changed raw",
     )
     phases = {}
@@ -440,34 +481,20 @@ def verify(
             f"foreign installed or post-wait {name}",
         )
     stamps = []
+    frames = []
     xid = ""
     for stage in MARKS:
-        hit = sem.parse(get(evidence / "x11" / f"{stage}.json"))
+        hit = verify_screen(evidence, stage, window["pid"], xid)
         mark = sem.parse(get(evidence / "marks" / f"{stage}.json"))
         p.need(
             mark == {"pid": window["pid"], "monotonic_ns": mark["monotonic_ns"]}
             and get(evidence / "marks" / f"{stage}.cfg") == SETTINGS,
             "foreign settings milestone",
         )
-        p.need(
-            hit["pid"] == window["pid"]
-            and hit["label"] == SCREENS[stage]
-            and re.fullmatch(r"[0-9]+", hit["xid"])
-            and xid in ("", hit["xid"])
-            and re.fullmatch(stage + r"-(?:0[1-9]|1[0-2])\.png", hit["png"]),
-            "foreign screenshot or window PID",
-        )
         xid = hit["xid"]
-        png = evidence / "x11" / hit["png"]
-        png_bytes = get(png)
-        p.need(
-            png_bytes.startswith(b"\x89PNG\r\n\x1a\n")
-            and p.sha(png_bytes) == hit["png_sha256"]
-            and screen_text(get(png.with_suffix(".txt")).decode(), SCREENS[stage])
-            and hit["monotonic_ns"] <= mark["monotonic_ns"],
-            "foreign screen content",
-        )
+        p.need(hit["monotonic_ns"] < mark["monotonic_ns"], "foreign screen milestone time")
         stamps.append(mark["monotonic_ns"])
+        frames.append(hit)
     key_stamps = []
     for key in ("1", "Return"):
         pressed = sem.parse(get(evidence / "x11" / f"key-{key}.json"))
@@ -482,15 +509,24 @@ def verify(
             "foreign key delivery",
         )
         key_stamps.append(pressed["monotonic_ns"])
+    frame = verify_screen(
+        evidence, POST_SCREEN, window["pid"], xid, expected["snapshot_projection"]["coins"]
+    )
+    terminal = evidence / "raw"
+    trace = get(terminal / TRACE)
+    end = continue_end(trace)
     p.need(
-        get(evidence / "x11/after-continue.png").startswith(b"\x89PNG\r\n\x1a\n"),
-        "missing post-Continue screenshot",
+        end is not None
+        and p.sha(end) == frame["continue_sha256"]
+        and all(hit["size"] == frame["size"] for hit in frames),
+        "foreign post-Continue trace or window dimensions",
     )
     close = sem.parse(get(evidence / "x11/close.json"))
     p.need(
         close
         == {
             "pid": window["pid"],
+            "xid": xid,
             "monotonic_ns": close["monotonic_ns"],
             "argv": ["wmctrl", "-i", "-c", hex(int(xid))],
         },
@@ -498,17 +534,22 @@ def verify(
     )
     p.need(
         window["begin_ns"]
+        < frames[0]["capture_ns"]
         < stamps[0]
         < key_stamps[0]
+        < frames[1]["capture_ns"]
         < stamps[1]
+        < frames[2]["capture_ns"]
         < stamps[2]
         < key_stamps[1]
+        < frame["continue_seen_ns"]
+        < frame["capture_ns"]
+        < frame["monotonic_ns"]
         < close["monotonic_ns"]
         < window["end_ns"],
         "foreign input order",
     )
-    terminal = evidence / "raw"
-    origin = sem.parse(get(terminal / TRACE).splitlines()[0])["detail"]
+    origin = sem.parse(trace.splitlines()[0])["detail"]
     p.need(
         origin["pid"] == window["pid"]
         and origin["profile"] == profile.name
@@ -525,12 +566,13 @@ def verify(
         expected,
     )
     return {
-        "scope": "d204-fresh-v1",
+        "scope": SCOPE,
         "native": mode == "native",
         "role": role,
         "source": SOURCE,
         "intent_sha256": intent_sha,
         "seal_sha256": seal_sha,
+        "rendered_world": frame,
         "result": state,
     }
 
@@ -539,7 +581,7 @@ def seal_run(run: Path, raw: dict[str, bytes]) -> tuple[str, str]:
     authority = run / "authority"
     intent_sha = p.digest(authority / "intent.json")
     seal = {
-        "scope": "d204-fresh-seal-v1",
+        "scope": SEAL_SCOPE,
         "intent": intent_sha,
         "files": inventory(run / "evidence", raw),
     }
@@ -558,9 +600,9 @@ def capture(runtime: Path, engine: Path, role: str, run: Path, stock: Path) -> N
     run = run.resolve()
     evidence = run / "evidence"
     evidence.mkdir(mode=0o700, parents=True)
-    raw, _ = inputs(stock, role)
+    raw, projection = inputs(stock, role)
     intent = {
-        "scope": "d204-fresh-v1",
+        "scope": SCOPE,
         "source": SOURCE,
         "role": role,
         "mode": "native",
@@ -617,7 +659,7 @@ def capture(runtime: Path, engine: Path, role: str, run: Path, stock: Path) -> N
             evidence / "seed/installed.json",
             {"pid": probe["pid"], "profile": str(profile), "ns": time.monotonic_ns()},
         )
-        operator = Operator(evidence / "x11", profile)
+        operator = Operator(evidence / "x11", profile, projection["snapshot_projection"]["coins"])
 
         def drive(child: subprocess.Popen[bytes], proc: p.JsonObject) -> None:
             for step in MARKS:
@@ -686,7 +728,14 @@ def main() -> None:
             options.intent_sha,
             options.seal_sha,
         )
-    except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        IndexError,
+        subprocess.SubprocessError,
+    ) as error:
         cli.exit(2, f"D2-04 fresh: {error}\n")
     print(encode(verdict).decode(), end="")
 
