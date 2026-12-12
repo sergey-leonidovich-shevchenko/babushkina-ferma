@@ -1,0 +1,176 @@
+{
+  "base_tree": "7f58b5e11f87ddc793e8677765c3ce8826431fda",
+  "directories": 4090,
+  "elf_sha256": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+  "git_inventory": {
+    "listed_paths": 30772,
+    "sha256": "3a5fdb928725c6b1dd851f1a9a56856bf621c7fe8648280c00b3946f78233759"
+  },
+  "head": "4b6ce2a66a7df08c136748b17408c5675783409d",
+  "import": {
+    "argv": [
+      "@elf",
+      "--headless",
+      "--path",
+      "@project",
+      "--log-file",
+      "runtime-import.log",
+      "--editor",
+      "--import",
+      "--quit"
+    ],
+    "timeout": 180
+  },
+  "projection_sha256": {
+    "docs/reports/refactor-07/baseline/legacy-sources.json": "a2752855a096fbe144b23a173bc15f1ab53f9da704a37b45ee2fcde510cf16df",
+    "main.tscn": "c212afbbdfb283b84a36a5b7c7675da9824d32aa79f2059356526a6f398f1086",
+    "project.godot": "14d4ed7200862f337dacd64e89560459b2a98ab24e9386cae6358bf9369ce015",
+    "scripts/game_core.gd": "0aa10741beae916d41e7cbd4679aba6ceb7123e058b47b48d549557ea4879922",
+    "scripts/systems/atomic_json_store.gd": "5f1656a31e204b6f6193b50b355f9c54a73b657926e07f7dd408ad5d1be19895",
+    "scripts/systems/menu_system.gd": "7fa44a7e8fbf831a0b045f0a209cdcc719106a22b7dbfc7650d7b9b1c37a4b0d",
+    "scripts/systems/save_system.gd": "347bfdef38e7d1ef827607f8a610441b74743e3ac9dc3eb12829d1be725e1789",
+    "tools/__init__.py": "252c9a2caa3c572ad7485fec22f3bc4089d840df37bfa39eac91b0f408915808",
+    "tools/common/__init__.py": "ad275bf238234f8de8900fdf500cd557ad6f536be4ba1020136107523b52ec01",
+    "tools/common/git.py": "4387c77bad0fb536b9391e05b2a8aa31c3701fcb2385f14f320d256ed202e6c8",
+    "tools/qa/fair_save/load_observer.gd": "286e6300a23e3ec6726348881d3299703d22a7eb21897ad14c186456a8907309",
+    "tools/qa/world/rollback/profile.gd": "59000799364f1da458cb02b0e33b444cc3bea32349a5fdd4811e2b4b182d5123",
+    "tools/quality/__init__.py": "f24e743c9785ac1fab68675e81942ed5e800df17a488c3f88ae6180e6a4cd10b",
+    "tools/quality/godot.py": "17765e04589b37c863dfcab5125c56471356a2468a397057cae92ac230459e35",
+    "tools/quality/process.py": "11740d098f709b5a2dd8d924aca39e28efa49457b60a613fcc0d2dfe371715ef",
+    "tools/quality/selection.py": "1371d8559ad232e315ee29b163d94029aea629b0bb29f651347125ab74f7f206"
+  },
+  "quality": [
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-import.log",
+        "--editor",
+        "--quit"
+      ],
+      "timeout": 180
+    },
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-check.log",
+        "--check-only",
+        "--script",
+        "res://scripts/game_core.gd"
+      ],
+      "timeout": 90
+    },
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-check.log",
+        "--check-only",
+        "--script",
+        "res://scripts/systems/atomic_json_store.gd"
+      ],
+      "timeout": 90
+    },
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-check.log",
+        "--check-only",
+        "--script",
+        "res://scripts/systems/menu_system.gd"
+      ],
+      "timeout": 90
+    },
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-check.log",
+        "--check-only",
+        "--script",
+        "res://scripts/systems/save_system.gd"
+      ],
+      "timeout": 90
+    },
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-check.log",
+        "--check-only",
+        "--script",
+        "res://tools/qa/fair_save/load_observer.gd"
+      ],
+      "timeout": 90
+    },
+    {
+      "argv": [
+        "@elf",
+        "--headless",
+        "--path",
+        "@project",
+        "--log-file",
+        "quality-check.log",
+        "--check-only",
+        "--script",
+        "res://tools/qa/world/rollback/profile.gd"
+      ],
+      "timeout": 90
+    }
+  ],
+  "quality_legacy_dependencies": {
+    "scripts/systems/atomic_json_store.gd": "f0ad6faad3a8d94b64b594c24b2fcb5238d5faadb77973d3da6ff3b76ed2ce74",
+    "scripts/systems/menu_system.gd": "2aee097f06fd726744790f4e74fde7197c8721451e01582e009a423babcc354d",
+    "scripts/systems/save_system.gd": "1fa54fd78cbfcba2188d22b78f05c0270808069b2223237145a116e061d86e10"
+  },
+  "quality_mirror": [
+    "main.tscn",
+    "project.godot",
+    "scripts/game_core.gd",
+    "scripts/systems/atomic_json_store.gd",
+    "scripts/systems/menu_system.gd",
+    "scripts/systems/save_system.gd",
+    "tools/qa/fair_save/load_observer.gd",
+    "tools/qa/world/rollback/profile.gd"
+  ],
+  "quality_override_sha256": "1d3e28fb82692693945917cea557bb583703ef51ae9e9d9f839f8b75f883b424",
+  "space": {
+    "estimated_free_before_runtime": 10717134848,
+    "import_reserve": 1073741824,
+    "metadata_planning_reserve": 571179008,
+    "native_measured": false,
+    "quality_import_separate_phase": true,
+    "quality_project_and_target_blob_bytes": 98125,
+    "quality_total_project_bytes_before_import": 98571,
+    "role_evidence_and_import_and_window_profiles_reserve": 671088640
+  },
+  "targets": [
+    "scripts/game_core.gd",
+    "scripts/systems/atomic_json_store.gd",
+    "scripts/systems/menu_system.gd",
+    "scripts/systems/save_system.gd",
+    "tools/qa/fair_save/load_observer.gd",
+    "tools/qa/world/rollback/profile.gd"
+  ],
+  "tree": "75c437554060464f91483ad665e8df5f78af4a54"
+}

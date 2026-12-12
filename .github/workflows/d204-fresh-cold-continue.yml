@@ -1,0 +1,174 @@
+name: D2-04 fresh cold Continue Linux/X11
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/d204-fresh-cold-continue.yml'
+      - 'tools/qa/compatibility/cold_continue/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cold:
+    if: >-
+      github.repository == 'sergey-leonidovich-shevchenko/babushkina-ferma' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.base.ref == 'main' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      D204_QA_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      GAME_HEAD: 4b6ce2a66a7df08c136748b17408c5675783409d
+      GAME_TREE: 7f58b5e11f87ddc793e8677765c3ce8826431fda
+      ELF_SHA: 32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.D204_QA_HEAD }}
+          persist-credentials: false
+          sparse-checkout: |
+            /tools/__init__.py
+            /tools/qa/__init__.py
+            /tools/qa/compatibility/__init__.py
+            /tools/qa/compatibility/cold_continue/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Prepare exact public inputs and stock Linux engine
+        shell: bash
+        run: |
+          umask 077
+          work="$RUNNER_TEMP/d204-work"
+          setup="$RUNNER_TEMP/d204-results/setup"
+          mkdir -p "$work" "$setup"
+          test "$(git rev-parse HEAD)" = "$D204_QA_HEAD"
+          printf '%s\n' "$D204_QA_HEAD" > "$setup/qa-head.txt"
+          df -B1 "$work" > "$setup/entry-df.txt"
+          sudo apt-get update > "$setup/apt.log" 2>&1
+          sudo apt-get install --no-install-recommends -y \
+            xvfb xauth openbox xdotool wmctrl imagemagick \
+            tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng \
+            libgl1-mesa-dri libglx-mesa0 fonts-liberation fonts-noto-cjk unzip >> "$setup/apt.log" 2>&1
+          {
+            if ! tesseract_bin="$(command -v tesseract)" || [[ ! -x "$tesseract_bin" ]]; then
+              printf '%s\n' 'Tesseract executable is unavailable' >&2
+              exit 1
+            fi
+            printf 'Tesseract executable: %s\n' "$tesseract_bin"
+            "$tesseract_bin" --version
+            languages="$("$tesseract_bin" --list-langs)"
+            printf '%s\n' "$languages"
+            for language in rus eng; do
+              if ! grep -Fxq -- "$language" <<< "$languages"; then
+                printf 'Missing Tesseract language: %s\n' "$language" >&2
+                exit 1
+              fi
+            done
+          } > "$setup/tesseract.log" 2>&1
+          python3.11 -m pip install --only-binary=:all: Pillow==11.3.0 > "$setup/pillow.log" 2>&1
+          zip="$work/godot.zip"
+          curl -fsSL -o "$zip" https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$zip" | sha256sum -c - > "$setup/engine-archive.txt"
+          unzip -q "$zip" -d "$work"
+          rm -- "$zip"
+          engine="$work/Godot_v4.7.1-stable_linux.x86_64"
+          printf '%s  %s\n' "$ELF_SHA" "$engine" | sha256sum -c - > "$setup/elf.txt"
+          chmod 700 "$engine"
+          git init --bare -q "$work/stock.git"
+          git -C "$work/stock.git" fetch --depth=1 --no-tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GAME_HEAD" > "$setup/git-fetch.log" 2>&1
+          test "$(git -C "$work/stock.git" rev-parse 'FETCH_HEAD^{commit}')" = "$GAME_HEAD"
+          test "$(git -C "$work/stock.git" rev-parse 'FETCH_HEAD^{tree}')" = "$GAME_TREE"
+          df -B1 "$work" > "$setup/after-fetch-df.txt"
+          printf 'D204_ENGINE=%s\n' "$engine" >> "$GITHUB_ENV"
+          cd -- "$GITHUB_WORKSPACE"
+          python3.11 -B -m tools.qa.compatibility.cold_continue.runner prepare --stock "$work/stock.git" --work "$work" --out "$setup" --engine "$engine" > "$setup/prepare.log" 2>&1
+      - name: Stock Quality import and six checks
+        shell: bash
+        run: |
+          work="$RUNNER_TEMP/d204-work"
+          out="$RUNNER_TEMP/d204-results/quality"
+          mkdir -p "$out"
+          cd -- "$GITHUB_WORKSPACE"
+          python3.11 -B -m tools.qa.compatibility.cold_continue.runner quality --work "$work" --out "$out" --engine "$D204_ENGINE" > "$out/launcher.log" 2>&1
+      - name: Two sequential fresh profiles
+        shell: bash
+        run: |
+          umask 077
+          work="$RUNNER_TEMP/d204-work"
+          root="$RUNNER_TEMP/d204-results"
+          result=0
+          for role in legacy_core invalid_primary_with_backup; do
+            out="$root/$role"
+            mkdir -p "$out"
+            code=0
+            xvfb-run -a -s '-screen 0 1280x720x24' bash -eu -c '
+              openbox --sm-disable > "$3/wm.log" 2>&1 &
+              wm=$!
+              trap "kill $wm 2>/dev/null || true; wait $wm 2>/dev/null || true" EXIT
+              cd -- "$GITHUB_WORKSPACE"
+              python3.11 -B -m tools.qa.compatibility.cold_continue.runner "$1" --stock "$2/stock.git" --work "$2" --out "$3" --engine "$D204_ENGINE"
+            ' d204 "$role" "$work" "$out" > "$out/launcher.log" 2>&1 || code=$?
+            printf '%s %s\n' "$role" "$code" >> "$root/role-exits.txt"
+            if [[ "$code" != 0 || ! -s "$out/capture/readback.json" ]]; then result=1; fi
+            for pin in intent seal; do
+              file="$out/capture/authority/$pin.sha256"
+              if [[ -f "$file" ]]; then
+                read -r digest < "$file"
+                [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+                printf '%s %s %s\n' "$role" "$pin" "$digest"
+              fi
+            done
+          done
+          exit "$result"
+      - name: Keep only listed QA outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: d204-fresh-linux-evidence
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/d204-results/setup/*.log
+            ${{ runner.temp }}/d204-results/setup/*.txt
+            ${{ runner.temp }}/d204-results/setup/prepared.json
+            ${{ runner.temp }}/d204-results/quality/*.json
+            ${{ runner.temp }}/d204-results/quality/launcher.log
+            ${{ runner.temp }}/d204-results/quality/0[0-6]/*.log
+            ${{ runner.temp }}/d204-results/quality/0[0-6]/invocation.json
+            ${{ runner.temp }}/d204-results/role-exits.txt
+            ${{ runner.temp }}/d204-results/*/before-role.space.json
+            ${{ runner.temp }}/d204-results/*/before-runtime-import.space.json
+            ${{ runner.temp }}/d204-results/*/wm.log
+            ${{ runner.temp }}/d204-results/*/launcher.log
+            ${{ runner.temp }}/d204-results/*/import/*.log
+            ${{ runner.temp }}/d204-results/*/import/invocation.json
+            ${{ runner.temp }}/d204-results/*/capture/readback.json
+            ${{ runner.temp }}/d204-results/*/capture/retention.json
+            ${{ runner.temp }}/d204-results/*/capture/authority/intent.json
+            ${{ runner.temp }}/d204-results/*/capture/authority/intent.sha256
+            ${{ runner.temp }}/d204-results/*/capture/authority/seal.json
+            ${{ runner.temp }}/d204-results/*/capture/authority/seal.sha256
+            ${{ runner.temp }}/d204-results/*/capture/evidence/probe/*.log
+            ${{ runner.temp }}/d204-results/*/capture/evidence/probe/invocation.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/window/*.log
+            ${{ runner.temp }}/d204-results/*/capture/evidence/window/invocation.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/post.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/seed/farm-save.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/raw/farm-save.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/seed/farm-save.json.bak
+            ${{ runner.temp }}/d204-results/*/capture/evidence/raw/farm-save.json.bak
+            ${{ runner.temp }}/d204-results/*/capture/evidence/seed/farm-settings.cfg
+            ${{ runner.temp }}/d204-results/*/capture/evidence/raw/farm-settings.cfg
+            ${{ runner.temp }}/d204-results/*/capture/evidence/seed/installed.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/raw/d2-433-events.jsonl
+            ${{ runner.temp }}/d204-results/*/capture/evidence/raw/d2-433-read-0[12].json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/marks/*.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/marks/*.cfg
+            ${{ runner.temp }}/d204-results/*/capture/evidence/x11/*.json
+            ${{ runner.temp }}/d204-results/*/capture/evidence/x11/*.png
+            ${{ runner.temp }}/d204-results/*/capture/evidence/x11/*.txt
