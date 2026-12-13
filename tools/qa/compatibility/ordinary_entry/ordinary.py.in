@@ -1,0 +1,951 @@
+"""One bounded stock X11 New Game route and an offline reader for its evidence."""
+
+import argparse
+import hashlib
+import io
+import json
+import math
+import os
+import re
+import secrets
+import stat
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+ROLE = "ordinary-new-game"
+SCOPE = "vrelease004-ordinary-x11-v3"
+ORDER = ("language", "title", "hero", "day-one", "door", "inside", "outside")
+KEYS = ("1", "Return", "Return", "walk", "e", "e")
+DOOR = (360, 552)
+APPROACH = (360, 604)
+EXIT = (576, 545)
+HOME = "cottage_interior"
+OUTDOOR = "overworld"
+LOGS = ("engine.log", "stdout.log", "stderr.log")
+ERROR = re.compile(rb"SCRIPT ERROR:|ERROR:|Parse Error|Compile Error")
+HEX = re.compile(r"[0-9a-f]{32}\Z")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+RENDER_LIMIT = 64
+RENDER_WINDOW_US = 2_000_000
+FRAME_STATE = (
+    "game",
+    "viewport",
+    "location",
+    "player",
+    "camera",
+    "day",
+    "context",
+    "first_control",
+    "movement_count",
+    "movement_events",
+    "door_input_count",
+    "door_input",
+)
+XDG = (
+    "HOME",
+    "XDG_DATA_HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_CACHE_HOME",
+    "XDG_STATE_HOME",
+    "XDG_RUNTIME_DIR",
+)
+PNG_LIMIT = 4 * 1024 * 1024
+PNG_END = bytes.fromhex("0000000049454e44ae426082")
+ELF = "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde"
+
+
+def need(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def json_bytes(data):
+    return (
+        json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    ).encode()
+
+
+def hash_file(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def json_read(path):
+    def unique(pairs):
+        result = dict(pairs)
+        need(len(result) == len(pairs), "duplicate JSON key")
+        return result
+
+    return json.loads(read_bytes(path), object_pairs_hook=unique)
+
+
+def read_bytes(path, limit=8 * 1024 * 1024):
+    need(path.is_file() and path == path.resolve(), "missing or redirected evidence")
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    need(len(data) <= limit, "oversized evidence")
+    return data
+
+
+def write(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+
+
+def now():
+    return time.monotonic_ns()
+
+
+def plan():
+    return json_read(ROOT / "plan.json")
+
+
+def spec_for(runtime, engine, original, nonce, display):
+    home = Path(original) / "identity"
+    environment = {key: str(home / key.lower()) for key in XDG}
+    environment |= {
+        "DISPLAY": display,
+        "LIBGL_ALWAYS_SOFTWARE": "1",
+        "QA_ORDINARY_ENTRY_MAILBOX": str(Path(original) / "mailbox"),
+        "QA_ORDINARY_ENTRY_NONCE": nonce,
+    }
+    profile = Path(environment["XDG_DATA_HOME"]) / f"Codex-VRELEASE-004-Ordinary-{nonce}"
+    argv = [
+        engine,
+        "--path",
+        runtime,
+        "--log-file",
+        str(Path(original) / "evidence/engine.log"),
+        "--display-driver",
+        "x11",
+        "--rendering-method",
+        "gl_compatibility",
+        "--audio-driver",
+        "Dummy",
+    ]
+    return {"argv": argv, "cwd": runtime, "env": environment}, profile
+
+
+def vector2(point):
+    return (
+        isinstance(point, list)
+        and len(point) == 2
+        and all(type(value) in (int, float) and math.isfinite(value) for value in point)
+    )
+
+
+def near(point, target, radius):
+    return vector2(point) and math.dist(point, target) <= radius
+
+
+def at_stage(stage, row):
+    if row["primary"] is not False or row["backup"] is not False or row["day"] != 1:
+        return False
+    if stage in ("language", "title", "hero", "day-one") and (
+        type(row["movement_count"]) is not int
+        or type(row["door_input_count"]) is not int
+        or (row["movement_count"], row["door_input_count"], row["movement_events"], row["door_input"])
+        != (0, 0, [], {})
+    ):
+        return False
+    screen = (row["language"], row["title"], row["creation"], row["created"], row["ready"])
+    first_control = row["first_control"]
+    if not row["ready"] and first_control != {}:
+        return False
+    if stage == "language":
+        return screen == (True, True, False, False, False)
+    if stage == "title":
+        return screen == (False, True, False, False, False) and row["selection"] == 1
+    if stage == "hero":
+        return screen == (False, False, True, False, False)
+    if (
+        screen != (False, False, False, True, True)
+        or first_control["day"] != 1
+        or first_control["location"] != OUTDOOR
+        or not near(first_control["player"], (432, 672), 1)
+        or not 0 < first_control["frame"] <= row["frame"]
+        or not 0 < first_control["draw_callback"] <= row["draw_callback"]
+        or not 0 <= first_control["physics_frame"] <= row["physics_frame"]
+        or not 0 < first_control["ticks_us"] <= row["ticks_us"]
+        or first_control["movement_count"] != 0
+        or first_control["door_input_count"] != 0
+    ):
+        return False
+    if stage == "day-one":
+        return row["location"] == OUTDOOR and near(row["player"], (432, 672), 1)
+    if stage == "door":
+        return (
+            row["location"] == OUTDOOR
+            and row["context"] == "building:cottage"
+            and near(row["player"], APPROACH, 10)
+            and 38 < math.dist(row["player"], DOOR) < 72
+        )
+    if stage == "inside":
+        return (
+            row["location"] == HOME
+            and row["context"] == "interior_exit"
+            and near(row["player"], (576, 500), 9)
+            and 38 < math.dist(row["player"], EXIT) < 72
+        )
+    return stage == "outside" and row["location"] == OUTDOOR and near(row["player"], (360, 648), 12)
+
+
+def pixels(path):
+    raw = read_bytes(path, PNG_LIMIT)
+    need(raw.endswith(PNG_END), "incomplete PNG")
+    with Image.open(io.BytesIO(raw), formats=["PNG"]) as image:
+        size = list(image.size)
+        need(640 <= size[0] <= 1280 and 360 <= size[1] <= 720, "foreign X11 frame size")
+        image.verify()
+    with Image.open(io.BytesIO(raw), formats=["PNG"]) as image:
+        need(image.n_frames == 1, "animated X11 frame")
+        image.load()
+        decoded = image.convert("RGBA")
+        need(decoded.getcolors(maxcolors=16) is None, "blank or low-detail X11 frame")
+        need(decoded.getchannel("A").getextrema() == (255, 255), "non-opaque X11 frame")
+        rgb = hashlib.sha256(decoded.convert("RGB").tobytes()).hexdigest()
+    return hashlib.sha256(raw).hexdigest(), size, rgb
+
+
+def valid_state(row):
+    need(vector2(row["camera"]), "invalid finite Vector2 camera")
+    need(vector2(row["player"]), "invalid finite Vector2 player")
+    need(
+        all(
+            type(row[key]) is int and row[key] >= 0
+            for key in (
+                "frame",
+                "physics_frame",
+                "ticks_us",
+                "movement_count",
+                "door_input_count",
+                "draw_callback",
+            )
+        )
+        and row["draw_callback"] > 0,
+        "invalid witness counters",
+    )
+
+
+def render_match(stage, before, after, size, rgb):
+    a, b = before["state"], after["state"]
+    batch = b["render_batch"]
+    need(batch["request"] == before["request"], "foreign viewport batch request")
+    rows = batch["frames"]
+    need(1 <= len(rows) <= RENDER_LIMIT, "empty or unbounded viewport batch")
+    for row, ack in ((rows[0], a), (rows[-1], b)):
+        state = {key: value for key, value in ack.items() if key not in ("request", "render_batch")}
+        need(row["state"] == state, "viewport draw differs from arm/finish witness")
+    callback = a["draw_callback"]
+    need(len(rows) == b["draw_callback"] - callback + 1, "missing viewport callback record")
+    frame, physics, ticks = a["frame"], a["physics_frame"], a["ticks_us"] - 1
+    matched, matching_callbacks = [], []
+    for expected, row in enumerate(rows, start=callback):
+        state = row["state"]
+        valid_state(state)
+        need(state["draw_callback"] == expected, "nonconsecutive viewport callback record")
+        need(
+            (state["pid"], state["nonce"], state["user_path"])
+            == (a["pid"], a["nonce"], a["user_path"])
+            and all(state[key] == a[key] for key in FRAME_STATE)
+            and at_stage(stage, state),
+            "viewport draw has foreign owner or state",
+        )
+        need(
+            frame <= state["frame"] <= b["frame"]
+            and physics <= state["physics_frame"] <= b["physics_frame"]
+            and ticks < state["ticks_us"] <= min(b["ticks_us"], a["ticks_us"] + RENDER_WINDOW_US),
+            "viewport draw outside the capture interval",
+        )
+        frame, physics, ticks = state["frame"], state["physics_frame"], state["ticks_us"]
+        need(
+            row["size"] == size and SHA256.fullmatch(row["rgb_sha256"]),
+            "unreadable viewport RGB or changed size",
+        )
+        if row["rgb_sha256"] == rgb:
+            matched.append(frame)
+            matching_callbacks.append(state["draw_callback"])
+    need(matched, "X11 pixels have no matching viewport draw")
+    return matched, matching_callbacks
+
+
+def walk_key(point):
+    x, y = point
+    if abs(x - APPROACH[0]) > 5:
+        return "Left" if x > APPROACH[0] else "Right"
+    need(y > APPROACH[1], "no manual door context along bounded approach")
+    return "Up"
+
+
+def pulse_argv(operation, key):
+    return ["xdotool", operation, "--clearmodifiers", key]
+
+
+def verify_walk(action, left, right, tokens):
+    pulses = action["pulses"]
+    need(1 <= len(pulses) <= 80, "unbounded movement")
+    start, end = left["after"]["state"], right["before"]["state"]
+    need(
+        start["movement_count"] == start["door_input_count"] == 0,
+        "unexpected input before day-one walk",
+    )
+    owner = (start["pid"], start["nonce"], start["user_path"], start["game"], start["viewport"])
+    previous = None
+    first_step = None
+
+    def boundary(ack):
+        row = ack["state"]
+        valid_state(row)
+        token = ack["request"]
+        need(
+            HEX.fullmatch(token) and token not in tokens and row["request"] == token,
+            "stale movement witness request",
+        )
+        tokens.add(token)
+        need(
+            (row["pid"], row["nonce"], row["user_path"], row["game"], row["viewport"]) == owner
+            and row["day"] == 1
+            and row["location"] == OUTDOOR
+            and row["ready"] is True
+            and row["first_control"] == start["first_control"]
+            and row["door_input_count"] == 0
+            and row["door_input"] == {}
+            and start["physics_frame"] <= row["physics_frame"] <= end["physics_frame"]
+            and start["draw_callback"] < row["draw_callback"] < end["draw_callback"]
+            and row["primary"] is False
+            and row["backup"] is False
+            and 38 < math.dist(row["player"], DOOR),
+            "foreign movement state, counters or automatic door radius",
+        )
+        return row
+
+    for index, pulse in enumerate(pulses):
+        need(isinstance(pulse, dict), "missing X11 pulse receipts")
+        before, after = pulse["before"], pulse["after"]
+        if previous is None:
+            a = boundary(before)
+            need(
+                a["player"] == start["player"]
+                and a["movement_count"] == start["movement_count"]
+                and a["movement_events"] == start["movement_events"]
+                and start["frame"] < a["frame"]
+                and start["ticks_us"] < a["ticks_us"],
+                "movement lacks its day-one anchor",
+            )
+        else:
+            need(before == previous, "broken movement position chain")
+            a = before["state"]
+        b = boundary(after)
+        key = pulse["key"]
+        need(key == walk_key(a["player"]), "wrong X11 movement direction")
+        down, up = pulse["keydown"], pulse["keyup"]
+        for label, command in (("keydown", down), ("keyup", up)):
+            need(
+                command["argv"] == pulse_argv(label, key)
+                and command["exit"] == 0
+                and (command["pid"], command["xid"]) == (action["pid"], action["xid"]),
+                "foreign X11 pulse command",
+            )
+        need(
+            action["begin_ns"]
+            < before["seen_ns"]
+            < down["begin_ns"]
+            < down["end_ns"]
+            < up["begin_ns"]
+            < up["end_ns"]
+            < after["seen_ns"]
+            < action["end_ns"],
+            "broken X11 pulse clock",
+        )
+        count = a["movement_count"]
+        events = b["movement_events"]
+        need(
+            b["movement_count"] == count + 2
+            and len(events) == 2
+            and [(event["seq"], event["key"]) for event in events]
+            == [(count + 1, key), (count + 2, key)]
+            and events[0]["pressed"] is True
+            and events[1]["pressed"] is False
+            and a["ticks_us"] <= events[0]["ticks_us"] < events[1]["ticks_us"] <= b["ticks_us"]
+            and a["frame"] < b["frame"],
+            "Godot did not witness ordered X11 keydown and keyup",
+        )
+        need(a["draw_callback"] < b["draw_callback"], "movement callback order rewinds")
+        dx = b["player"][0] - a["player"][0]
+        dy = b["player"][1] - a["player"][1]
+        forward = {"Left": -dx, "Right": dx, "Up": -dy}[key]
+        physics_delta = b["physics_frame"] - a["physics_frame"]
+        need(
+            physics_delta >= 0
+            and forward >= -0.01
+            and math.hypot(dx, dy) <= 210.0 * physics_delta / 60.0 + 0.01,
+            "movement is inconsistent with the input and stock physics",
+        )
+        if first_step is None and forward > 0.01:
+            first_step = {
+                "pulse": index + 1,
+                "key": key,
+                "before": a["player"],
+                "after": b["player"],
+            }
+        previous = after
+    need(
+        first_step is not None
+        and at_stage("door", b)
+        and b["player"] == end["player"]
+        and b["movement_count"] == end["movement_count"]
+        and b["movement_events"] == end["movement_events"]
+        and b["frame"] < end["frame"]
+        and b["ticks_us"] < end["ticks_us"],
+        "missing observed movement or manual door endpoint",
+    )
+    return first_step
+
+
+def verify_door(left, right):
+    source, destination = left["stage"], right["stage"]
+    need((source, destination) in (("door", "inside"), ("inside", "outside")), "foreign E route")
+    a, b = left["after"]["state"], right["before"]["state"]
+    needed = 1 if source == "door" else 2
+    need(
+        a["movement_count"] == b["movement_count"] and a["movement_events"] == b["movement_events"],
+        "unexpected movement inputs during E",
+    )
+    press = b["door_input"]
+    need(
+        a["door_input_count"] == needed - 1
+        and b["door_input_count"] == needed
+        and press["key"] == "E"
+        and press["seq"] == needed
+        and all(
+            press[field] == a[field]
+            for field in ("location", "player", "context", "day", "movement_count")
+        ),
+        "missing or foreign Godot E press",
+    )
+    need(
+        type(press["ticks_us"]) is int
+        and type(press["physics_frame"]) is int
+        and a["ticks_us"] <= press["ticks_us"] <= b["ticks_us"]
+        and a["physics_frame"] <= press["physics_frame"] <= b["physics_frame"]
+        and a["draw_callback"] < b["draw_callback"],
+        "Godot E press outside observed transition",
+    )
+    return press
+
+
+def files(evidence):
+    names = {p.name for p in evidence.iterdir()}
+    expected = set(LOGS) | {"graph.json"} | {stage + ".png" for stage in ORDER}
+    need(names == expected, "foreign or missing evidence file")
+    return {name: hashlib.sha256(read_bytes(evidence / name)).hexdigest() for name in sorted(names)}
+
+
+def verify(evidence, external_sha, mode):
+    seal_path = evidence.parent / "seal.json"
+    seal = json_read(seal_path)
+    need(hash_file(seal_path) == external_sha, "external seal SHA differs")
+    need(
+        seal == {"scope": SCOPE, "mode": mode, "files": files(evidence)}, "foreign sealed evidence"
+    )
+    return verify_graph(evidence, mode)
+
+
+def verify_graph(evidence, mode):
+    graph = json_read(evidence / "graph.json")
+    need(
+        (graph["scope"], graph["role"], graph["mode"], graph["source"])
+        == (SCOPE, ROLE, mode, plan()),
+        "foreign role, model or source",
+    )
+    need(graph["start_profile"] == [] and graph["end_slots"] == [], "old or written slot")
+    need(graph["exit"] == 0 and graph["start_ns"] < graph["end_ns"], "window failed")
+    nonce = graph["nonce"]
+    need(
+        HEX.fullmatch(nonce) and re.fullmatch(r":[0-9]+(?:\.[0-9]+)?", graph["display"]),
+        "foreign nonce or display",
+    )
+    for field in ("runtime", "engine", "original"):
+        path = Path(graph[field])
+        need(
+            path.is_absolute() and str(path) == graph[field] and ".." not in path.parts,
+            "foreign process path",
+        )
+    spec, profile = spec_for(
+        graph["runtime"], graph["engine"], graph["original"], nonce, graph["display"]
+    )
+    need(graph["spec"] == spec, "foreign window argv or environment")
+    proc = graph["proc"]
+    need(
+        proc
+        == {
+            "origin": "kernel-proc" if mode == "native" else "model-proc",
+            "argv": spec["argv"],
+            "cwd": spec["cwd"],
+            "env": spec["env"],
+            "elf": graph["engine"],
+            "sha256": ELF,
+            "pid": graph["pid"],
+            "ppid": graph["ppid"],
+            "ticks": proc["ticks"],
+        }
+        and min(proc["pid"], proc["ppid"], proc["ticks"]) > 0,
+        "foreign process PID, argv or ELF",
+    )
+    for name in LOGS:
+        data = read_bytes(evidence / name)
+        need(not ERROR.search(data), "strict engine error")
+        if name == "engine.log":
+            need(b"Godot Engine v4.7.1.stable.official.a13da4feb" in data, "engine banner absent")
+    marks, actions = graph["marks"], graph["inputs"]
+    need(
+        [x["stage"] for x in marks] == list(ORDER) and [x["key"] for x in actions] == list(KEYS),
+        "broken frame or input order",
+    )
+    xid = graph["xid"]
+    need(re.fullmatch(r"[1-9][0-9]*", xid), "foreign XID")
+    tokens, images = set(), set()
+    dimensions = None
+    last_frame, last_ticks, last_physics = -1, -1, -1
+    callbacks_by_game = {}
+    games = []
+    views = []
+    controls = []
+    draws = {}
+    viewport_callbacks = {}
+    for mark in marks:
+        stage = mark["stage"]
+        need((mark["pid"], mark["xid"]) == (proc["pid"], xid), "foreign frame PID/XID")
+        need(mark["argv"] == grab_argv(xid, graph["original"], stage), "foreign X11 capture argv")
+        a, b = mark["before"], mark["after"]
+        need(
+            graph["start_ns"]
+            < a["seen_ns"]
+            < mark["capture_begin_ns"]
+            < mark["capture_end_ns"]
+            < b["seen_ns"]
+            < graph["end_ns"],
+            "stale frame clock",
+        )
+        witnesses = []
+        for ack in (a, b):
+            row = ack["state"]
+            valid_state(row)
+            witnesses.append(row)
+            token = ack["request"]
+            need(
+                HEX.fullmatch(token) and token not in tokens and row["request"] == token,
+                "stale witness request",
+            )
+            tokens.add(token)
+            need(
+                (row["pid"], row["nonce"], row["user_path"]) == (proc["pid"], nonce, str(profile)),
+                "foreign witness PID, nonce or profile",
+            )
+            need(
+                row["frame"] >= last_frame
+                and row["ticks_us"] > last_ticks
+                and row["physics_frame"] >= last_physics
+                and row["draw_callback"] > callbacks_by_game.get(row["game"], 0),
+                "stale post-draw witness",
+            )
+            last_frame, last_ticks = row["frame"], row["ticks_us"]
+            last_physics = row["physics_frame"]
+            callbacks_by_game[row["game"]] = row["draw_callback"]
+            need(at_stage(stage, row), "wrong game state or old slot at " + stage)
+            if row["ready"]:
+                controls.append(row["first_control"])
+        before, after = witnesses
+        need(
+            all(before[k] == after[k] for k in FRAME_STATE),
+            "state changed around frame capture",
+        )
+        digest, size, rgb = pixels(evidence / (stage + ".png"))
+        need(digest == mark["png_sha256"] and rgb not in images, "stale or substituted PNG")
+        images.add(rgb)
+        need(dimensions in (None, size) and size == mark["size"], "window size changed")
+        dimensions = size
+        matches, callbacks = render_match(stage, a, b, size, rgb)
+        need(mark["matched_draws"] == matches, "claimed viewport draw differs from readback")
+        draws[stage] = matches
+        viewport_callbacks[stage] = callbacks
+        games.append(before["game"])
+        views.append(before["viewport"])
+    need(
+        games[0] == games[1]
+        and games[1] != games[2]
+        and len(set(games[2:])) == 1
+        and len(set(views)) == 1
+        and all(re.fullmatch(r"[1-9][0-9]*", item) for item in games + views),
+        "missing stock New Game scene reload",
+    )
+    need(
+        controls and all(control == controls[0] for control in controls),
+        "changed first control boundary",
+    )
+    hero = marks[2]["after"]["state"]
+    need(
+        controls[0]["frame"] >= hero["frame"]
+        and controls[0]["ticks_us"] > hero["ticks_us"]
+        and controls[0]["physics_frame"] >= hero["physics_frame"]
+        and controls[0]["draw_callback"] > hero["draw_callback"],
+        "first control predates the hero confirmation",
+    )
+    first_step = None
+    door_presses = []
+    for left, action, right in zip(marks[:-1], actions, marks[1:], strict=True):
+        need(
+            (action["pid"], action["xid"]) == (proc["pid"], xid)
+            and action["from"] == left["stage"],
+            "foreign input PID/XID or phase",
+        )
+        need(
+            left["after"]["seen_ns"]
+            < action["begin_ns"]
+            < action["end_ns"]
+            < right["before"]["seen_ns"],
+            "broken stock input order",
+        )
+        if action["key"] == "walk":
+            first_step = verify_walk(action, left, right, tokens)
+        else:
+            need(
+                action["argv"] == ["xdotool", "key", "--clearmodifiers", action["key"]],
+                "foreign key argv",
+            )
+            if action["key"] == "e":
+                door_presses.append(verify_door(left, right))
+    close = graph["close"]
+    need(
+        close["argv"] == ["wmctrl", "-i", "-c", hex(int(xid))]
+        and close["pid"] == proc["pid"]
+        and marks[-1]["after"]["seen_ns"] < close["ns"] < graph["end_ns"],
+        "foreign X11 close",
+    )
+    return {
+        "scope": SCOPE,
+        "native": mode == "native",
+        "role": ROLE,
+        "source": graph["source"],
+        "pid": proc["pid"],
+        "xid": xid,
+        "frames": [m["png_sha256"] for m in marks],
+        "matched_draws": draws,
+        "matched_callbacks": viewport_callbacks,
+        "movement_pulses": len(actions[3]["pulses"]),
+        "first_observed_step": first_step,
+        "door_presses": door_presses,
+        "locations": [m["after"]["state"]["location"] for m in marks[3:]],
+        "first_control": controls[0],
+        "day": 1,
+    }
+
+
+def stock_runtime(runtime):
+    source = plan()
+    command = ["/usr/bin/git", "-C", str(runtime)]
+    need(
+        subprocess.check_output(command + ["rev-parse", "HEAD"]).decode().strip() == source["head"],
+        "wrong stock HEAD",
+    )
+    need(
+        subprocess.check_output(command + ["write-tree"]).decode().strip() == source["tree"],
+        "wrong QA projection tree",
+    )
+    subprocess.run(
+        command + ["--no-optional-locks", "diff", "--quiet", "--no-ext-diff"], check=True
+    )
+    entries = subprocess.check_output(command + ["ls-files", "-v", "-z"]).split(b"\0")
+    need(
+        all(entry.startswith(b"H ") for entry in entries if entry),
+        "runtime index skips checked-in files",
+    )
+    need(
+        not subprocess.check_output(command + ["ls-files", "--others", "--exclude-standard"]),
+        "unexpected runtime file",
+    )
+
+
+def support():
+    directory = ROOT / "support"
+    for name, digest in plan()["support_files"].items():
+        need(hash_file(directory / name) == digest, "foreign exact D2-04 support bytes")
+    sys.path.insert(0, str(directory))
+    from tools.qa.compatibility.cold_continue.fresh import capture_proc
+    from tools.qa.compatibility.cold_continue.operator_x11 import Operator
+
+    return capture_proc, Operator
+
+
+def grab_argv(xid, original, stage):
+    path = Path(original) / "evidence" / (stage + ".png")
+    return ["import", "-window", xid, str(path)]
+
+
+class Driver:
+    def __init__(self, child, x11, root, pid):
+        self.child, self.x11, self.root, self.pid = child, x11, root, pid
+
+    def ack(self, deadline, action="state"):
+        token = secrets.token_hex(16)
+        mailbox = self.root / "mailbox"
+        partial = mailbox / "new"
+        write(partial, f"{token}\n{action}\n".encode())
+        partial.replace(mailbox / "request")
+        target = mailbox / (token + ".json")
+        while self.child.poll() is None and time.monotonic() < deadline:
+            if target.exists():
+                row = json_read(target)
+                (mailbox / "request").unlink()
+                target.unlink()
+                need(row["request"] == token and row["pid"] == self.pid, "foreign live witness")
+                return {"request": token, "seen_ns": now(), "state": row}
+            time.sleep(0.02)
+        raise ValueError("post-draw witness timed out")
+
+    def mark(self, stage):
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline:
+            before = self.ack(deadline)
+            if at_stage(stage, before["state"]):
+                break
+        else:
+            raise ValueError("did not reach " + stage)
+        before = self.ack(deadline, "arm")
+        valid_state(before["state"])
+        need(at_stage(stage, before["state"]), "state lost before capture")
+        self.x11.owned(self.child, deadline)
+        argv = grab_argv(self.x11.window, self.root, stage)
+        path = Path(argv[-1])
+        begin = now()
+        self.x11.call(*argv, deadline=deadline)
+        end = now()
+        self.x11.owned(self.child, deadline)
+        after = self.ack(deadline, "finish")
+        valid_state(after["state"])
+        need(at_stage(stage, after["state"]), "state lost during capture")
+        digest, size, rgb = pixels(path)
+        matches, _ = render_match(stage, before, after, size, rgb)
+        return {
+            "stage": stage,
+            "pid": self.pid,
+            "xid": self.x11.window,
+            "size": size,
+            "png_sha256": digest,
+            "matched_draws": matches,
+            "before": before,
+            "after": after,
+            "capture_begin_ns": begin,
+            "capture_end_ns": end,
+            "argv": argv,
+        }
+
+    def input(self, stage, key):
+        deadline = time.monotonic() + 30
+        self.x11.owned(self.child, deadline)
+        begin = now()
+        if key == "walk":
+            extra = {"pulses": self.walk(deadline)}
+        else:
+            argv = ["xdotool", "key", "--clearmodifiers", key]
+            self.x11.call(*argv, deadline=deadline)
+            extra = {"argv": argv}
+        self.x11.owned(self.child, deadline)
+        return {
+            "from": stage,
+            "key": key,
+            "pid": self.pid,
+            "xid": self.x11.window,
+            "begin_ns": begin,
+            "end_ns": now(),
+        } | extra
+
+    def arrow(self, operation, key, deadline):
+        argv = pulse_argv(operation, key)
+        self.x11.owned(self.child, deadline)
+        begin = now()
+        self.x11.call(*argv, deadline=deadline)
+        return {
+            "argv": argv,
+            "begin_ns": begin,
+            "end_ns": now(),
+            "exit": 0,
+            "pid": self.pid,
+            "xid": self.x11.window,
+        }
+
+    def walk(self, deadline):
+        pulses, before = [], self.ack(deadline)
+        for _ in range(80):
+            row = before["state"]
+            need(
+                row["location"] == OUTDOOR and row["day"] == 1 and row["ready"],
+                "door route left day one",
+            )
+            if at_stage("door", row):
+                return pulses
+            key = walk_key(row["player"])
+            try:
+                down = self.arrow("keydown", key, deadline)
+                time.sleep(0.028)
+            finally:
+                up = self.arrow("keyup", key, deadline)
+            after = self.ack(deadline)
+            count = row["movement_count"]
+            while after["state"]["movement_count"] < count + 2:
+                after = self.ack(deadline)
+            need(after["state"]["movement_count"] == count + 2, "unexpected Godot movement event")
+            pulses.append(
+                {"key": key, "before": before, "after": after, "keydown": down, "keyup": up}
+            )
+            before = after
+        raise ValueError("did not reach manual cottage context within 80 pulses")
+
+
+def capture(runtime, engine, output):
+    need(sys.platform == "linux", "native capture requires Linux/X11")
+    need(
+        not output.is_relative_to(runtime) and not engine.is_relative_to(runtime),
+        "use separate runtime and evidence",
+    )
+    need(hash_file(engine) == ELF, "foreign Linux engine")
+    stock_runtime(runtime)
+    capture_proc, Operator = support()
+    display = os.environ["DISPLAY"]
+    need(re.fullmatch(r":[0-9]+(?:\.[0-9]+)?", display), "use a private Xvfb display")
+    output.mkdir(mode=0o700)
+    evidence = output / "evidence"
+    evidence.mkdir(mode=0o700)
+    (output / "mailbox").mkdir(mode=0o700)
+    nonce = secrets.token_hex(16)
+    spec, profile = spec_for(str(runtime), str(engine), str(output), nonce, display)
+    profile.parent.parent.mkdir(mode=0o700)
+    for key in XDG:
+        Path(spec["env"][key]).mkdir(mode=0o700)
+        need(stat.S_IMODE(Path(spec["env"][key]).stat().st_mode) == 0o700, "public test profile")
+    profile.mkdir(mode=0o700)
+    start_profile = sorted(p.name for p in profile.iterdir())
+    need(start_profile == [], "old slot or settings in start profile")
+    env = spec["env"] | {"PATH": os.environ.get("PATH", os.defpath)}
+    if "XAUTHORITY" in os.environ:
+        env["XAUTHORITY"] = os.environ["XAUTHORITY"]
+    override = runtime / "override.cfg"
+    content = f'[application]\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir_name="{profile.name}"\n'.encode()
+    write(override, content)
+    graph = {
+        "scope": SCOPE,
+        "role": ROLE,
+        "mode": "native",
+        "source": plan(),
+        "runtime": str(runtime),
+        "engine": str(engine),
+        "original": str(output),
+        "nonce": nonce,
+        "display": display,
+        "spec": spec,
+        "start_profile": start_profile,
+        "start_ns": now(),
+        "marks": [],
+        "inputs": [],
+    }
+    child = None
+    try:
+        with (
+            (evidence / "stdout.log").open("xb") as stdout,
+            (evidence / "stderr.log").open("xb") as stderr,
+            subprocess.Popen(
+                spec["argv"], cwd=runtime, env=env, stdout=stdout, stderr=stderr
+            ) as child,
+        ):
+            try:
+                x11 = Operator(output / "x11-session", profile, 0)
+                x11.find(child, time.monotonic() + 30)
+                proc = capture_proc(child, spec)
+                graph.update(proc=proc, pid=proc["pid"], ppid=proc["ppid"], xid=x11.window)
+                driver = Driver(child, x11, output, child.pid)
+                for i, stage in enumerate(ORDER):
+                    mark = driver.mark(stage)
+                    graph["marks"].append(mark)
+                    if stage == "door":
+                        verify_walk(graph["inputs"][3], graph["marks"][3], mark, set())
+                    elif stage in ("inside", "outside"):
+                        verify_door(graph["marks"][-2], mark)
+                    if i < len(KEYS):
+                        graph["inputs"].append(driver.input(stage, KEYS[i]))
+                deadline = time.monotonic() + 10
+                x11.owned(child, deadline)
+                need(capture_proc(child, spec) == proc, "process changed before close")
+                close = {
+                    "argv": ["wmctrl", "-i", "-c", hex(int(x11.window))],
+                    "pid": child.pid,
+                    "ns": now(),
+                }
+                graph["close"] = close
+                x11.call(*close["argv"], deadline=deadline)
+                graph["exit"] = child.wait(timeout=max(0.1, deadline - time.monotonic()))
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.wait()
+        graph.update(
+            end_slots=sorted(p.name for p in profile.glob("farm-save*.json*")), end_ns=now()
+        )
+        write(evidence / "graph.json", json_bytes(graph))
+        result = verify_graph(evidence, "native")
+        seal = output / "seal.json"
+        write(seal, json_bytes({"scope": SCOPE, "mode": "native", "files": files(evidence)}))
+        write(output / "readback.json", json_bytes(result))
+        print(hash_file(seal))
+    except Exception as error:
+        graph.update(
+            issue=str(error), end_ns=now(), exit=None if child is None else child.returncode
+        )
+        write(output / "partial.json", json_bytes(graph))
+        raise
+    finally:
+        need(
+            override.is_file() and not override.is_symlink() and override.read_bytes() == content,
+            "owned override changed",
+        )
+        override.unlink()
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    commands = cli.add_subparsers(dest="action", required=True)
+    native = commands.add_parser("capture")
+    for field in ("runtime", "engine", "output"):
+        native.add_argument("--" + field, type=Path, required=True)
+    reader = commands.add_parser("verify")
+    reader.add_argument("--evidence", type=Path, required=True)
+    reader.add_argument("--seal-sha", required=True)
+    reader.add_argument("--mode", choices=("native", "model"), required=True)
+    args = cli.parse_args()
+    try:
+        if args.action == "capture":
+            capture(*(getattr(args, field).resolve() for field in ("runtime", "engine", "output")))
+        else:
+            print(
+                json_bytes(verify(args.evidence.resolve(), args.seal_sha, args.mode)).decode(),
+                end="",
+            )
+    except (
+        ValueError,
+        KeyError,
+        TypeError,
+        OverflowError,
+        OSError,
+        SyntaxError,
+        Image.DecompressionBombError,
+        subprocess.SubprocessError,
+    ) as error:
+        cli.exit(2, f"ordinary-entry: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

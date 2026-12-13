@@ -1,0 +1,25 @@
+{
+  "elf": "32f8d7596c4b41185512b1c49d69f2da3be018fd784a53e349fa92a98a97bcde",
+  "head": "4782a49400e63a6e50c3c242e741ecc573c054ad",
+  "inventory": {
+    "blob_bytes": 8326725474,
+    "files": 30781,
+    "sha256": "600d3089a135dc6132387199b6f128b7987d0dd06dabdf0f523348af030ef256"
+  },
+  "kit": {
+    "ordinary-entry.patch.b64": "fda899940e4b7dc8a43e450826b2cc48564bd1f9eab6729468b3767a733dc1d3",
+    "ordinary.py.in": "e6bebe7992fbcd9d08b808634436eb9ef9ad05f4014adea439514e888ac3a077",
+    "plan.json": "cfa88b7e345551baa1ac200f9d1ab597f6c63dc34a64191c4404ad33cf5c4cc0"
+  },
+  "prior_receipt": "238f3a932bbea10f198b310eb8f8a4434c9ca87e18ad65b5b9b392d5029d3050",
+  "quality": {
+    "docs/reports/refactor-07/baseline/legacy-sources.json": "a2752855a096fbe144b23a173bc15f1ab53f9da704a37b45ee2fcde510cf16df",
+    "project.godot": "921e4586e55bdac94cc3320c22247f83ed204befa1573c14e9a2856794c9ced9",
+    "tools/common/git.py": "4387c77bad0fb536b9391e05b2a8aa31c3701fcb2385f14f320d256ed202e6c8",
+    "tools/quality/godot.py": "17765e04589b37c863dfcab5125c56471356a2468a397057cae92ac230459e35",
+    "tools/quality/process.py": "11740d098f709b5a2dd8d924aca39e28efa49457b60a613fcc0d2dfe371715ef",
+    "tools/quality/selection.py": "1371d8559ad232e315ee29b163d94029aea629b0bb29f651347125ab74f7f206"
+  },
+  "runtime_tree": "fc7161f5f959c9aefae20b60a1caad1dbb523a8b",
+  "tree": "c152b775998e57b7ec85129ea30c11ef03a84811"
+}
