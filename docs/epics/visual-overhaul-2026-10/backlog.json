@@ -8579,7 +8579,7 @@
       "id": "VANIM-001",
       "epic": "VANIM",
       "title": "Инвентаризировать реальные клипы",
-      "status": "in_progress",
+      "status": "done",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -8616,9 +8616,16 @@
       },
       "branch": "codex/vanim-001-visual-task",
       "evidence": [
-        "docs/reports/visual-overhaul/vanim-001/native/turn-live.md"
+        "docs/reports/visual-overhaul/vanim-001/README.md",
+        "docs/reports/visual-overhaul/vanim-001/native/turn-live.md",
+        "[Принятый merge](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/commit/ba98ef991f7f44dcae2f592216cbd1b927157715)",
+        "[Независимое ревью](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/129#pullrequestreview-6321692940)",
+        "[PR CI 4/4](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49148137709)",
+        "[push CI 4/4](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49148131338)",
+        "[Сравнение X11 1/1](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49148137691)"
       ],
-      "result": "Ведомость для 42 ID и 40 художественных единиц опубликована вместе с нативным сравнением. Проверенный снимок c83de0e557872b85c537a2fa06e710082792b492 прошёл штатный hook и Wiki. Ожидаются независимое ревью и CI обновлённой карточки.\n[PR №129](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/129)"
+      "result": "14 декабря 2026 года в 00:22:49 по Алматы приняты ведомость 42 игровых ID и 40 художественных единиц, 118 фактических клипов и нативное сравнение разворота и контакта с игровой опорой. На кадрах стопы Мирона частично заслонены. UX-09 сохраняет отдельную приёмку. Проверенный head 6a8d52887c2a4f8d7288d66348b55eff62b27c34, merge ba98ef991f7f44dcae2f592216cbd1b927157715. Независимое ревью 6321692940 завершено, все девять заданий CI прошли. Локально пройдены 54 286 игровых проверок, две серии Redraw по 90 и 185 тестов Wiki.\n[PR №129](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/129)",
+      "completed_at": "2026-12-14"
     },
     {
       "id": "VANIM-002",

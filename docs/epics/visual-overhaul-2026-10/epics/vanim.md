@@ -6,7 +6,7 @@
 
 ## VANIM-001 — Инвентаризировать реальные клипы
 
-Статус: `in_progress` · P0 · этап `foundation` · `engineering`
+Статус: `done` · P0 · этап `foundation` · `engineering`
 
 Из экспорта 42 записей выделить 40 художественных единиц с общим набором курочек; отсутствующие действия помечены явно
 
@@ -40,7 +40,7 @@
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: docs/reports/visual-overhaul/vanim-001/native/turn-live.md.
+Доказательства: docs/reports/visual-overhaul/vanim-001/README.md, docs/reports/visual-overhaul/vanim-001/native/turn-live.md, [Принятый merge](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/commit/ba98ef991f7f44dcae2f592216cbd1b927157715), [Независимое ревью](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/129#pullrequestreview-6321692940), [PR CI 4/4](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49148137709), [push CI 4/4](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49148131338), [Сравнение X11 1/1](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49148137691).
 
 <a id="vanim-002"></a>
 
