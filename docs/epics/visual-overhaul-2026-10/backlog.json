@@ -9708,7 +9708,7 @@
       "id": "VRELEASE-004",
       "epic": "VRELEASE",
       "title": "Принять производительность пилота",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "P0",
       "phase": "rollout",
       "kind": "engineering",
@@ -9745,7 +9745,8 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vrelease-004-visual-task",
-      "evidence": []
+      "evidence": [],
+      "result": "На проверенном снимке 4d3af7437f033b6a55f56d604a51f72c15ed6834 подтверждён обычный вход из титула через выбор героя в свежем Linux/X11-профиле. Управление в день 1, движение к двери, вход в дом бабушки и выход наружу по E подтверждены семью кадрами одного окна. Нативный прогон https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49081753163 прошёл. [PR №130](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/130). ZIP https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/49081753163/artifacts/16662503307. В общих CI PR и push на этом снимке прошли Wiki quality gate и обе проверки fixed-input reproduction, задания test ещё идут. Независимое ревью подтвердило обычный вход на этом SHA. Замечание P3 и повторное ревью обновлённой карточки остаются открытыми. Аппаратный бюджет и остальные критерии выпуска остаются открытыми."
     },
     {
       "id": "VRELEASE-005",
