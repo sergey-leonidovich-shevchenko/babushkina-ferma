@@ -1,0 +1,2351 @@
+{
+  "base": "4b6ce2a66a7df08c136748b17408c5675783409d",
+  "base_tree": "7f58b5e11f87ddc793e8677765c3ce8826431fda",
+  "camera_matches": 27,
+  "display": "macOS",
+  "driver": "opengl3",
+  "engine": "4.7.1-stable (official)",
+  "engine_sha256": "ecc8da2d60100102cfca6e833d3860d7436b46ae062fa072ce89a6c95d664a3f",
+  "files_checked": 126,
+  "inputs": {
+    "run-1/capture.json": "480fda5304a7292a7e4933bec4722eb6ed74be52ea5642675f324a18bfde1e1e",
+    "run-1/engine.log": "b1371b0a62f3726284a95aeebd3232b5b8e4743e8bc9077270909da06987d468",
+    "run-1/launch.json": "6173e4e118e91df949994c327488c8558ce42b994f968159b72b51d883284e17",
+    "run-1/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run-2/capture.json": "241eaf35e7cb7890e5f73b33640b2f2c9a1b3e1e98b01be29ff17dc867957151",
+    "run-2/engine.log": "b1371b0a62f3726284a95aeebd3232b5b8e4743e8bc9077270909da06987d468",
+    "run-2/launch.json": "7fcccd902d4e9a897936d2512feb3f8a2f0154cdd91735c6b17a1d00fe6677de",
+    "run-2/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phase_codes": {
+    "apply": 0,
+    "apply-check": 0,
+    "check-0": 0,
+    "cold": 0,
+    "cold-evidence": 0,
+    "pair": 0,
+    "read": 0,
+    "strict-import": 0,
+    "strict-mirror": 0
+  },
+  "physics_hz": 60,
+  "physics_rows_per_run": 634,
+  "pids": [
+    36932,
+    37054
+  ],
+  "pngs_per_run": 27,
+  "prior_error_release_sha256": "bcb10f1bd9c045cfbbfbf800f7503f11b0f3fa06fac2d6a80b089a616268f2de",
+  "prior_evidence_files_unchanged": 144,
+  "qa_tree": "28b6ae28bc3bcbc3bb43141b8e3e0238b0e06b3c",
+  "reader_stdout_sha256": "b60b1d7fed4926363bc0f1836954124ed3201f503cc668b5f57d69dfa9bafb35",
+  "release_sha256": "492adbddd11e96f8bda4946fa00d626a30d23f842535007acff8e53c8e3a015d",
+  "release_time_almaty": "2026-12-12T16:14:47.218899+05:00",
+  "seed": 20261015,
+  "selected": [
+    {
+      "camera": [
+        552.0,
+        420.0
+      ],
+      "draw": 1,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "5d49507990df2f9fa39d5b42fa86bcdb8b56cd26fc9060903552ad2d8fd1f244",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "9e6f2ca1e8ae420d25efe431569f2fee2685a59694152f96acbd82e651a53fd1",
+          "destination": [
+            1080.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            1128.0,
+            744.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            1128.0,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            596,
+            208,
+            700,
+            312
+          ],
+          "crop_rgba_sha256": "924fe31e2bdce4e0911fadafc446f0d9d53e34f00f3b3be98e5cadfd6c5cc688",
+          "destination": [
+            1177.0,
+            636.0,
+            46.0,
+            84.0
+          ],
+          "direction": [
+            0.0,
+            1.0
+          ],
+          "ground": [
+            1200.0,
+            720.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            1200.0,
+            720.0
+          ],
+          "pivot": [
+            23.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            648.0,
+            300.0
+          ],
+          "source": [
+            41.0,
+            36.0,
+            46.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17691,
+      "raw_png": "pair/run-1/tick-000.png",
+      "rgba_sha256": "6b0b5c92bd58ac744430065474a60d8b4847da81c1fafca3ed93ed92a3375ea9",
+      "run": 1,
+      "tick": 0
+    },
+    {
+      "camera": [
+        552.0,
+        420.0
+      ],
+      "draw": 2,
+      "motion": [
+        3.5,
+        0.0
+      ],
+      "png_sha256": "2024a17194a3651e336ef0539c59a36f88020b69202474b20aa76d344cc987eb",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "818bac39279aa1275c5d728ea6716eafe700f5398fa83d9a3aab47faf2b20928",
+          "destination": [
+            1080.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            1128.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17692,
+      "raw_png": "pair/run-1/tick-001.png",
+      "rgba_sha256": "2cd1ba9cb1d946060a35d55195382225e320e81b5bdcd6eb72e2fca37a628b1d",
+      "run": 1,
+      "tick": 1
+    },
+    {
+      "camera": [
+        762.0,
+        420.0
+      ],
+      "draw": 62,
+      "motion": [
+        3.5,
+        0.0
+      ],
+      "png_sha256": "965a572dcf40a184c0a164dcdaab381f7eba52ffa8f945371e3dcc29fbfca309",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "f02d92e73236ec260cc3d10b4a46fb871453eb8eb04728c784d78600085fef55",
+          "destination": [
+            1290.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            1338.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1341.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17752,
+      "raw_png": "pair/run-1/tick-061.png",
+      "rgba_sha256": "e5165d7a72c8aaaf8b12420fa8ea7f0718d14c7a37b146b04428e4e4b1841d3c",
+      "run": 1,
+      "tick": 61
+    },
+    {
+      "camera": [
+        765.5,
+        420.0
+      ],
+      "draw": 63,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "3472e72a84244299aa7d92a56283505ff5cf31f7aa1742707c18054ae1c59a43",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "78bfe999da60661f0dd5149b1c315c629683a4fabed5f53646a812e849734cce",
+          "destination": [
+            1293.5,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1341.5,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1338.0,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17753,
+      "raw_png": "pair/run-1/tick-062.png",
+      "rgba_sha256": "b53658db473636978bced1d632d90906dc573261e73da17af24b24bebf0125ae",
+      "run": 1,
+      "tick": 62
+    },
+    {
+      "camera": [
+        611.5,
+        420.0
+      ],
+      "draw": 107,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "1d7b738dd663a5291f2209174ff1b514aafb1e124d37c150733c32c61b5edc48",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "66b48e9733b415ceb278e9bce05232e4016c913b76dde3bf98cebf74338d63f4",
+          "destination": [
+            1139.5,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1187.5,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1184.0,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            536,
+            208,
+            640,
+            312
+          ],
+          "crop_rgba_sha256": "f86cc25ea8b0b423f4b2a0574bfefe0ff419aec517ce75473a8a6923e0a18b02",
+          "destination": [
+            1177.0,
+            636.0,
+            46.0,
+            84.0
+          ],
+          "direction": [
+            0.0,
+            1.0
+          ],
+          "ground": [
+            1200.0,
+            720.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            1200.0,
+            720.0
+          ],
+          "pivot": [
+            23.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            588.5,
+            300.0
+          ],
+          "source": [
+            41.0,
+            36.0,
+            46.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17797,
+      "raw_png": "pair/run-1/tick-106.png",
+      "rgba_sha256": "a845ddc8f01c95f845d28b23959addb981ea16ecafde2660b790ba50c91ad8b3",
+      "run": 1,
+      "tick": 106
+    },
+    {
+      "camera": [
+        608.0,
+        420.0
+      ],
+      "draw": 108,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "21c67d4ef43695154a76b851e90cccfce127fd46e5e5584c5d937acac7c750da",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "8af8cad4ac1a3483f25f4e8bd294b291596fde945fdd40f08bd3085cf4b3a792",
+          "destination": [
+            1136.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1184.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1180.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            628.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            540,
+            207,
+            644,
+            311
+          ],
+          "crop_rgba_sha256": "1d9c93be8c711b10e2821cd236f76f39783a906c865b4601b216a0cb371f983e",
+          "destination": [
+            1178.5526123046875,
+            635.8743896484375,
+            38.0,
+            84.0
+          ],
+          "direction": [
+            0.9751328825950623,
+            -0.22162111103534698
+          ],
+          "ground": [
+            1200.5526123046875,
+            719.8743896484375
+          ],
+          "moving": true,
+          "physics_ground": [
+            1200.5526123046875,
+            719.8743896484375
+          ],
+          "pivot": [
+            22.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            592.5526123046875,
+            299.8743896484375
+          ],
+          "source": [
+            298.0,
+            804.0,
+            38.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17798,
+      "raw_png": "pair/run-1/tick-107.png",
+      "rgba_sha256": "a86bae2b3ee8d2cca8754ce0f7a04c6392e92bd440c7e37116e75d970f46f3a6",
+      "run": 1,
+      "tick": 107
+    },
+    {
+      "camera": [
+        559.0,
+        420.0
+      ],
+      "draw": 122,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "e4845ea633040666b8284bd44455664efe49ae7c5f6d4fed7cb257b9ba2b9054",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "363458e3b860ecbf8a8fdb3a393b5cae4aa0a13765659bd159b65d1b5febf0d9",
+          "destination": [
+            1087.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1135.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            920.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17812,
+      "raw_png": "pair/run-1/tick-121.png",
+      "rgba_sha256": "0402de4a707be151bb25ab38cfbe1bece286a060008f3d5c6610f141e2106a79",
+      "run": 1,
+      "tick": 121
+    },
+    {
+      "camera": [
+        555.5,
+        420.0
+      ],
+      "draw": 123,
+      "motion": [
+        0.0,
+        -3.5
+      ],
+      "png_sha256": "f05d928d7c4c9422ed69c93cd05e6d15fdb4134c4ec7694707e28299eb566137",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "358e829a8cb4a0e00be6dd74a3024149b0431e9bb11e40060745bf7896781582",
+          "destination": [
+            1083.5,
+            651.52001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            -1.0
+          ],
+          "ground": [
+            1131.5,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            740.5
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            900.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17813,
+      "raw_png": "pair/run-1/tick-122.png",
+      "rgba_sha256": "44fdaeb8e16c8e304b0d261732ab685b76689fa294f842c9ca919921b38e34f0",
+      "run": 1,
+      "tick": 122
+    },
+    {
+      "camera": [
+        555.5,
+        245.0
+      ],
+      "draw": 173,
+      "motion": [
+        0.0,
+        -3.5
+      ],
+      "png_sha256": "e001110781cffd2de5faeb4be806881c39252e5e0ed43ae192958ed465c1f685",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "b5547df9975f84592baa1eb7048763a09bb136acd5c5bc4d74e982387c03b8b5",
+          "destination": [
+            1083.5,
+            476.52001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            -1.0
+          ],
+          "ground": [
+            1131.5,
+            569.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            565.5
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            628.0,
+            900.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            628,
+            374,
+            732,
+            478
+          ],
+          "crop_rgba_sha256": "c874d66da85624ce20e42507fff94b7e6a338c19245e5dcb78933460f6404177",
+          "destination": [
+            1214.472412109375,
+            627.709716796875,
+            38.0,
+            84.0
+          ],
+          "direction": [
+            0.9751333594322205,
+            -0.22161906957626343
+          ],
+          "ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "moving": true,
+          "physics_ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "pivot": [
+            22.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            680.972412109375,
+            466.709716796875
+          ],
+          "source": [
+            298.0,
+            804.0,
+            38.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17863,
+      "raw_png": "pair/run-1/tick-172.png",
+      "rgba_sha256": "3a27a4e310ba8b02386e63cffd9b17b38643632623794d5abb6fd611d1bea0bd",
+      "run": 1,
+      "tick": 172
+    },
+    {
+      "camera": [
+        555.5,
+        241.5
+      ],
+      "draw": 174,
+      "motion": [
+        0.0,
+        -3.5
+      ],
+      "png_sha256": "a85c4e72b833e255eb96239a3e3cc3ccc14cec1819750752439af5c09dffca38",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "a2d6c6d0c332dbdfc40d259b662624b8fbde61238756ef1eb0fc4267d32f7fcb",
+          "destination": [
+            1083.5,
+            473.02001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            -1.0
+          ],
+          "ground": [
+            1131.5,
+            565.5
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            562.0
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            628.0,
+            900.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            628,
+            378,
+            732,
+            482
+          ],
+          "crop_rgba_sha256": "4c1333f6c4c64d41a28a24c3b14bc8a50236f1958f3e2ae79ddac14aca7af1b6",
+          "destination": [
+            1214.472412109375,
+            627.709716796875,
+            40.0,
+            84.0
+          ],
+          "direction": [
+            0.9751333594322205,
+            -0.22161906957626343
+          ],
+          "ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "moving": false,
+          "physics_ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "pivot": [
+            22.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            680.972412109375,
+            470.209716796875
+          ],
+          "source": [
+            42.0,
+            804.0,
+            40.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17864,
+      "raw_png": "pair/run-1/tick-173.png",
+      "rgba_sha256": "108b5445f601077850a661454f454935c56d0f18a3611e73ddd4e58515b2ae64",
+      "run": 1,
+      "tick": 173
+    },
+    {
+      "camera": [
+        0.0,
+        324.0
+      ],
+      "draw": 598,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "5e3dce651ceb0b0c3d545a0f5b844936507a8e1a882cd0afe94f280a0863d169",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            308,
+            232,
+            412,
+            336
+          ],
+          "crop_rgba_sha256": "606dc982c374451d940b89477e4ea60207155739f8a63a2cdad5a1a588fa8aa3",
+          "destination": [
+            312.0,
+            555.52001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            1.0
+          ],
+          "ground": [
+            360.0,
+            648.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            360.0,
+            648.0
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            360.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            0.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 18288,
+      "raw_png": "pair/run-1/tick-597.png",
+      "rgba_sha256": "8b5c78a7df67aacec96eae5ab331cb314c7f45a91ff1c1738eb0a59b6fc83590",
+      "run": 1,
+      "tick": 597
+    },
+    {
+      "camera": [
+        0.0,
+        369.5
+      ],
+      "draw": 631,
+      "motion": [
+        3.5,
+        0.0
+      ],
+      "png_sha256": "2a035f1d382c129e3f5a1e5356c6751ea28895f411d799cee4cbbd6266336da2",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            374,
+            232,
+            478,
+            336
+          ],
+          "crop_rgba_sha256": "2ed0d6b349f4f74d321f9f7bc20248c7b49a71b64204c190c6c4048e306b9a17",
+          "destination": [
+            378.5,
+            600.3800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            426.5,
+            693.5
+          ],
+          "moving": false,
+          "physics_ground": [
+            430.0,
+            693.5
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            426.5,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 18321,
+      "raw_png": "pair/run-1/tick-630.png",
+      "rgba_sha256": "68903d9ebb366fafe467b4271cb0d7e6273f5955df63ac04dd56ce2991f5bd0e",
+      "run": 1,
+      "tick": 630
+    },
+    {
+      "camera": [
+        0.0,
+        369.5
+      ],
+      "draw": 632,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "e33e345f7c64d67e3fae87952b17969b5da7d61808f49eb52a319e06b3166c77",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            378,
+            232,
+            482,
+            336
+          ],
+          "crop_rgba_sha256": "5532c2c47423d62e96e8cf1db9886a78a35ddc8312cc29df4ee6fa9b9fba6317",
+          "destination": [
+            382.0,
+            600.3800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            430.0,
+            693.5
+          ],
+          "moving": false,
+          "physics_ground": [
+            430.0,
+            693.5
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            430.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 18322,
+      "raw_png": "pair/run-1/tick-631.png",
+      "rgba_sha256": "cd41c6145a3f25d635dae937a2412874b2d45b415a77f82e1136915d81d12726",
+      "run": 1,
+      "tick": 631
+    },
+    {
+      "camera": [
+        0.0,
+        369.5
+      ],
+      "draw": 634,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "4a7ef022ffdd1f7df6f8d42d36b25ef654daa5f11ead52ba6af91d6c19af8354",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            378,
+            232,
+            482,
+            336
+          ],
+          "crop_rgba_sha256": "759f727b0bf0dddca273a97fb8d85c9ceaec5a84bb08010e6864dfd060dd455c",
+          "destination": [
+            382.0,
+            600.3800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            430.0,
+            693.5
+          ],
+          "moving": false,
+          "physics_ground": [
+            430.0,
+            693.5
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            430.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 18324,
+      "raw_png": "pair/run-1/tick-633.png",
+      "rgba_sha256": "19ba246a831c5460e83b3b3412fedfa9c317b0e5f4c4aa4067187492387fe8ef",
+      "run": 1,
+      "tick": 633
+    },
+    {
+      "camera": [
+        552.0,
+        420.0
+      ],
+      "draw": 1,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "9b46e72e268b06ec9cd08c20b51f9f1ba0190be86954ed1c5f02ded59b9f2f1e",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "9e6f2ca1e8ae420d25efe431569f2fee2685a59694152f96acbd82e651a53fd1",
+          "destination": [
+            1080.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            1128.0,
+            744.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            1128.0,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            596,
+            208,
+            700,
+            312
+          ],
+          "crop_rgba_sha256": "9a40002743623d82f8159489ab745f2622cb91bb33509680b253df577879172e",
+          "destination": [
+            1177.0,
+            636.0,
+            46.0,
+            84.0
+          ],
+          "direction": [
+            0.0,
+            1.0
+          ],
+          "ground": [
+            1200.0,
+            720.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            1200.0,
+            720.0
+          ],
+          "pivot": [
+            23.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            648.0,
+            300.0
+          ],
+          "source": [
+            41.0,
+            36.0,
+            46.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 16984,
+      "raw_png": "pair/run-2/tick-000.png",
+      "rgba_sha256": "3480cd4aedb019a05793f7d337420e23588316f20635d3626471e6beece50320",
+      "run": 2,
+      "tick": 0
+    },
+    {
+      "camera": [
+        552.0,
+        420.0
+      ],
+      "draw": 2,
+      "motion": [
+        3.5,
+        0.0
+      ],
+      "png_sha256": "00a3175fc406270575cbc2b22941101e68ff5d782acdfc647798d1ef2c873e4e",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "818bac39279aa1275c5d728ea6716eafe700f5398fa83d9a3aab47faf2b20928",
+          "destination": [
+            1080.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            1128.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 16985,
+      "raw_png": "pair/run-2/tick-001.png",
+      "rgba_sha256": "c16724813d44c90f5c85e0affc96a2c763f5df1686af056ef4d10c6fb23784f4",
+      "run": 2,
+      "tick": 1
+    },
+    {
+      "camera": [
+        762.0,
+        420.0
+      ],
+      "draw": 62,
+      "motion": [
+        3.5,
+        0.0
+      ],
+      "png_sha256": "93d01c65901da96176808365e64cafbb7ac2fafa553bd9b7001ca87e9ad689ed",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "30cd96070357baaccd0d7b12dbff64271af4435077b0ff9a9572466f6a1b25ba",
+          "destination": [
+            1290.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            1338.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1341.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17045,
+      "raw_png": "pair/run-2/tick-061.png",
+      "rgba_sha256": "22239f1987b4c3257406a5f7a5004677f645d41135b8cb93d2d4c03988e8d9a0",
+      "run": 2,
+      "tick": 61
+    },
+    {
+      "camera": [
+        765.5,
+        420.0
+      ],
+      "draw": 63,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "6a783d33a582d4976779387c1b1e6c41aad0d10471b81ea43e851785baf02bbf",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "ad4957ab4d26dc25d935588dac299b0a3ee952535d75efa326a8fda00912d54e",
+          "destination": [
+            1293.5,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1341.5,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1338.0,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17046,
+      "raw_png": "pair/run-2/tick-062.png",
+      "rgba_sha256": "474abd9f0877f7e4b67f44eb8786fd8254bed421214a474b33403445cde2ade8",
+      "run": 2,
+      "tick": 62
+    },
+    {
+      "camera": [
+        611.5,
+        420.0
+      ],
+      "draw": 107,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "02f8e95453963ac87c28fba170641a28632b3cc44b065d219a25fe2468d48b14",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "66b48e9733b415ceb278e9bce05232e4016c913b76dde3bf98cebf74338d63f4",
+          "destination": [
+            1139.5,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1187.5,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1184.0,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            536,
+            208,
+            640,
+            312
+          ],
+          "crop_rgba_sha256": "18377f8d0ab5c58d9875a30d57f20b4bef09cd67eeb63a2cbf8945181b5cde63",
+          "destination": [
+            1177.0,
+            636.0,
+            46.0,
+            84.0
+          ],
+          "direction": [
+            0.0,
+            1.0
+          ],
+          "ground": [
+            1200.0,
+            720.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            1200.0,
+            720.0
+          ],
+          "pivot": [
+            23.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            588.5,
+            300.0
+          ],
+          "source": [
+            41.0,
+            36.0,
+            46.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17090,
+      "raw_png": "pair/run-2/tick-106.png",
+      "rgba_sha256": "6cc2e9f9f3f74c545b096969b17a1376a650ac4c516444a4d3d5410ebd2540b9",
+      "run": 2,
+      "tick": 106
+    },
+    {
+      "camera": [
+        608.0,
+        420.0
+      ],
+      "draw": 108,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "37c55f164b02ee3f961b138c29b1c0d4d1a4bb749a5a7ebf1c36e4c2c745a816",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "8af8cad4ac1a3483f25f4e8bd294b291596fde945fdd40f08bd3085cf4b3a792",
+          "destination": [
+            1136.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1184.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1180.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            628.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            540,
+            207,
+            644,
+            311
+          ],
+          "crop_rgba_sha256": "9becbc171d509c3646eafa4c208fb3c6503a061704a4be6b7872ab8839638362",
+          "destination": [
+            1178.5526123046875,
+            635.8743896484375,
+            38.0,
+            84.0
+          ],
+          "direction": [
+            0.9751328825950623,
+            -0.22162111103534698
+          ],
+          "ground": [
+            1200.5526123046875,
+            719.8743896484375
+          ],
+          "moving": true,
+          "physics_ground": [
+            1200.5526123046875,
+            719.8743896484375
+          ],
+          "pivot": [
+            22.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            592.5526123046875,
+            299.8743896484375
+          ],
+          "source": [
+            298.0,
+            804.0,
+            38.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17091,
+      "raw_png": "pair/run-2/tick-107.png",
+      "rgba_sha256": "846a041d04c11bc8d392a2c447b7501af48b0e30a62cd4445cecb5c82b5bd1e9",
+      "run": 2,
+      "tick": 107
+    },
+    {
+      "camera": [
+        559.0,
+        420.0
+      ],
+      "draw": 122,
+      "motion": [
+        -3.5,
+        0.0
+      ],
+      "png_sha256": "2557f75b0474f33d1881a5351f264d5fbac7d1898ed92fbba731d1642c877b4f",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "363458e3b860ecbf8a8fdb3a393b5cae4aa0a13765659bd159b65d1b5febf0d9",
+          "destination": [
+            1087.0,
+            650.8800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            -1.0,
+            0.0
+          ],
+          "ground": [
+            1135.0,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            744.0
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            920.0,
+            300.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17105,
+      "raw_png": "pair/run-2/tick-121.png",
+      "rgba_sha256": "6c895215d76bc12690c5a77fe935b2c624ca99114945867ef0f91b6cbd30d29c",
+      "run": 2,
+      "tick": 121
+    },
+    {
+      "camera": [
+        555.5,
+        420.0
+      ],
+      "draw": 123,
+      "motion": [
+        0.0,
+        -3.5
+      ],
+      "png_sha256": "f89befb97b6b3fd6badf9b41e00a407cb49c1fa7cc1f133401277550d26e0e6b",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "358e829a8cb4a0e00be6dd74a3024149b0431e9bb11e40060745bf7896781582",
+          "destination": [
+            1083.5,
+            651.52001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            -1.0
+          ],
+          "ground": [
+            1131.5,
+            744.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            740.5
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            44.0,
+            900.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17106,
+      "raw_png": "pair/run-2/tick-122.png",
+      "rgba_sha256": "b2df68b33b163e001224ac3081b720ce38be0d0663396ea84230c73c843bbb1d",
+      "run": 2,
+      "tick": 122
+    },
+    {
+      "camera": [
+        555.5,
+        245.0
+      ],
+      "draw": 173,
+      "motion": [
+        0.0,
+        -3.5
+      ],
+      "png_sha256": "6f2985de9f263181cf07ba56acc5fb547dcfc4137174cee6b3ee8412391c80cc",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "b5547df9975f84592baa1eb7048763a09bb136acd5c5bc4d74e982387c03b8b5",
+          "destination": [
+            1083.5,
+            476.52001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            -1.0
+          ],
+          "ground": [
+            1131.5,
+            569.0
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            565.5
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            628.0,
+            900.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            628,
+            374,
+            732,
+            478
+          ],
+          "crop_rgba_sha256": "453cd8be970a651b90777fcf7b183f8640377ac1619b868a6ed9821d1cf609ce",
+          "destination": [
+            1214.472412109375,
+            627.709716796875,
+            38.0,
+            84.0
+          ],
+          "direction": [
+            0.9751333594322205,
+            -0.22161906957626343
+          ],
+          "ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "moving": true,
+          "physics_ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "pivot": [
+            22.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            680.972412109375,
+            466.709716796875
+          ],
+          "source": [
+            298.0,
+            804.0,
+            38.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17156,
+      "raw_png": "pair/run-2/tick-172.png",
+      "rgba_sha256": "3fd2f17334000042346e9664c5212d70c0de26453d25532f2101c09669b31878",
+      "run": 2,
+      "tick": 172
+    },
+    {
+      "camera": [
+        555.5,
+        241.5
+      ],
+      "draw": 174,
+      "motion": [
+        0.0,
+        -3.5
+      ],
+      "png_sha256": "b2b68c827c6f459b3362642ed003f82702640f1955e08c089d9efaf410557a9e",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            524,
+            232,
+            628,
+            336
+          ],
+          "crop_rgba_sha256": "a2d6c6d0c332dbdfc40d259b662624b8fbde61238756ef1eb0fc4267d32f7fcb",
+          "destination": [
+            1083.5,
+            473.02001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            -1.0
+          ],
+          "ground": [
+            1131.5,
+            565.5
+          ],
+          "moving": true,
+          "physics_ground": [
+            1131.5,
+            562.0
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            576.0,
+            324.0
+          ],
+          "source": [
+            628.0,
+            900.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        },
+        "miron": {
+          "crop_bounds_xyxy_exclusive": [
+            628,
+            378,
+            732,
+            482
+          ],
+          "crop_rgba_sha256": "234a44a288b64bbcf3b327c1a9e3a5589595d0e7206c307e59d04eaf24bf3a97",
+          "destination": [
+            1214.472412109375,
+            627.709716796875,
+            40.0,
+            84.0
+          ],
+          "direction": [
+            0.9751333594322205,
+            -0.22161906957626343
+          ],
+          "ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "moving": false,
+          "physics_ground": [
+            1236.472412109375,
+            711.709716796875
+          ],
+          "pivot": [
+            22.0,
+            84.0
+          ],
+          "scale": 1.0,
+          "screen_ground": [
+            680.972412109375,
+            470.209716796875
+          ],
+          "source": [
+            42.0,
+            804.0,
+            40.0,
+            84.0
+          ],
+          "submitted_texture": "res://assets/game/characters/walk_v2/npc_official.png",
+          "texture": "res://assets/game/characters/walk_v2/npc_official.png"
+        }
+      },
+      "process_frame": 17157,
+      "raw_png": "pair/run-2/tick-173.png",
+      "rgba_sha256": "4eb651bcb99d1e44306aad6f69406d55f6336756406e7deb826e6c8084b3c978",
+      "run": 2,
+      "tick": 173
+    },
+    {
+      "camera": [
+        0.0,
+        324.0
+      ],
+      "draw": 598,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "38e83090fc2117fa53dd1c3039018bc8693f758dbc5895b974a0cd8a00acb22e",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            308,
+            232,
+            412,
+            336
+          ],
+          "crop_rgba_sha256": "606dc982c374451d940b89477e4ea60207155739f8a63a2cdad5a1a588fa8aa3",
+          "destination": [
+            312.0,
+            555.52001953125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            0.0,
+            1.0
+          ],
+          "ground": [
+            360.0,
+            648.0
+          ],
+          "moving": false,
+          "physics_ground": [
+            360.0,
+            648.0
+          ],
+          "pivot": [
+            150.0,
+            289.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            360.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            0.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17581,
+      "raw_png": "pair/run-2/tick-597.png",
+      "rgba_sha256": "d136a4d5decd65e51491035e6cf61602ccb051ee83f96c7937a9f5f9f6ca3cfb",
+      "run": 2,
+      "tick": 597
+    },
+    {
+      "camera": [
+        0.0,
+        369.5
+      ],
+      "draw": 631,
+      "motion": [
+        3.5,
+        0.0
+      ],
+      "png_sha256": "ff826ff3cbe20d568d4f36e5607225870d7a0d0e73014fc0e86587655c5d0d0f",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            374,
+            232,
+            478,
+            336
+          ],
+          "crop_rgba_sha256": "2ed0d6b349f4f74d321f9f7bc20248c7b49a71b64204c190c6c4048e306b9a17",
+          "destination": [
+            378.5,
+            600.3800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            426.5,
+            693.5
+          ],
+          "moving": false,
+          "physics_ground": [
+            430.0,
+            693.5
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            426.5,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17614,
+      "raw_png": "pair/run-2/tick-630.png",
+      "rgba_sha256": "1c390b5480dfc26fc243d082130324c55d87bdbf36f2c7039f6528e493be130b",
+      "run": 2,
+      "tick": 630
+    },
+    {
+      "camera": [
+        0.0,
+        369.5
+      ],
+      "draw": 632,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "27b8334ac7e47beec1d91084a23f021810ea6c4f941a3794b2539a5c92c2f994",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            378,
+            232,
+            482,
+            336
+          ],
+          "crop_rgba_sha256": "5532c2c47423d62e96e8cf1db9886a78a35ddc8312cc29df4ee6fa9b9fba6317",
+          "destination": [
+            382.0,
+            600.3800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            430.0,
+            693.5
+          ],
+          "moving": false,
+          "physics_ground": [
+            430.0,
+            693.5
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            430.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17615,
+      "raw_png": "pair/run-2/tick-631.png",
+      "rgba_sha256": "a4fa1b4c2dd2b7ba7795ef75b48f9c6f0d9a90d0f673c8a2c6a8959c811eaebf",
+      "run": 2,
+      "tick": 631
+    },
+    {
+      "camera": [
+        0.0,
+        369.5
+      ],
+      "draw": 634,
+      "motion": [
+        0.0,
+        0.0
+      ],
+      "png_sha256": "b83b7dd6e525dcb2596cf6af1be5a9ac957f2ed3b2efedd002c44469d5616fed",
+      "poses": {
+        "hero": {
+          "crop_bounds_xyxy_exclusive": [
+            378,
+            232,
+            482,
+            336
+          ],
+          "crop_rgba_sha256": "759f727b0bf0dddca273a97fb8d85c9ceaec5a84bb08010e6864dfd060dd455c",
+          "destination": [
+            382.0,
+            600.3800048828125,
+            96.0,
+            96.0
+          ],
+          "direction": [
+            1.0,
+            0.0
+          ],
+          "ground": [
+            430.0,
+            693.5
+          ],
+          "moving": false,
+          "physics_ground": [
+            430.0,
+            693.5
+          ],
+          "pivot": [
+            150.0,
+            291.0
+          ],
+          "scale": 0.32,
+          "screen_ground": [
+            430.0,
+            324.0
+          ],
+          "source": [
+            336.0,
+            600.0,
+            300.0,
+            300.0
+          ],
+          "submitted_texture": "res://assets/game/prepared_pixels/hero_walk.res",
+          "texture": "res://assets/game/characters/hero_v3/walk_master.png"
+        }
+      },
+      "process_frame": 17617,
+      "raw_png": "pair/run-2/tick-633.png",
+      "rgba_sha256": "e0051c65e024569110589c09fb32ebc1f4ea0d23df5845e174327e190e902ddd",
+      "run": 2,
+      "tick": 633
+    }
+  ],
+  "strips": {
+    "hero": {
+      "png": "turn-live-hero.png",
+      "rgba_sha256": "e3b90a4ec9147b13016d3c5148437610ffa06fa03910868dab210d9d18332aa8",
+      "ticks": [
+        61,
+        62,
+        597,
+        631
+      ],
+      "tile_size": [
+        104,
+        104
+      ]
+    },
+    "miron": {
+      "png": "turn-live-miron.png",
+      "rgba_sha256": "4c5f1c60c602d030b45c97b1db337ec2a0ebf21f0882749984795530ba820f23",
+      "ticks": [
+        106,
+        107,
+        172,
+        173
+      ],
+      "tile_size": [
+        104,
+        104
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "after": [
+        576.0,
+        500.0
+      ],
+      "before": [
+        361.5,
+        590.0
+      ],
+      "from": "overworld",
+      "tick": 562,
+      "to": "cottage_interior"
+    },
+    {
+      "after": [
+        360.0,
+        648.0
+      ],
+      "before": [
+        576.0,
+        507.0
+      ],
+      "from": "cottage_interior",
+      "tick": 597,
+      "to": "overworld"
+    }
+  ],
+  "view_size": [
+    1152,
+    648
+  ]
+}

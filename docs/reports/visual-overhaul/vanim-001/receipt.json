@@ -1,0 +1,82 @@
+{
+  "acceptance": {
+    "godot_hook_wiki_ci": "not_run_for_this_report",
+    "native_same_camera": "pending"
+  },
+  "base": {
+    "commit": "4b6ce2a66a7df08c136748b17408c5675783409d",
+    "tree": "7f58b5e11f87ddc793e8677765c3ce8826431fda",
+    "version": "0.0.548"
+  },
+  "export": {
+    "archive": "wiki-actor-export.zip",
+    "archive_bytes": 31036022,
+    "archive_members_byte_equal_to_public": true,
+    "archive_sha256": "85fc2aeb8ec5da7777effff53e566988ccfd2fdd8f7817c8bd36f6fda2107569",
+    "catalog_bytes": 5114142,
+    "catalog_sha256": "035298042e47140642377ac465c1d795a90a6578e30977ab1fcc27d79070b2f9",
+    "commit": "8fe3b300279a5b2cedf5b9a74f3191e1d390ff8b",
+    "entries": 180,
+    "historical_wiki_log_sha256": "98411ca77b60ed241222b5387eeb337883bddd39d8bf21471c827a69238d23d9",
+    "historical_wiki_receipt_sha256": "f9fb7e0dbe0cc225d56d2f790f037d1534b0e5f01a5ad491f665897999a364b9",
+    "public_and_dist_catalog_byte_equal": true,
+    "same_tree_on_main": "c02d8650449624607846a66d3f52f6a13720e038",
+    "tree": "5ca656b0f2fc34da57a12c1f82ea4967f762c77e",
+    "version": "0.0.545",
+    "zip_crc_pass": true
+  },
+  "replay": {
+    "command": "python3 replay.py wiki-actor-export.zip inventory.tsv",
+    "inventory_sha256": "566f798e67bf64e4ac69966443b637eb3675fce27cc19aa26197eeb9928b884d",
+    "negative_controls": {
+      "changed_catalog": "Catalog SHA-256 mismatch",
+      "out_of_bounds_pivot": "Pivot outside local rect: pivot",
+      "out_of_bounds_rectangle": "Rect outside atlas: rectangle",
+      "substituted_atlas": "Atlas SHA-256 prefix mismatch: generated/sprites/050b50cc207d03c8e71c6868.png"
+    },
+    "pillow": "11.3.0",
+    "script_sha256": "d6c70dcba4cd8a62700668193e285952fc1b9a9016deb2c2384154eaf659010f",
+    "separate_copy_from_unrelated_cwd_byte_equal": true,
+    "summary": {
+      "actors": 42,
+      "art_units": 40,
+      "atlases": 179,
+      "catalog_sha256": "035298042e47140642377ac465c1d795a90a6578e30977ab1fcc27d79070b2f9",
+      "clip_directions": 535,
+      "clips": 118,
+      "frame_slots": 1396,
+      "pivots_on_bottom_edge": 1038
+    },
+    "summary_sha256": "130273665389aec66a9a90c1c470c3a403591d2d0bbfdee7319f5ad08465782c"
+  },
+  "source_comparison": {
+    "changed_paths": [
+      "scripts/core/game_interaction_router.gd",
+      "scripts/systems/location_transition_system.gd",
+      "scripts/systems/recovery_system.gd",
+      "scripts/systems/world_system.gd"
+    ],
+    "livestock_rect_pivot_flip_matches": 36,
+    "livestock_rgb_difference_max_alpha_0_255": {
+      "assets/game/farmyard/v1/frames/cow-0.png": 19,
+      "assets/game/farmyard/v1/frames/cow-1.png": 19,
+      "assets/game/farmyard/v1/frames/hen-0.png": 17,
+      "assets/game/farmyard/v1/frames/hen-1.png": 18,
+      "assets/game/farmyard/v1/frames/pig-0.png": 16,
+      "assets/game/farmyard/v1/frames/pig-1.png": 19,
+      "assets/game/farmyard/v1/frames/sheep-0.png": 19,
+      "assets/game/farmyard/v1/frames/sheep-1.png": 19
+    },
+    "livestock_source_and_export_alpha_match_unique_files": 8,
+    "report_links_checked": 34,
+    "scope": [
+      "scripts",
+      "assets",
+      "data",
+      "wiki/scripts"
+    ],
+    "slime_hurt_atlas_width_px": 320,
+    "slime_hurt_exported_frames": 5,
+    "summon_rect_and_pivot_matches": 48
+  }
+}

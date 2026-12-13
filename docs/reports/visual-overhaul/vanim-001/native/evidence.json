@@ -1,0 +1,903 @@
+{
+  "inventory": {
+    "art_units": 40,
+    "ids": 42,
+    "native_id_to_art_unit": {
+      "agafya": "agafya",
+      "dunya": "dunya",
+      "gavrila": "gavrila",
+      "hen": "hen",
+      "hen_2": "hen",
+      "hen_3": "hen",
+      "hero": "hero",
+      "miron": "miron",
+      "slime": "slime"
+    }
+  },
+  "motion": {
+    "actor_ids": [
+      "agafya",
+      "dunya",
+      "gavrila",
+      "hero",
+      "miron"
+    ],
+    "admission": "VALID_MOTION_PAIR",
+    "base_commit": "4b6ce2a66a7df08c136748b17408c5675783409d",
+    "camera_contract": {
+      "base_tree": "7f58b5e11f87ddc793e8677765c3ce8826431fda",
+      "mode": "vanim-stock-fractional-v1",
+      "zoom_percent": 100
+    },
+    "capture_fps": 20,
+    "capture_sha256": [
+      "58ed9eb90dabbf1b8d77995f4bb142dc05b39884d9a07ecf055a5dcd40b31fc4",
+      "e4abac3877ab2b230aeff2d10673ed207507a1a97e67219b9344289d3f56a94a"
+    ],
+    "day": 1,
+    "first_cameras": [
+      [
+        552.0,
+        420.0
+      ],
+      [
+        555.5,
+        420.0
+      ]
+    ],
+    "focus": true,
+    "frame_rows_per_run": 211,
+    "overlay_tree": "fae216f5b54d42dbeddc6d4a4dc35f9cf9f092a5",
+    "performance_eligible": false,
+    "physics_hz": 60,
+    "physics_rows_per_run": 631,
+    "renderer": {
+      "adapter": "AMD Radeon Pro 5300M OpenGL Engine",
+      "display": "macOS",
+      "driver": "opengl3",
+      "engine": "4.7.1-stable (official)"
+    },
+    "repeats": [
+      {
+        "admission": "VALID_MOTION_ROUTE",
+        "door_transitions": [
+          562,
+          597
+        ],
+        "grass_ticks": 48,
+        "overlap_ticks": 74,
+        "performance_eligible": false,
+        "seconds": 10.5,
+        "ticks": 630
+      },
+      {
+        "admission": "VALID_MOTION_ROUTE",
+        "door_transitions": [
+          562,
+          597
+        ],
+        "grass_ticks": 48,
+        "overlap_ticks": 74,
+        "performance_eligible": false,
+        "seconds": 10.5,
+        "ticks": 630
+      }
+    ],
+    "seed": 20261015,
+    "size": [
+      1152,
+      648
+    ],
+    "start_minutes": 360
+  },
+  "observers": {
+    "coop-phases": {
+      "camera": [
+        372.0,
+        708.0
+      ],
+      "capture_sha256": [
+        "ce74a3b11c9d313ef5dfa9cca3e734a36822b38f2cca24b9c37ef86e124188c8",
+        "8800817eb9874295e8cee721c9c1c87dcbbd2e92c20742f398b40cd865916315"
+      ],
+      "events": [
+        {
+          "key": "E",
+          "kind": "key",
+          "pressed": true,
+          "tick": 0
+        },
+        {
+          "key": "E",
+          "kind": "key",
+          "pressed": false,
+          "tick": 0
+        }
+      ],
+      "feed": {
+        "after": 3,
+        "before": 4,
+        "day": 1,
+        "days_after": {
+          "hen": 1,
+          "hen_2": 1,
+          "hen_3": 1
+        },
+        "days_before": {
+          "hen": 0,
+          "hen_2": 0,
+          "hen_3": 0
+        },
+        "position": [
+          948.0,
+          1128.0
+        ],
+        "target": "life:trough",
+        "tutorial_event": true
+      },
+      "observed": {
+        "hen_ids": [
+          "hen",
+          "hen_2",
+          "hen_3"
+        ],
+        "phases": {
+          "fed": 3,
+          "idle": 0,
+          "sleep": 4,
+          "walk-1": 1,
+          "walk-2": 2
+        }
+      },
+      "player": [
+        948.0,
+        1032.0
+      ],
+      "png_per_process": 5,
+      "png_sha256": {
+        "fed.png": "87e10ece532832c37f6b0ccefcc51bf6d2fd5a7a1ac3a75e80c43c5c41b01743",
+        "idle.png": "b869d3e991fd90f7a3b467fba0d294734fcd8be914c08233b5c60aaf3bc66192",
+        "sleep.png": "99234bc31357eac68d3bda2ae84cda300f3f40aa3f9c6f695022d908640c8f05",
+        "walk-1.png": "a7f010ed380d41cdf3a1cd3ce29a253c1914e87c38ae1a06e7446aaf94f36449",
+        "walk-2.png": "41ea5f0d3709bd901618d420887f08f5be432ec6c91b315c5bbf424da720e216"
+      },
+      "poses": [
+        {
+          "minutes": 720.0,
+          "origin": "qa-coop-clock",
+          "packets": {
+            "hen": {
+              "anchor": [
+                852.0,
+                996.0
+              ],
+              "destination": [
+                836.0,
+                960.0,
+                32.0,
+                36.0
+              ],
+              "flip": false,
+              "index": 0,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                36.0
+              ],
+              "screen": [
+                464.0,
+                252.0,
+                32.0,
+                36.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                36
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-0.png"
+            },
+            "hen_2": {
+              "anchor": [
+                792.0,
+                1056.0
+              ],
+              "destination": [
+                776.0,
+                1020.0,
+                32.0,
+                36.0
+              ],
+              "flip": false,
+              "index": 0,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                36.0
+              ],
+              "screen": [
+                404.0,
+                312.0,
+                32.0,
+                36.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                36
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-0.png"
+            },
+            "hen_3": {
+              "anchor": [
+                852.0,
+                1056.0
+              ],
+              "destination": [
+                836.0,
+                1020.0,
+                32.0,
+                36.0
+              ],
+              "flip": true,
+              "index": 0,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                36.0
+              ],
+              "screen": [
+                464.0,
+                312.0,
+                32.0,
+                36.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                36
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-0.png"
+            }
+          },
+          "phase": "idle"
+        },
+        {
+          "minutes": 720.0,
+          "origin": "qa-coop-clock",
+          "packets": {
+            "hen": {
+              "anchor": [
+                853.124389648438,
+                1003.99377441406
+              ],
+              "destination": [
+                837.124389648438,
+                969.993774414062,
+                32.0,
+                34.0
+              ],
+              "flip": true,
+              "index": 1,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                465.124389648438,
+                261.993774414062,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-1.png"
+            },
+            "hen_2": {
+              "anchor": [
+                811.657043457031,
+                1058.67858886719
+              ],
+              "destination": [
+                795.657043457031,
+                1024.67858886719,
+                32.0,
+                34.0
+              ],
+              "flip": false,
+              "index": 1,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                423.657043457031,
+                316.678588867188,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-1.png"
+            },
+            "hen_3": {
+              "anchor": [
+                845.810180664062,
+                1049.99731445312
+              ],
+              "destination": [
+                829.810180664062,
+                1015.99731445312,
+                32.0,
+                34.0
+              ],
+              "flip": false,
+              "index": 1,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                457.810180664062,
+                307.997314453125,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-1.png"
+            }
+          },
+          "phase": "walk-1"
+        },
+        {
+          "minutes": 720.0,
+          "origin": "qa-coop-clock",
+          "packets": {
+            "hen": {
+              "anchor": [
+                855.359008789062,
+                1003.94427490234
+              ],
+              "destination": [
+                839.359008789062,
+                969.944274902344,
+                32.0,
+                34.0
+              ],
+              "flip": true,
+              "index": 2,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                467.359008789062,
+                261.944274902344,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-2.png"
+            },
+            "hen_2": {
+              "anchor": [
+                811.118774414062,
+                1058.07727050781
+              ],
+              "destination": [
+                795.118774414062,
+                1024.07727050781,
+                32.0,
+                34.0
+              ],
+              "flip": false,
+              "index": 2,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                423.118774414062,
+                316.077270507812,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-2.png"
+            },
+            "hen_3": {
+              "anchor": [
+                843.714294433594,
+                1049.59985351562
+              ],
+              "destination": [
+                827.714294433594,
+                1015.59985351562,
+                32.0,
+                34.0
+              ],
+              "flip": false,
+              "index": 2,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                455.714294433594,
+                307.599853515625,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-2.png"
+            }
+          },
+          "phase": "walk-2"
+        },
+        {
+          "minutes": 720.0,
+          "origin": "qa-coop-clock",
+          "packets": {
+            "hen": {
+              "anchor": [
+                852.0,
+                996.0
+              ],
+              "destination": [
+                834.5,
+                966.0,
+                35.0,
+                30.0
+              ],
+              "flip": true,
+              "index": 3,
+              "kind": "hen",
+              "pivot": [
+                17.5,
+                30.0
+              ],
+              "screen": [
+                462.5,
+                258.0,
+                35.0,
+                30.0
+              ],
+              "source": [
+                0,
+                0,
+                35,
+                30
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-3.png"
+            },
+            "hen_2": {
+              "anchor": [
+                792.0,
+                1056.0
+              ],
+              "destination": [
+                774.5,
+                1026.0,
+                35.0,
+                30.0
+              ],
+              "flip": false,
+              "index": 3,
+              "kind": "hen",
+              "pivot": [
+                17.5,
+                30.0
+              ],
+              "screen": [
+                402.5,
+                318.0,
+                35.0,
+                30.0
+              ],
+              "source": [
+                0,
+                0,
+                35,
+                30
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-3.png"
+            },
+            "hen_3": {
+              "anchor": [
+                845.810180664062,
+                1049.99731445312
+              ],
+              "destination": [
+                829.810180664062,
+                1015.99731445312,
+                32.0,
+                34.0
+              ],
+              "flip": false,
+              "index": 1,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                34.0
+              ],
+              "screen": [
+                457.810180664062,
+                307.997314453125,
+                32.0,
+                34.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                34
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-1.png"
+            }
+          },
+          "phase": "fed"
+        },
+        {
+          "minutes": 1260.0,
+          "origin": "qa-coop-clock",
+          "packets": {
+            "hen": {
+              "anchor": [
+                852.0,
+                996.0
+              ],
+              "destination": [
+                836.0,
+                972.0,
+                32.0,
+                24.0
+              ],
+              "flip": true,
+              "index": 4,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                24.0
+              ],
+              "screen": [
+                464.0,
+                264.0,
+                32.0,
+                24.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                24
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-4.png"
+            },
+            "hen_2": {
+              "anchor": [
+                792.0,
+                1056.0
+              ],
+              "destination": [
+                776.0,
+                1032.0,
+                32.0,
+                24.0
+              ],
+              "flip": false,
+              "index": 4,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                24.0
+              ],
+              "screen": [
+                404.0,
+                324.0,
+                32.0,
+                24.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                24
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-4.png"
+            },
+            "hen_3": {
+              "anchor": [
+                852.0,
+                1056.0
+              ],
+              "destination": [
+                836.0,
+                1032.0,
+                32.0,
+                24.0
+              ],
+              "flip": false,
+              "index": 4,
+              "kind": "hen",
+              "pivot": [
+                16.0,
+                24.0
+              ],
+              "screen": [
+                464.0,
+                324.0,
+                32.0,
+                24.0
+              ],
+              "source": [
+                0,
+                0,
+                32,
+                24
+              ],
+              "texture": "res://assets/game/farmyard/v1/frames/hen-4.png"
+            }
+          },
+          "phase": "sleep"
+        }
+      ],
+      "reduced_motion": true,
+      "seed": 20261015,
+      "size": [
+        1152,
+        648
+      ],
+      "step_mode": "manual-stock-physics-60",
+      "zoom": 1.0
+    },
+    "slime-hurt": {
+      "camera": [
+        1176.0,
+        426.0
+      ],
+      "capture_sha256": [
+        "9fac54eda97ac5f8afe7af8dd7bd166fab5a85b438d183c82e1d918f264f7bc9",
+        "1f57b5a23b00dc9779158a17dc81fa219aefd63a4fe8c77b5c673592d27252f4"
+      ],
+      "events": [
+        {
+          "key": "F",
+          "kind": "key",
+          "pressed": true,
+          "tick": 0
+        },
+        {
+          "key": "F",
+          "kind": "key",
+          "pressed": false,
+          "tick": 0
+        },
+        {
+          "category": "slime",
+          "index": 0,
+          "kind": "target",
+          "tick": 0
+        }
+      ],
+      "feed": {},
+      "observed": {
+        "contact_tick": 11,
+        "forced_indices": [
+          4,
+          5
+        ],
+        "hp": [
+          3,
+          2
+        ],
+        "ordinary_hurt_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "return_idle_tick": 33
+      },
+      "player": [
+        1752.0,
+        750.0
+      ],
+      "png_per_process": 36,
+      "png_sha256": {
+        "before.png": "86e0a0a467ae6597e569f81ba52d9e5c454e78727ca759750c0c2cfbbd71fd63",
+        "forced-4.png": "661ceed4ef4dd80cfb98102c2cde3852818b656a17664ad49da651c0bf38c925",
+        "forced-5.png": "ff0ac606988f46b45752e635194412322b09e89f03dba1bbc2d3ec1086cbbb28",
+        "tick-01.png": "b5c96e0eecc4c4bd3250d82d2be6faca511e3b54099a0ab4191747154b7dcad9",
+        "tick-02.png": "332a3bd4e397ed80fd032801bd00ac64b11579c291f5702d61aff436d3953fb7",
+        "tick-03.png": "e22cfb351a86b608ecb27b99ce990bf40327a55b91ba3bbaa531704dcb699823",
+        "tick-04.png": "59ec0a48b0845946919e55f3faa101e1c54b87b6da614c4188dc465d6a54d76f",
+        "tick-05.png": "a4c4923fde79be81c848548ec3612ba6c600757b8b344e1d4f69ceaef43f8efe",
+        "tick-06.png": "33bc39c27e6373fd111fde29f5333535885e6204a565578ae56f48fab6107e7e",
+        "tick-07.png": "2222e1da9a7cba1ff920c2aea3ccc42c0d73b9b462045d2e149be7ec21fd2748",
+        "tick-08.png": "6ea704eba2dbcb75f290288491518b3a5286d15f787294ca892661818ef212cc",
+        "tick-09.png": "595e6654b4f26154b6661e8bc1fee1e3f8c9fd29662bf9c78fc0b4d96ba6dd36",
+        "tick-10.png": "4ab87a8f776edb50b159a53b77e340a7d6b153003fe450af393bdf2d6d8ef49b",
+        "tick-11.png": "739633a51dae0f01b429169d32d76f151146a664e6bf3c7b183861bbdd4eef05",
+        "tick-12.png": "758fac1aa6f49064455c4b2cc54f119d5bd6a4a0894f9e2039ba7d5b1ed19c94",
+        "tick-13.png": "758fac1aa6f49064455c4b2cc54f119d5bd6a4a0894f9e2039ba7d5b1ed19c94",
+        "tick-14.png": "524f48e246fdaa04e83b2ef8fc130c33183b275908c4a31e22e0311a17bef857",
+        "tick-15.png": "342e340d6819ea2f340475641446cb18daaf0e396e8d0cd8d0702d20dca00a3a",
+        "tick-16.png": "1b2a8712d8edde9dbacf0ef7bd65a0c58e8da9f1717a5ebc003124d17c20693d",
+        "tick-17.png": "9a4708e76c81cab0a2168ca5448b1a46e2ead58c5231bea381fa16c4d6e88a8e",
+        "tick-18.png": "2722c17c4b0835c2852888a3480ffd1af56b4865fc42ca0218a56ab6722b20f7",
+        "tick-19.png": "2c23a62fee8af4e1796a2a9ba9b24bb2160f99b0a39bb6607343b220b577288b",
+        "tick-20.png": "f673b8276a6321fef4758bf7e1020c7e1efb27a22c72e6939e56157f73d29820",
+        "tick-21.png": "2dda0a25abb70875a9e0b2bdf1cc485cbdeec748ad0bcee34565ce45058f5c6b",
+        "tick-22.png": "26afb0c263fa9f8058958477d05d94a4af2837f9885c08499290a54950f69e52",
+        "tick-23.png": "f718228713ac5c6b8d0ed4a869a7159cc8f98547724f3f6e5be4afcc362b5ba8",
+        "tick-24.png": "2809111db88edc3cf52ea53bdf4c87ba0711674e21eea81f79e530a53ace97f9",
+        "tick-25.png": "cd83d43ea76a2aa2d9fc9823196185fa8a22a1e38039af96392b04c0ae7164e3",
+        "tick-26.png": "d9c253ba9d39d6559231b6d21a8f27f8019347a885e211ddbaf1a6fc32ec9227",
+        "tick-27.png": "99aabfbdd9c79b6e7749512f4abbc982d36d57395a2e56cd4209ac638d21aac0",
+        "tick-28.png": "9baa3aa2df77f40a5d18f7fee79dfedb102540e7b8800994990cced6858c5050",
+        "tick-29.png": "285b4da643f40b15ca368999d1b6ee83b8901841c3ef0dccaf969bfda9c0a366",
+        "tick-30.png": "573e1c2e30875f450f60156020310f239ea34563f7d7ae594c80a63db3aba4c7",
+        "tick-31.png": "91066f095a183e833c873d64d878e94aea82b4baea4e0b5b0339bcc185b7b62d",
+        "tick-32.png": "e694ae72c72ded889d7425e00d20baee123b59ca1067bcfbd8fb15be96ca842d",
+        "tick-33.png": "90a93bdb4b46d64ab5a151630b1dc681eb9ca85390bc0271db22c7746f2fe354"
+      },
+      "reduced_motion": true,
+      "seed": 20261015,
+      "size": [
+        1152,
+        648
+      ],
+      "step_mode": "manual-stock-physics-60",
+      "zoom": 1.0
+    }
+  },
+  "release": {
+    "observer_tree": "2d79a14c028766d629ac39f7da7c079a8ab7bae6",
+    "phase_codes": {
+      "admission": 0,
+      "apply-motion": 0,
+      "apply-motion-check": 0,
+      "apply-overlay": 0,
+      "apply-overlay-check": 0,
+      "coop-phases-1": 0,
+      "coop-phases-1-read": 0,
+      "coop-phases-2": 0,
+      "coop-phases-2-read": 0,
+      "import-overlay": 0,
+      "import-overlay-read": 0,
+      "motion": 0,
+      "motion-read": 0,
+      "motion-tree": 0,
+      "overlay-tree": 0,
+      "read-observer": 0,
+      "reverse-motion": 0,
+      "reverse-motion-check": 0,
+      "slime-hurt-1": 0,
+      "slime-hurt-1-read": 0,
+      "slime-hurt-2": 0,
+      "slime-hurt-2-read": 0,
+      "stock-tree": 0
+    },
+    "phase_files": 161,
+    "raw_files": 49,
+    "reader_stdout_sha256": {
+      "motion-read.stdout": "3ad8f7d250b175e000ce7f0361f54f619638ccc41bf70ec388dad28fadffc482",
+      "read-observer.stdout": "2d3b5ff22926341e7458f9f2d5d57d94a288f80f6b68ee03db036b154f7403e2"
+    },
+    "released_at_almaty": "2026-12-12T14:06:19.309846+05:00",
+    "sha256": "f6902734197e0ff049989df4e02f4993d5372e142ccc226fdbe705f6436e596c"
+  },
+  "slime_atlas_edge": {
+    "atlas": "assets/game/enemies/slime_hurt.png",
+    "atlas_sha256": "268327dc54fabb3df7ea4de5abcaf5b947f05998a4c58d53275c9ca3fb20717c",
+    "atlas_size": [
+      320,
+      256
+    ],
+    "crop_box": [
+      588,
+      272,
+      660,
+      345
+    ],
+    "difference_box": [
+      609,
+      297,
+      639,
+      317
+    ],
+    "different_pixels_outside_crop": 0,
+    "different_rgba_pixels": 250,
+    "frames": {
+      "forced-4": {
+        "anchor": [
+          1800.0,
+          750.0
+        ],
+        "crop_png": "slime-hurt-4.png",
+        "crop_rgba_sha256": "95f01a3f6fd9e748a9ff12ea43740f846b478237ce7ced0e9c0e4723ef88accd",
+        "full_rgba_sha256": "868470bb652b44a6cd0a51a22ad3b136770f324c94b218cea03008fe5cf4e35f",
+        "hp": 2,
+        "in_bounds": true,
+        "minutes": 720.515,
+        "origin": "qa-forced-draw",
+        "screen": [
+          588.0,
+          272.159973144531,
+          72.0,
+          72.0
+        ],
+        "source": [
+          256.0,
+          0.0,
+          64.0,
+          64.0
+        ],
+        "tick": 33
+      },
+      "forced-5": {
+        "anchor": [
+          1800.0,
+          750.0
+        ],
+        "crop_png": "slime-hurt-5.png",
+        "crop_rgba_sha256": "d5d624075a6cff68f0fe8fe296751398dfdceec52b3d686a5d445016e2ff23de",
+        "full_rgba_sha256": "2b63ba5faecb5151fc82fbe53f29a0ed8caf09768a947f5b155829f1a87d85f8",
+        "hp": 2,
+        "in_bounds": false,
+        "minutes": 720.515,
+        "origin": "qa-forced-draw",
+        "screen": [
+          588.0,
+          272.159973144531,
+          72.0,
+          72.0
+        ],
+        "source": [
+          320.0,
+          0.0,
+          64.0,
+          64.0
+        ],
+        "tick": 33
+      }
+    }
+  }
+}

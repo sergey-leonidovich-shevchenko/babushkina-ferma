@@ -8579,7 +8579,7 @@
       "id": "VANIM-001",
       "epic": "VANIM",
       "title": "Инвентаризировать реальные клипы",
-      "status": "ready",
+      "status": "in_progress",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -8615,7 +8615,10 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vanim-001-visual-task",
-      "evidence": []
+      "evidence": [
+        "docs/reports/visual-overhaul/vanim-001/native/turn-live.md"
+      ],
+      "result": "Ведомость для 42 ID и 40 художественных единиц опубликована вместе с нативным сравнением. Проверенный снимок c83de0e557872b85c537a2fa06e710082792b492 прошёл штатный hook и Wiki. Ожидаются независимое ревью и CI обновлённой карточки.\n[PR №129](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/129)"
     },
     {
       "id": "VANIM-002",
