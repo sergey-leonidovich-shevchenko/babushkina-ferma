@@ -1,0 +1,102 @@
+name: VRELEASE-004 ordinary teardown diagnostic Linux/X11
+
+on:
+  pull_request:
+    branches: [codex/vrelease004-ordinary-entry-x11]
+    types: [opened]
+    paths:
+      - '.github/workflows/vrelease004-ordinary-teardown-x11.yml'
+      - 'tools/qa/compatibility/ordinary_teardown.py'
+
+permissions:
+  contents: read
+
+jobs:
+  ordinary-teardown:
+    if: >-
+      github.repository == 'sergey-leonidovich-shevchenko/babushkina-ferma' &&
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == true &&
+      github.event.pull_request.base.ref == 'codex/vrelease004-ordinary-entry-x11' &&
+      github.event.pull_request.base.sha == '91189b1088fc95c8468f1aef7ce859e9a1651817' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'codex/vrelease004-ordinary-x11-teardown'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      QA_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout the exact draft head
+        id: checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.QA_HEAD }}
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            /tools/__init__.py
+            /tools/qa/__init__.py
+            /tools/qa/compatibility/__init__.py
+            /tools/qa/compatibility/ordinary_entry/
+            /tools/qa/compatibility/ordinary_teardown.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Verify publication inputs and space
+        id: preflight
+        shell: bash
+        run: |
+          umask 077
+          python3.11 -B -m tools.qa.compatibility.ordinary_teardown preflight --qa-head "$QA_HEAD" \
+            --work "$RUNNER_TEMP/ordinary-teardown-x11-work"
+      - name: Prepare Linux dependencies and the pinned engine
+        shell: bash
+        run: |
+          umask 077
+          work="$RUNNER_TEMP/ordinary-teardown-x11-work"
+          out="$work/raw/setup"
+          sudo apt-get update > "$out/apt.log" 2>&1
+          sudo apt-get install --no-install-recommends -y \
+            xvfb xauth openbox xdotool wmctrl imagemagick libgl1-mesa-dri libglx-mesa0 \
+            fonts-liberation fonts-noto-cjk unzip >> "$out/apt.log" 2>&1
+          python3.11 -m venv "$work/private/venv"
+          "$work/private/venv/bin/python" -m pip --isolated --disable-pip-version-check \
+            install --only-binary=:all: Pillow==11.3.0 > "$out/pillow.log" 2>&1
+          zip="$work/private/godot.zip"
+          url="https://github.com/godotengine/godot/releases/download/4.7.1-stable/Godot_v4.7.1-stable_linux.x86_64.zip"
+          curl -fsSL --max-time 240 -o "$zip" "$url"
+          printf '%s  %s\n' c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba "$zip" \
+            | sha256sum -c - > "$out/engine-zip.txt"
+          name="Godot_v4.7.1-stable_linux.x86_64"
+          unzip -q "$zip" "$name" -d "$work/private"
+          chmod 700 "$work/private/$name"
+      - name: Addressed Quality, isolated import, one verbose X11 role and strict verify
+        shell: bash
+        run: |
+          umask 077
+          work="$RUNNER_TEMP/ordinary-teardown-x11-work"
+          "$work/private/venv/bin/python" -B -m tools.qa.compatibility.ordinary_teardown run \
+            --qa-head "$QA_HEAD" --work "$work"
+      - name: Validate and stage the limited evidence set
+        id: staging
+        if: always() && steps.checkout.outcome == 'success' && steps.preflight.outcome != 'skipped'
+        shell: bash
+        run: |
+          umask 077
+          work="$RUNNER_TEMP/ordinary-teardown-x11-work"
+          [[ -f "$work/raw/setup/qa.json" ]] || exit 0
+          digest="$(python3.11 -B -m tools.qa.compatibility.ordinary_teardown upload --qa-head "$QA_HEAD" --work "$work" \
+            --upload "$RUNNER_TEMP/ordinary-teardown-x11-upload")"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          printf 'ready=true\n' >> "$GITHUB_OUTPUT"
+          printf 'Checked evidence manifest %s\n' "$digest"
+      - name: Upload checked ordinary teardown evidence
+        if: always() && steps.staging.outcome == 'success' && steps.staging.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vrelease004-ordinary-teardown-linux-x11-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ordinary-teardown-x11-upload/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: false
