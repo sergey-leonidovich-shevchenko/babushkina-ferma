@@ -6,7 +6,7 @@
 
 ## VANIM-001 — Инвентаризировать реальные клипы
 
-Статус: `ready` · P0 · этап `foundation` · `engineering`
+Статус: `in_progress` · P0 · этап `foundation` · `engineering`
 
 Из экспорта 42 записей выделить 40 художественных единиц с общим набором курочек; отсутствующие действия помечены явно
 
@@ -22,7 +22,7 @@
 - [scripts/systems/resident_visual_system.gd](../../../../scripts/systems/resident_visual_system.gd)
 - [scripts/systems/creature_visual_profile_system.gd](../../../../scripts/systems/creature_visual_profile_system.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vanim-001/`.
+Результаты: `docs/reports/visual-overhaul/vanim-001/`.
 
 Критерии:
 
@@ -40,7 +40,7 @@
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: docs/reports/visual-overhaul/vanim-001/native/turn-live.md.
 
 <a id="vanim-002"></a>
 
