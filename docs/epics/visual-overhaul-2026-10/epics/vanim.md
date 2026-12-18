@@ -90,7 +90,7 @@
 
 ## VANIM-003 — Задать pivot и контакт стопы
 
-Статус: `backlog` · P0 · этап `foundation` · `engineering`
+Статус: `in_progress` · P0 · этап `foundation` · `engineering`
 
 Во всех кадрах idle и walk опора стабильна; прозрачные поля не определяют рост персонажа
 
@@ -106,7 +106,7 @@
 - [scripts/systems/resident_visual_system.gd](../../../../scripts/systems/resident_visual_system.gd)
 - [scripts/systems/creature_visual_profile_system.gd](../../../../scripts/systems/creature_visual_profile_system.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vanim-003/`.
+Результаты: `docs/reports/visual-overhaul/vanim-003/`.
 
 Критерии:
 
@@ -124,7 +124,9 @@
 
 Оценка: [1, 3] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: Принят оконный F10 на `a3a10a388e27a4aed9afcfa4785fc04c4df3342f`. В трёх кадрах 1152×648 при 120% неподвижный курсор выбирает героя, рамка следует отображаемой опоре, INFO сохраняет физические X/Y. Открыты покадровая проверка контакта стопы и масштаба idle/walk и сравнение нативного разворота с игровой опорой при одной камере.
+
+[PR №135](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/135) · [Независимый вердикт по F10](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/135#pullrequestreview-6402550382).
 
 <a id="vanim-004"></a>
 
