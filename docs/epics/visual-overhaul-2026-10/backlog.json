@@ -8678,7 +8678,7 @@
       "id": "VANIM-003",
       "epic": "VANIM",
       "title": "Задать pivot и контакт стопы",
-      "status": "backlog",
+      "status": "in_progress",
       "priority": "P0",
       "phase": "foundation",
       "kind": "engineering",
@@ -8714,7 +8714,9 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vanim-003-visual-task",
-      "evidence": []
+      "evidence": [
+        "Принят оконный F10 на `a3a10a388e27a4aed9afcfa4785fc04c4df3342f`. В трёх кадрах 1152×648 при 120% неподвижный курсор выбирает героя, рамка следует отображаемой опоре, INFO сохраняет физические X/Y. Открыты покадровая проверка контакта стопы и масштаба idle/walk и сравнение нативного разворота с игровой опорой при одной камере.\n\n[PR №135](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/135) · [Независимый вердикт по F10](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/135#pullrequestreview-6402550382)"
+      ]
     },
     {
       "id": "VANIM-004",
