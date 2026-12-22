@@ -1,0 +1,82 @@
+{
+  "base": "5595d8c98e9ddc005ad7d15acc932bc80e8caae5",
+  "camera": [
+    1416,
+    48
+  ],
+  "viewport": [
+    1152,
+    648
+  ],
+  "zoom": 1.2,
+  "frame_screen": [
+    187,
+    58,
+    677,
+    547
+  ],
+  "new_alpha_bounds": {
+    "Влево": [
+      241,
+      143,
+      621,
+      546
+    ],
+    "Вправо": [
+      241,
+      143,
+      624,
+      546
+    ],
+    "Вниз": [
+      195,
+      106,
+      663,
+      546
+    ]
+  },
+  "door_screen": [
+    432,
+    518
+  ],
+  "door_zone_screen": [
+    403,
+    490,
+    461,
+    518
+  ],
+  "frame_bottom_center_screen": [
+    432,
+    547
+  ],
+  "old_upper_step_screen": [
+    432,
+    475
+  ],
+  "visible_threshold_screen": [
+    432,
+    494
+  ],
+  "overlap": [
+    {
+      "angle": "Влево",
+      "feet": [
+        1626,
+        482
+      ],
+      "overlap_pixels": 1683,
+      "hero_pixels": 2980
+    },
+    {
+      "angle": "Вправо",
+      "feet": [
+        1917,
+        482
+      ],
+      "overlap_pixels": 2325,
+      "hero_pixels": 2969
+    }
+  ],
+  "f04_p07_pixel_hash": true,
+  "native": false
+}

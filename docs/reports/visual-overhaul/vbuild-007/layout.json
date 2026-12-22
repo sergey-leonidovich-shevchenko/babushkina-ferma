@@ -1,0 +1,25 @@
+{
+  "base": "5595d8c98e9ddc005ad7d15acc932bc80e8caae5",
+  "viewport": [1152, 648],
+  "camera": [1416, 48],
+  "zoom": 1.2,
+  "cell": 24,
+  "visual_frame": [1572, 96, 408, 408],
+  "foundation": [1596, 312, 360, 144],
+  "foundation_halves": [[1596,312,156,144],[1800,312,156,144]],
+  "door_zone": [1752, 456, 48, 24],
+  "door": [1776, 480],
+  "frame_bottom_center": [1776, 504],
+  "stock_upper_step": [1776, 444],
+  "interior": "guild_interior",
+  "reference": {"box": [615, 24, 1278, 248], "p07": [1136, 218], "world_per_pixel": 1.7777777777777778},
+  "drawing": {
+    "source_cell_width": 724,
+    "crop": [0, 35, 724, 687],
+    "pivots": [[403, 566], [304, 566], [361, 568]],
+    "world_scale": 0.58,
+    "threshold": [1776, 460]
+  },
+  "hero": {"pose": [336, 0, 636, 300], "pivot": [150, 289], "scale": 0.32, "comparison_feet": [1776, 546], "side_feet": [[1626, 482], [1917, 482]]},
+  "hive": {"region": [65, 130, 395, 482], "limits": [96, 144]}
+}
