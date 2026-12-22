@@ -1,0 +1,44 @@
+{
+  "head": "5595d8c98e9ddc005ad7d15acc932bc80e8caae5",
+  "tree": "d19496e5af69ef1627dba4b13b6204060ca657d1",
+  "inputs_sha256": {
+    "docs/concepts/overworld-full-2026-11-29/v3/concept.png": "f2b5e9f821882fcbffc05e84e06135d20834ff92f52d81402c6ca673ae6a5b27",
+    "scripts/systems/village_map_data.gd": "00ca35a57b83c127f5038c715913cecd3b23174f60f5c748adc31b917b3078c5",
+    "scripts/systems/building_visual_system.gd": "2275426dea13ad46b579d08dceee178290f0c88def78c698f9585f08e93732ae",
+    "scripts/systems/building_system.gd": "9fd82b564ffef146b4014a7b7c767ceeafbd18d300beba4d0250420768fde7f0",
+    "docs/epics/visual-overhaul-2026-10/inventory.json": "f8d64a0a2bd35619bdd95beab45e56b895a506e0a80b7447559043c33678caa0",
+    "assets/game/apiary/hive_1.tres": "693ab0cdb86f4c8dd9a5c22ca8df531f05b02d1ee1e37ecde24623f57f9a7292",
+    "scripts/systems/hero_visual_system.gd": "6945e3e57474ab41c2d27ec8c99c15aac3415dc4c4144fa7ccb553e244772eb9",
+    "assets/game/buildings/exteriors/guild_hall.png": "16e91786f12c072ff5b5e2fb0a6d80f67acf8e8c2bd937b73495e7aa61fd63be",
+    "assets/game/characters/hero_v3/walk_master.png": "7f6f70fbfd80683402b51caa47d9d76299906cda129e27b289d73cee7ae3a3da",
+    "assets/game/apiary/apiary_atlas_a.png": "2dda0950c056685258c23edb5037bf9f43637f9b80816e5634516842930cb989"
+  },
+  "inventory": {
+    "id": "guild_hall",
+    "direct_items_and_craft": []
+  },
+  "f04_exact_decoded_pixels": true,
+  "output_sizes": {
+    "angles": [
+      3560,
+      1452
+    ],
+    "comparison-light": [
+      3560,
+      786
+    ],
+    "comparison-dark": [
+      3560,
+      786
+    ],
+    "overlap": [
+      2390,
+      1452
+    ],
+    "hive": [
+      1152,
+      648
+    ]
+  },
+  "openraster_layers": 12
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "decision_revision": 1,
+  "task": "VBUILD-007",
+  "decision_date_almaty": "2026-12-15",
+  "decision_by": "Команда проекта",
+  "scope": "выбор художественного мастера фасада гильдии",
+  "base": {
+    "commit": "5595d8c98e9ddc005ad7d15acc932bc80e8caae5",
+    "tree": "d19496e5af69ef1627dba4b13b6204060ca657d1"
+  },
+  "previous_candidate": {
+    "staged_tree": "4b670e619a2efbd4e27627a4e7f1a223b0518f03",
+    "manifest": {
+      "path": "history/SHA256SUMS.before-selection",
+      "sha256": "233fe7784171eb02265d5e115bd2f6b2d73513e25bb68470faf8f3a96745e560"
+    },
+    "readme": {
+      "path": "history/README.before-selection.txt",
+      "sha256": "198b5f57319e18d66ccb06c5f68282e49b31bdc91bef282e876d0d182fd05a89"
+    }
+  },
+  "selected": {
+    "id": "guild_hall",
+    "master": {
+      "path": "sources/guild-master.png",
+      "sha256": "e59552bdd5856bdaddc06719ef24c10f1f049fe697b8001778ed96a600d94a17"
+    }
+  },
+  "rationale": "Высокий центральный фронтон, сине-серая крыша и светлый деревянный каркас ближе к правой постройке F04. Синий щит с золотым колосом над двойной дверью даёт ту же опору для узнавания входа на светлом и тёмном планшетах.",
+  "reference": {
+    "path": "docs/concepts/overworld-full-2026-11-29/v3/concept.png",
+    "sha256": "f2b5e9f821882fcbffc05e84e06135d20834ff92f52d81402c6ca673ae6a5b27",
+    "f04": {
+      "path": "sources/v3-f04.png",
+      "sha256": "af2d52a15f4bd9be199732798d1c87ec64cf481b3c01bb04f530d0688b41765c"
+    },
+    "p07_source_px": [
+      1136,
+      218
+    ]
+  },
+  "layout": {
+    "path": "layout.json",
+    "sha256": "c7480eb9caec2366979969ae33be94239e8b0cbcecadd7398044a9b08a70c5a0"
+  },
+  "review_plates": [
+    {
+      "path": "plates/comparison-light.png",
+      "sha256": "3ac5c790b52502104ac3bf0ec73dbca1026a41ace6f7f6c935e4a5a032cd2c46"
+    },
+    {
+      "path": "plates/comparison-dark.png",
+      "sha256": "b25cc34d34bfb38c335f24760956895d382eceedd586d9aa831adde420d848b9"
+    },
+    {
+      "path": "plates/angles.png",
+      "sha256": "18e45b0a7c378d2cb977471c824a18be372cdd8b2a79f44082242079e4b702dc"
+    },
+    {
+      "path": "plates/overlap.png",
+      "sha256": "cb275a356bbc283ae82b33ba7023444c1bfa9d994c893de906b02ad9c8e580be"
+    },
+    {
+      "path": "plates/hive.png",
+      "sha256": "85dd97a060d096740cdaaedc6aaad903d330400d0f881c22fa18d896136e2718"
+    },
+    {
+      "path": "plates/editable.ora",
+      "sha256": "d9e6f81ffe3b4359cad38387518a67e4ecce2b4c993da4bce41531cfb9a80534"
+    }
+  ],
+  "anchors": {
+    "visual_frame_size": [
+      408,
+      408
+    ],
+    "foundation_size": [
+      360,
+      144
+    ],
+    "door_zone": [
+      1752,
+      456,
+      48,
+      24
+    ],
+    "main_entrance": [
+      1776,
+      480
+    ],
+    "visible_threshold": [
+      1776,
+      460
+    ],
+    "frame_bottom_center": [
+      1776,
+      504
+    ],
+    "foundation_gap_x": [
+      1752,
+      1800
+    ],
+    "interior": "guild_interior",
+    "views": [
+      "left",
+      "right",
+      "down"
+    ],
+    "side_doors": "painted_detail"
+  }
+}
