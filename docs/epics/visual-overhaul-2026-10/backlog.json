@@ -71659,7 +71659,8 @@
       ],
       "verification": [
         "Лево/право/вниз, сетка и единственный подход; светлый/тёмный фон, боковое перекрытие героем и отсутствие растяжения.",
-        "Проверить запись buildings/guild_hall и связанные предметы/рецепты из inventory.json; крупный рисунок не определяет footprint."
+        "Проверить запись buildings/guild_hall и связанные предметы/рецепты из inventory.json; крупный рисунок не определяет footprint.",
+        "Для принятого отчёта сверены 21 закреплённый вход и семь рендеров. Профиль, импорт и штатный commit завершились с кодом 0. Quality без ошибок, Game — 54 295 проверок, Redraw normal и F10 — по 90. Architecture прошла проверку границ и пробелов, поиск draw_ выполнен отдельным повтором по точному game.gd. Обе серии CI прошли 4/4 на опубликованном коммите. Повтор Linux после push прошёл во второй попытке."
       ],
       "risk": "Несогласованные масштаб, порядок слоёв или стоимость могут ухудшить соседние объекты; оценивать в игровой сцене.",
       "rollback": "Отдельный commit; предыдущий ресурс/профиль сохранить до приёмки, откатить ссылку или выключить флаг эффекта без изменения сохранений.",
@@ -71672,7 +71673,14 @@
         "basis": "Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание."
       },
       "branch": "codex/vbuild-007-guild-hall",
-      "evidence": [],
+      "evidence": [
+        "docs/reports/visual-overhaul/vbuild-007/README.md",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/blob/6e3686752deb1c17080c9ed8faedef06b45ce28b/docs/reports/visual-overhaul/vbuild-007/README.md",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/138",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/commit/6e3686752deb1c17080c9ed8faedef06b45ce28b",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/51105412633",
+        "https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/51105227818/attempts/2"
+      ],
       "entity": {
         "category": "buildings",
         "id": "guild_hall",
@@ -71698,8 +71706,9 @@
           "scale": 0.5
         }
       },
-      "approval": "Показать варианты отдельно от runtime; подключать только выбранный пользователем мастер. Ранее выбранные формы A сохранять как исходное ограничение, а не автоматическое одобрение новой картинки.",
-      "blocked_reason": "Ожидает зависимостей и утверждения художественного стандарта; карточка производства, не подтверждённый дефект."
+      "approval": "Команда выбрала художественный мастер guild_hall для статического отчёта. [Запись выбора v1](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/blob/6e3686752deb1c17080c9ed8faedef06b45ce28b/docs/reports/visual-overhaul/vbuild-007/selection-v1.json). В игровом кадре предстоит сверить масштаб рядом с героем, штатные опору и вход, тень и перекрытие. Подготовка игровых частей остаётся в VBUILD-008, размещение и проверка прохода в гильдию — в VBUILD-009.",
+      "blocked_reason": "Для полной приёмки остаётся отдельная проверка выбранного мастера в игровой сцене. Допуск к ней ещё не выдан.",
+      "result": "Статический отчёт принят и опубликован 23 декабря 2026 года в Алматы через [PR №138](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/138). Мастер guild_hall выбран командой и закреплён в selection-v1.json. Отчёт показывает три ракурса и отдельный улей в общем масштабе, рамку 408×408, основание 360×144 и единственную штатную дверь (1776,480) в зоне 48×24. Для полной приёмки остаётся игровая проверка выбранного фасада. Подготовка игровых частей и размещение ведутся по VBUILD-008 и VBUILD-009."
     },
     {
       "id": "VBUILD-008",
