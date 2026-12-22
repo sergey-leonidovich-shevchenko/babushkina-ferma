@@ -1,0 +1,190 @@
+{
+  "base": "5595d8c98e9ddc005ad7d15acc932bc80e8caae5",
+  "candidate": {
+    "alpha_threshold": 26,
+    "canvas_source_px": [
+      64,
+      64
+    ],
+    "root_below_soil_layer_in_sprite": false,
+    "rooting_point_source_px": [
+      32,
+      53.5
+    ],
+    "scales": [
+      {
+        "root_px_from_cell_top_left": [
+          24.0,
+          40.125
+        ],
+        "sprite_logical_extent_px": [
+          48.0,
+          48.0
+        ],
+        "v3_reference_px_per_input_px": 1.777777777778,
+        "zoom": 1.0
+      },
+      {
+        "root_px_from_cell_top_left": [
+          28.8,
+          48.15
+        ],
+        "sprite_logical_extent_px": [
+          57.599999999999994,
+          57.599999999999994
+        ],
+        "v3_reference_px_per_input_px": 2.133333333333,
+        "zoom": 1.2
+      }
+    ],
+    "visible_ltrb": [
+      5,
+      5,
+      60,
+      61
+    ],
+    "world_cell": [
+      48,
+      48
+    ]
+  },
+  "catalog": {
+    "base_xp": 3,
+    "base_yield": 1,
+    "crop": "carrot",
+    "growth_seasons": [
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "growth_seconds_base": 20.0,
+    "growth_stages": 5,
+    "harvest": "carrot",
+    "replant_after_harvest": true,
+    "seed": "seeds",
+    "separate_seasonal_art": false,
+    "stage_step_growth_seconds": 5
+  },
+  "first_candidate": {
+    "sprite": "source/first-carrot.png",
+    "sprite_sha256": "9ce680d80bacdbb6548c174c6d92beed004f61573e8f3922c495b66a9a37a3c1",
+    "svg_sha256": "dd2feb85cdbdf866da7e47eede5a76c1cddf99c7718c26b815fd6bbb5644c59d",
+    "tree": "175448d72b6c98eab3df6104848ba99c263206ff"
+  },
+  "mode": "offline orthographic composition with Pillow and Apple SVG renderer",
+  "plate_sha256": {
+    "carrot.png": "84ce2b5e5026586b16b8a290cfaa06b649fc74b33d8a33b4a491719ec4c10fcf",
+    "comparison.png": "b36c3bb1182f273b4b071e2373d059f1f314c640e5c48d27ed57ae6c99a857da",
+    "passport.png": "1cf236b2ec5af7c57d94c0c35fba141f8808a1578a89216c61fc8571a6586eeb",
+    "v3-reference-crop.png": "68d02f40034f9c837aefd45d22c9b997472d4cd4234f854da36c22c0777fb3ec"
+  },
+  "reference": {
+    "comparison_canvas_with_one_padding_row": [
+      1620,
+      972
+    ],
+    "reference_crop_ltrb": [
+      105,
+      594,
+      193,
+      631
+    ],
+    "scale_only_not_a_mapped_game_location": true,
+    "source_image": [
+      1620,
+      971
+    ],
+    "source_png": "docs/concepts/overworld-full-2026-11-29/v3/concept.png",
+    "target_world": [
+      2880,
+      1728
+    ]
+  },
+  "rgba8_pixels_sha256": "a75822812d01568ce1afb2df3be0900bffdf5cfe514be72c4a52e9a41ae754c9",
+  "shoulder_contrast": {
+    "counts": {
+      "100": {
+        "dark": {
+          "first": 8,
+          "revised": 21,
+          "stock": 74
+        },
+        "light": {
+          "first": 9,
+          "revised": 21,
+          "stock": 74
+        }
+      },
+      "120": {
+        "dark": {
+          "first": 15,
+          "revised": 34,
+          "stock": 104
+        },
+        "light": {
+          "first": 15,
+          "revised": 36,
+          "stock": 104
+        }
+      }
+    },
+    "metric": "warm pixels in the middle plant compared to the matching empty ground",
+    "roi_source_xyxy": [
+      22,
+      46,
+      42,
+      56
+    ],
+    "threshold": "R>=175, R-G>=30, R-B>=75, R-groundR>=26, (R-B)-(groundR-groundB)>=21"
+  },
+  "source_svg_sha256": "74ee6595c2351f1e330751ee05ac7a9c217c1cac6df558841d895ae3c522dc10",
+  "stock": {
+    "resource": "assets/game/farming/crops/atlases/annual_a.png",
+    "row": 0,
+    "row_stage_ltrb_at_alpha26": [
+      [
+        11,
+        43,
+        52,
+        62
+      ],
+      [
+        11,
+        34,
+        53,
+        62
+      ],
+      [
+        9,
+        13,
+        54,
+        62
+      ],
+      [
+        4,
+        6,
+        59,
+        62
+      ],
+      [
+        2,
+        2,
+        62,
+        62
+      ]
+    ],
+    "source_ltrb": [
+      256,
+      0,
+      320,
+      64
+    ],
+    "source_rgba_sha256": "287e7db919b1f7a2b5ef1c530d2d34d61315faaf8bbbd9348505626b22f621b2",
+    "stage": 4
+  },
+  "tools": {
+    "machine": "x86_64",
+    "pillow": "11.3.0",
+    "python": "3.11.17"
+  }
+}
