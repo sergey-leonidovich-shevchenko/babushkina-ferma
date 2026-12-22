@@ -1,0 +1,27 @@
+{
+  "base": "5595d8c98e9ddc005ad7d15acc932bc80e8caae5",
+  "base_tree": "d19496e5af69ef1627dba4b13b6204060ca657d1",
+  "first_candidate": {
+    "sprite": "source/first-carrot.png",
+    "sprite_sha256": "9ce680d80bacdbb6548c174c6d92beed004f61573e8f3922c495b66a9a37a3c1",
+    "svg_sha256": "dd2feb85cdbdf866da7e47eede5a76c1cddf99c7718c26b815fd6bbb5644c59d",
+    "tree": "175448d72b6c98eab3df6104848ba99c263206ff"
+  },
+  "sha256": {
+    "assets/game/farming/crops/atlases/annual_a.png": "6828fa8d2cceb9a5aa66df5c2970a6086dee0f5c7dc22fcb22418fbf0dbe44c0",
+    "assets/game/farming/crops/atlases/annual_a.png.import": "60a5f94c4a85bc3c1e87ed69c72fe7c2700bd0d532b579216944a1074585caa1",
+    "assets/game/locations/overworld/modular/garden_loam_v1.png": "42f230f52c17055faa3301ae0f78b342b7ec88ee3189cd2e0f4bae4597345e92",
+    "docs/concepts/overworld-full-2026-11-29/v3/concept.png": "f2b5e9f821882fcbffc05e84e06135d20834ff92f52d81402c6ca673ae6a5b27",
+    "docs/epics/visual-overhaul-2026-10/epics/vplant.md": "73be1095c73ea430ba35b1f319d356b368fb375598238ea2c9be06332c26b60b",
+    "docs/reports/visual-overhaul/vart-008/README.md": "10e71d09e3d5ac96d30cdeba597fa185ff17681c0779d778b60bc5bd2bcd8692",
+    "scripts/presentation/farm_renderer.gd": "ad694ce79c4766ba89ad6baf84a511561e4ca88fe3fdaf69c8ff45f788595509",
+    "scripts/presentation/garden_soil.gd": "ffdf96a0d60b8aa5fd922f17ee986cb18fe20b3440abefc8bc775c69f133e044",
+    "scripts/systems/crop_catalog_system.gd": "6e58bfca77d68a2f190beb9ebb92da573a1e74c2481459fd004388f5d8e3e00e",
+    "scripts/systems/farm_system.gd": "26688fa7f0aa0a002967ee382da676d31242037ab412229b9f3d1ac0f8d983d1",
+    "scripts/systems/farm_visual_system.gd": "105f1c93bc30bb4fbc4c4194c486955358f124963337b7f7c64bb8c68d184d2c",
+    "scripts/systems/world_farming_system.gd": "dc5725564cac7c4fbc7adcad4fe93f0efee741618ddc0f2ee28ac00419c7e900",
+    "scripts/systems/world_projection_system.gd": "1b08c3b32970cfa4d3b31db9e39692b8b8ccaf8f7f6bd4a8dadaccfec0350281",
+    "scripts/systems/world_visual_profile_system.gd": "fe7b775242db53d0b14410dd72deb80ba09f259344d2705a48b3328e80d6019e",
+    "wiki/articles/overworld-acceptance.md": "a904a578f66d5bc85b513fac409f3db869705c24ed24f9cde9c41bbe23db17c6"
+  }
+}
