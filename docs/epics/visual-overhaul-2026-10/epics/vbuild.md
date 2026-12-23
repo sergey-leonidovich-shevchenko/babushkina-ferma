@@ -256,16 +256,16 @@ shop_house: Отделить крышу, стену, вход и свет око
 
 Зависимости: VART-004, VART-007.
 
-Ожидает зависимостей и утверждения художественного стандарта; карточка производства, не подтверждённый дефект.
+Для полной приёмки остаётся отдельная проверка выбранного мастера в игровой сцене. Допуск к ней ещё не выдан.
 
-Показать варианты отдельно от runtime; подключать только выбранный пользователем мастер. Ранее выбранные формы A сохранять как исходное ограничение, а не автоматическое одобрение новой картинки.
+Команда выбрала художественный мастер guild_hall для статического отчёта. [Запись выбора v1](https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/blob/6e3686752deb1c17080c9ed8faedef06b45ce28b/docs/reports/visual-overhaul/vbuild-007/selection-v1.json). В игровом кадре предстоит сверить масштаб рядом с героем, штатные опору и вход, тень и перекрытие. Подготовка игровых частей остаётся в VBUILD-008, размещение и проверка прохода в гильдию — в VBUILD-009.
 
 Исходники:
 
 - [scripts/systems/building_system.gd](../../../../scripts/systems/building_system.gd)
 - [scripts/systems/world_visual_profile_system.gd](../../../../scripts/systems/world_visual_profile_system.gd)
 
-Результат / новые пути (пока не существуют): `docs/reports/visual-overhaul/vbuild-007/`.
+Результаты: `docs/reports/visual-overhaul/vbuild-007/`.
 
 Критерии:
 
@@ -276,6 +276,7 @@ shop_house: Отделить крышу, стену, вход и свет око
 
 - Лево/право/вниз, сетка и единственный подход; светлый/тёмный фон, боковое перекрытие героем и отсутствие растяжения.
 - Проверить запись buildings/guild_hall и связанные предметы/рецепты из inventory.json; крупный рисунок не определяет footprint.
+- Для принятого отчёта сверены 21 закреплённый вход и семь рендеров. Профиль, импорт и штатный commit завершились с кодом 0. Quality без ошибок, Game — 54 295 проверок, Redraw normal и F10 — по 90. Architecture прошла проверку границ и пробелов, поиск draw_ выполнен отдельным повтором по точному game.gd. Обе серии CI прошли 4/4 на опубликованном коммите. Повтор Linux после push прошёл во второй попытке.
 
 Риск: Несогласованные масштаб, порядок слоёв или стоимость могут ухудшить соседние объекты; оценивать в игровой сцене.
 
@@ -283,7 +284,7 @@ shop_house: Отделить крышу, стену, вход и свет око
 
 Оценка: [0.5, 2] рабочих дней, уверенность low. Рабочая гипотеза на одну карточку; уточнить по пилоту. Не календарное обещание.
 
-Доказательства: пока отсутствуют; задача не выполнена.
+Доказательства: docs/reports/visual-overhaul/vbuild-007/README.md, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/blob/6e3686752deb1c17080c9ed8faedef06b45ce28b/docs/reports/visual-overhaul/vbuild-007/README.md, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/pull/138, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/commit/6e3686752deb1c17080c9ed8faedef06b45ce28b, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/51105412633, https://github.com/sergey-leonidovich-shevchenko/babushkina-ferma/actions/runs/51105227818/attempts/2.
 
 <a id="vbuild-008"></a>
 
